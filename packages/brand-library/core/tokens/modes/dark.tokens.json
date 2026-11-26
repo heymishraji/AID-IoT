@@ -19,6 +19,15 @@
       },
       "on-action": {
         "$value": "{brand.color.primary-dark.on}"
+      },
+      "placeholder": {
+        "$value": "{color.neutral.400}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}"
+      },
+      "link-hover": {
+        "$value": "{brand.color.primary-dark.hover}"
       }
     },
     "surface": {
@@ -39,6 +48,12 @@
       },
       "brand": {
         "$value": "{brand.color.primary-dark.subtle}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.800}"
+      },
+      "selected": {
+        "$value": "{color.neutral.800}"
       }
     },
     "border": {
@@ -50,6 +65,12 @@
       },
       "strong": {
         "$value": "{color.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.700}"
+      },
+      "selected": {
+        "$value": "{brand.color.primary-dark.base}"
       }
     },
     "action": {
@@ -96,7 +117,7 @@
           "$value": "{color.blue.900}"
         },
         "border": {
-          "$value": "{color.blue.600}"
+          "$value": "{color.blue.300}"
         }
       },
       "success": {

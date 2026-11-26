@@ -19,6 +19,18 @@
       },
       "on-action": {
         "$value": "{brand.color.primary.on}"
+      },
+      "placeholder": {
+        "$value": "{color.neutral.600}",
+        "$description": "Placeholder text in empty fields (≥4.5:1 on fields)."
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Disabled control label or value. Exempt from contrast rules; keep it legible."
+      },
+      "link-hover": {
+        "$value": "{brand.color.primary.hover}",
+        "$description": "Link on hover and focus."
       }
     },
     "surface": {
@@ -39,6 +51,14 @@
       },
       "brand": {
         "$value": "{brand.color.primary.subtle}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled control fill."
+      },
+      "selected": {
+        "$value": "{brand.color.primary.subtle}",
+        "$description": "Selected tab, nav item, row or toggle."
       }
     },
     "border": {
@@ -50,6 +70,14 @@
       },
       "strong": {
         "$value": "{color.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}",
+        "$description": "Disabled control boundary."
+      },
+      "selected": {
+        "$value": "{brand.color.primary.base}",
+        "$description": "Indicator line for the selected tab or nav item (≥3:1)."
       }
     },
     "action": {

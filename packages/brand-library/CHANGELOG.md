@@ -12,6 +12,13 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
 - `npm run check`: contrast now covers every pair components draw (status, classification, symbology frames, focus
   ring on surfaces and halo, control borders, text on raised surfaces; 396 pairs), plus a night-suitability test
   (dim fills, nothing brighter than the brightest night text, red-shifted status and focus, no reused bright values).
+- Components: link, search, toggle group, tabs, nav (bar and vertical rail), chip, KPI tile and table join button,
+  field, card, status, classification and data text, extracted from the identity-round-1 previews. Every interactive
+  component has hover (pointer only), focus, pressed, selected, disabled, error (fields) and loading (buttons) states;
+  reduced motion keeps the state and drops the movement. `components.js` adds the tabs keyboard pattern and
+  single-choice toggle groups. `components/README.md`: markup, states and do/don't rules.
+- Semantic tokens for those states: `color.text.placeholder|disabled|link-hover`, `color.surface.disabled|selected`,
+  `color.border.disabled|selected`, `radius.inner`, `motion.loading.duration`; all in the contrast check.
 ### Changed
 - Secondary button border and night `border.strong` raised to 3:1 (were 1.56:1 light, 2.95:1 dark, 1.26:1 night).
   New primitive `color.night.600`.
