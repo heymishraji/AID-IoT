@@ -114,6 +114,16 @@ Two faces shared by every brand (decided 2026-10-30; details and loading in `cor
 ## Layout
 12-column grid, 4px spacing base, comfortable density by default. Placeholder values.
 
+**Grammar: warm, photographic, editorial** (first shown in `docs/studies/identity-round-1/ui-previews`, Landing).
+- Photographs lead. A hero is a full-bleed photograph; the headline sits on a solid raised surface that overlaps
+  the photograph's lower edge. Never put text on a gradient scrim over a photo.
+- Lists of offers are an editorial index (thumbnail, name, the job in one line, a link), separated by rules.
+  Don't build rows of identical cards or a bento grid.
+- Places are shown as photographs of real-feeling Indian sites with a caption (what, where), in an uneven
+  grid: one large image beside two smaller ones.
+- Section headings carry their own weight: no eyebrow or kicker label above a heading, no section numbers.
+- Do: one data card on a photograph to show the product reading the scene. Don't: float several chips or stats.
+
 ## Elevation & Depth
 Open. No shadow tokens yet.
 
@@ -136,3 +146,11 @@ generated image with a sidecar `.md` holding the prompt. Imagery direction: open
 
 ## Motion
 Motion explains a mechanism; never decoration. Every animated component designs a reduced-motion state.
+
+**The one authored sequence: "three nodes, one fix".** As the reader scrolls through the how-it-works section,
+the mark assembles: the first node lights with *Sense*, the first edge draws to the second node with *Connect*,
+and the remaining edges close the mark with *Decide*, while the matching step's photograph comes into colour.
+Progress follows scroll position (scrubbed, not timed), so the reader controls it. Use it once per page.
+- Reduced motion (`prefers-reduced-motion: reduce`): show the completed mark and every step in full; nothing
+  scrubs. Feedback transitions (colour, opacity) stay.
+- Without script, the finished state shows. Text never depends on the animation to be readable.

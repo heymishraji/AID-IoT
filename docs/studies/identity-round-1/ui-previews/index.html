@@ -61,7 +61,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
 @media (max-width:900px){.stages.three{grid-template-columns:1fr}}
 .stage{min-width:0;display:flex;flex-direction:column;gap:6px}
 .stage .cap{font:600 .8rem var(--rv-font);color:var(--rv-muted);display:flex;align-items:center;gap:8px}
-.viewport{position:relative;overflow:hidden;border:1px solid var(--rv-line);border-radius:8px;background:var(--rv-panel)}
+.viewport{position:relative;overflow:clip;border:1px solid var(--rv-line);border-radius:8px;background:var(--rv-panel)}
 .scaler{transform-origin:0 0;width:1280px}
 .note{font-size:.88rem;color:var(--rv-muted)}
 
@@ -115,6 +115,66 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
 .cls{position:relative}
 .cls .aid-classification{display:block;text-align:center;padding:4px;font-size:var(--aid-type-caption-size);font-weight:700;letter-spacing:.12em}
 .loader-host{display:inline-flex;align-items:center;gap:10px;color:var(--aid-color-text-secondary);font-size:var(--aid-type-caption-size)}
+
+/* ==== Brand layout grammar (rules in each brand's DESIGN.md › Layout) ==== */
+/* AID IoT: warm and photographic. Photographs lead; text sits on a solid surface over the photo's edge, never on a scrim. */
+.iot-hero .photo{position:relative;height:600px}
+.iot-hero .reading{position:absolute;right:var(--aid-space-16);top:var(--aid-space-12);padding:var(--aid-space-4) var(--aid-space-5);min-width:280px}
+.iot-hero .over{position:relative;margin:-200px var(--aid-space-16) 0;max-width:760px;background:var(--aid-color-surface-raised);border-radius:var(--aid-radius-container) var(--aid-radius-container) 0 0;padding:var(--aid-space-12) var(--aid-space-12) var(--aid-space-8);display:flex;flex-direction:column;gap:var(--aid-space-5)}
+.iot-seq .seq-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--aid-space-12);align-items:end;margin-bottom:var(--aid-space-12)}
+.seq-body{display:grid;grid-template-columns:300px 1fr;gap:var(--aid-space-16);align-items:start}
+.seq-mark{width:100%;max-width:260px;height:auto;color:var(--aid-color-text-primary);position:sticky;top:var(--aid-space-8)}
+.seq-mark line{stroke:currentColor;stroke-width:13;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--e,1))}
+.seq-mark .e1{--e:var(--s2,1)}
+.seq-mark .e2{--e:clamp(0,calc(var(--s3,1) * 2),1)}
+.seq-mark .e3{--e:clamp(0,calc(var(--s3,1) * 2 - 1),1)}
+.seq-mark circle{fill:var(--aid-color-border-strong);transition:fill var(--aid-motion-transition-duration) var(--aid-motion-transition-easing),r var(--aid-motion-transition-duration) var(--aid-motion-transition-easing)}
+[data-seq]:not(.js) .seq-mark circle,[data-seq].s1 .n1,[data-seq].s2 .n2,[data-seq].n3on .n3{fill:var(--aid-color-action-primary-bg);r:10px}
+.seq-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--aid-space-8)}
+.iot-seq .seq-steps li{display:grid;grid-template-columns:280px 1fr;gap:var(--aid-space-8);align-items:center}
+.iot-seq .seq-steps .ph{height:190px}
+.seq-steps .ph,.seq-steps h3{transition:opacity var(--aid-motion-transition-duration) var(--aid-motion-transition-easing),filter var(--aid-motion-transition-duration) var(--aid-motion-transition-easing),color var(--aid-motion-transition-duration) var(--aid-motion-transition-easing)}
+[data-seq].js .seq-steps li:not(.on) .ph{opacity:.45;filter:grayscale(1)}
+[data-seq].js .seq-steps li:not(.on) h3{color:var(--aid-color-text-muted)}
+.iot-index{list-style:none;margin:var(--aid-space-8) 0 0;padding:0;border-top:var(--aid-border-width-default) solid var(--aid-color-border-default)}
+.iot-index li{display:grid;grid-template-columns:96px 340px 1fr auto;gap:var(--aid-space-8);align-items:center;padding:var(--aid-space-5) 0;border-bottom:var(--aid-border-width-default) solid var(--aid-color-border-default)}
+.iot-index .thumb{width:96px;height:72px;border-radius:var(--aid-radius-control);overflow:hidden}
+.iot-index .lead{color:var(--aid-color-text-secondary)}
+.iot-places .places{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:240px 240px;gap:var(--aid-space-6);margin-top:var(--aid-space-8)}
+.iot-places figure{margin:0;display:flex;flex-direction:column;gap:var(--aid-space-2);min-height:0}
+.iot-places figure:first-child{grid-row:span 2}
+.iot-places .ph{flex:1;min-height:0}
+.iot-places figcaption{display:flex;justify-content:space-between;align-items:baseline}
+/* AID Defence: console-framed ledger. A hairline frame, a rail per section carrying its disclosure tier, ruled cells
+   instead of rounded cards, muted imagery. Tiers differ by marker shape and word, never by colour alone. */
+.tierbar{display:flex;justify-content:space-between;gap:var(--aid-space-6);align-items:center;padding:var(--aid-space-2) var(--aid-space-8);background:var(--aid-color-surface-sunken);border-bottom:var(--aid-border-width-default) solid var(--aid-color-border-default);font-size:var(--aid-type-caption-size);color:var(--aid-color-text-secondary)}
+.tierbar > span{display:inline-flex;align-items:center;gap:var(--aid-space-2)}
+.tier{display:inline-flex;align-items:center;align-self:flex-start;gap:var(--aid-space-2);padding:2px var(--aid-space-2);border:var(--aid-border-width-default) solid var(--aid-color-border-strong);font-family:var(--aid-type-data-family);font-size:var(--aid-type-caption-size);font-weight:var(--aid-type-label-weight);color:var(--aid-color-text-primary);white-space:nowrap}
+.tier::before{content:"";width:8px;height:8px;background:currentColor}
+.tier[data-tier="request"]::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);outline:1px solid currentColor;outline-offset:-1px}
+.tier[data-tier="briefing"]::before{background:transparent;outline:1px solid currentColor;outline-offset:-1px}
+.def-frame{margin:0 var(--aid-space-8);border-inline:var(--aid-border-width-default) solid var(--aid-color-border-default)}
+.ledger{display:grid;grid-template-columns:232px minmax(0,1fr);border-bottom:var(--aid-border-width-default) solid var(--aid-color-border-default)}
+.ledger .rail{padding:var(--aid-space-8) var(--aid-space-6);border-right:var(--aid-border-width-default) solid var(--aid-color-border-default);display:flex;flex-direction:column;gap:var(--aid-space-3)}
+.ledger .body{padding:var(--aid-space-12) var(--aid-space-12);display:flex;flex-direction:column;gap:var(--aid-space-8);min-width:0}
+.ledger .body.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--aid-space-10)}
+.cellimg{margin:0;position:relative;min-height:360px;background:var(--aid-color-surface-sunken)}
+.cellimg.short{min-height:180px;height:180px}
+.cellimg img{position:absolute;inset:0;filter:grayscale(.6) contrast(1.05)}
+.cellimg figcaption{position:absolute;left:0;bottom:0;padding:var(--aid-space-1) var(--aid-space-2);background:var(--aid-color-surface-default);color:var(--aid-color-text-secondary)}
+.cells{display:grid;border-top:var(--aid-border-width-default) solid var(--aid-color-border-default);border-left:var(--aid-border-width-default) solid var(--aid-color-border-default)}
+.cells.two{grid-template-columns:repeat(2,1fr)}.cells.three{grid-template-columns:repeat(3,1fr)}.cells.four{grid-template-columns:repeat(4,1fr)}
+.cell{padding:var(--aid-space-6);border-right:var(--aid-border-width-default) solid var(--aid-color-border-default);border-bottom:var(--aid-border-width-default) solid var(--aid-color-border-default);display:flex;flex-direction:column;gap:var(--aid-space-3);min-width:0}
+.seq-body.def{grid-template-columns:1fr 340px}
+.seq-body.def .map{position:sticky;top:var(--aid-space-8);border:var(--aid-border-width-default) solid var(--aid-color-border-default);border-radius:0}
+.seq-steps.def{border-top:var(--aid-border-width-default) solid var(--aid-color-border-default);gap:0}
+.seq-steps.def li{padding:var(--aid-space-5) 0;border-bottom:var(--aid-border-width-default) solid var(--aid-color-border-default);display:flex;flex-direction:column;gap:var(--aid-space-2)}
+.def-seq .held{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--t,1))}
+.def-seq .switch{opacity:0;transition:opacity var(--aid-motion-transition-duration) var(--aid-motion-transition-easing)}
+.def-seq.s3 .switch,.def-seq:not(.js) .switch{opacity:1}
+.def-seq .convoy,.def-seq .switch{transform:translate(var(--cx,600px),var(--cy,80px))}
+/* Reduced motion: the finished diagram, every step readable, nothing scrubs. */
+[data-seq].still .seq-mark circle,[data-seq].still .seq-steps .ph,[data-seq].still .seq-steps h3,[data-seq].still .switch{transition:none}
 
 /* Lesson pins: show where each idea came from */
 .show-lessons .screen [data-l]{position:relative;outline:2px dashed var(--rv-accent);outline-offset:3px}
@@ -212,6 +272,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
       <div class="grp"><span class="rv-label">Screen</span><div class="seg" id="c-screen"></div></div>
       <div class="grp"><span class="rv-label">Mode</span><div class="seg" id="c-mode"></div></div>
       <div class="grp"><span class="rv-label">View</span><div class="seg" id="c-view"></div></div>
+      <div class="grp"><span class="rv-label">Motion</span><div class="seg" id="c-motion"></div></div>
       <div class="grp"><div class="seg" id="c-lessons"></div></div>
     </div>
     <p class="note" id="pv-note"></p>
@@ -331,38 +392,38 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
 
   /* ---------- AID IoT screens ---------- */
   const iotLanding = (b) => `${iotNav(b)}
-    <div class="sec grid2">
-      <div class="stack-lg">
-        <span class="eb">Engineered in India · device to dashboard</span>
+    <section class="iot-hero" data-l="3">
+      <div class="photo">${img('iot-5', 'Sensor box in a pomegranate orchard at golden hour')}
+        <div class="aid-card reading"><div class="row" style="justify-content:space-between"><strong class="sm">Soil node ${D('4471', true)}</strong>${st('normal', 'Normal')}</div>
+          <div class="row" style="gap:24px;margin-top:8px"><div class="aid-kpi small"><span class="aid-kpi__label">Moisture</span><span class="aid-kpi__value">31%</span></div><div class="aid-kpi small"><span class="aid-kpi__label">Last report</span><span class="aid-kpi__value">14:41</span></div></div></div>
+      </div>
+      <div class="over">
         <h1 class="d">Understood first. Built to fit.</h1>
         <p class="lead">We start with the problem on your floor, then build the hardware, firmware and software around it, and stay to run it.</p>
         <div class="row"><span data-l="4">${btn('Tell us the problem')}</span>${btn('See how it works', 'secondary')}</div>
-        <div class="row" data-l="5"><span class="aid-chip">${D('—')} devices reporting</span><span class="aid-chip">${D('—')} sites</span><span class="aid-chip">Proof figures pending</span></div>
+        <p class="cap2">Engineered in India, from device to dashboard.</p>
       </div>
-      <div class="ph" style="height:440px;position:relative" data-l="3">${img('iot-5', 'Sensor box in a pomegranate orchard at golden hour')}
-        <div class="aid-card" style="position:absolute;left:20px;bottom:20px;padding:14px 16px;min-width:270px">
-          <div class="row" style="justify-content:space-between"><span class="eb">Soil node ${D('4471')}</span>${st('normal', 'Normal')}</div>
-          <div class="row" style="gap:20px;margin-top:6px"><div class="aid-kpi small"><span class="aid-kpi__label">Moisture</span><span class="aid-kpi__value">31%</span></div><div class="aid-kpi small"><span class="aid-kpi__label">Last report</span><span class="aid-kpi__value">14:41</span></div></div>
-        </div>
+    </section>
+    <section class="sec iot-seq" data-seq="iot" data-l="3">
+      <div class="seq-head"><h2 class="h1">Three nodes, one fix</h2><p class="lead">Every AID system is the same three steps, built by one team. Follow one reading from a field to a decision.</p></div>
+      <div class="seq-body">
+        <svg class="seq-mark" viewBox="-8 -8 136 128" aria-hidden="true">
+          <line class="e1" x1="25.93" y1="79.5" x2="50.07" y2="34.5" pathLength="1"/><line class="e2" x1="69.93" y1="34.5" x2="94.07" y2="79.5" pathLength="1"/><line class="e3" x1="83" y1="98" x2="37" y2="98" pathLength="1"/>
+          <circle class="n1" cx="16" cy="98" r="8.5"/><circle class="n2" cx="60" cy="16" r="8.5"/><circle class="n3" cx="104" cy="98" r="8.5"/></svg>
+        <ol class="seq-steps">${[['Sense', 'A soil node in block B reads moisture every ten minutes, built in-house for heat, dust and monsoon.', 'iot-4', `Reading ${D('31%')} at ${D('14:41')}`], ['Connect', 'It sends over LoRa to the farm gateway, and holds its readings when the link drops.', 'iot-6', `Buffered ${D('6 min')}, then caught up`], ['Decide', 'Signal sees block B drying faster than the rest and tells the farm manager before the afternoon watering.', 'iot-1', `Alert to ${D('1')} person, not a dashboard of ${D('40')}`]].map(([t, x, i, d], k) => `
+          <li data-step="${k}"><div class="ph">${img(i, t)}</div><div class="stack"><h3 class="h2">${t}</h3><p class="mut">${x}</p><span class="sm">${d}</span></div></li>`).join('')}</ol>
       </div>
-    </div>
-    <div class="sec stack-lg" data-l="3">
-      <div class="stack"><span class="eb">How it works</span><h2 class="h1">Three nodes, one fix</h2><p class="lead" style="max-width:62ch">Every AID system is the same three steps, built by one team: a device senses, a connection carries it, and Signal turns it into a decision.</p></div>
-      <div class="grid3">
-        ${[['Sense', 'Trackers, sensors and bridges built in-house for Indian conditions.', 'iot-4'], ['Connect', 'Cellular, LoRa or satellite, with buffering when the network drops.', 'iot-6'], ['Decide', 'Signal shows what changed, what it means, and who should act.', 'iot-1']].map(([t, s, i], k) => `
-          <div class="aid-card stack" style="padding:0;overflow:hidden"><div style="height:170px">${img(i, t)}</div><div class="stack" style="padding:20px"><span class="fig"><span class="fn">Fig ${k + 1}</span></span><h3 class="h3">${t}</h3><p class="mut sm">${s}</p></div></div>`).join('')}
-      </div>
-    </div>
-    <div class="sec stack-lg" data-l="1">
-      <div class="row" style="justify-content:space-between;align-items:end"><div class="stack"><span class="eb">Products</span><h2 class="h1">Five families, named by the job</h2></div><a class="lnk">All products →</a></div>
-      <div class="grid5">${[['Fleet &amp; Mobility', 'Know where every vehicle is, and why it stopped.'], ['Cold Chain', 'Keep produce in range from farm to shelf.'], ['Industrial Connectivity', 'Bring old machines onto one network.'], ['Connected Machines', 'Run cleaners and vending remotely.'], ['Business Software', 'Orders, stock and service in one place.']].map(([t, s]) => `
-        <div class="aid-card stack" style="padding:20px">${glyph('connected')}<h3 class="h3" style="font-size:20px">${t}</h3><p class="mut sm">${s}</p></div>`).join('')}</div>
-    </div>
-    <div class="sec stack-lg" data-l="2">
-      <div class="stack"><span class="eb">Industries</span><h2 class="h1">Where our systems run</h2></div>
-      <div class="grid3">${[['iot-1', 'Cold storage', 'Pune'], ['iot-2', 'Logistics depots', 'Nashik'], ['iot-3', 'Machining', 'Rajkot']].map(([i, t, p]) => `
-        <div class="stack"><div class="ph" style="height:220px">${img(i, t)}</div><div class="row" style="justify-content:space-between"><h3 class="h3" style="font-size:20px">${t}</h3><span class="cap2">${p}</span></div></div>`).join('')}</div>
-    </div>
+    </section>
+    <section class="sec iot-families" data-l="1">
+      <div class="row" style="justify-content:space-between;align-items:end"><h2 class="h1">Five families, named by the job</h2><a class="lnk">All products →</a></div>
+      <ol class="iot-index">${[['Fleet &amp; Mobility', 'Know where every vehicle is, and why it stopped.', 'iot-2'], ['Cold Chain', 'Keep produce in range from farm to shelf.', 'iot-1'], ['Industrial Connectivity', 'Bring old machines onto one network.', 'iot-3'], ['Connected Machines', 'Run cleaners and vending remotely.', 'iot-6'], ['Business Software', 'Orders, stock and service in one place.', 'iot-4']].map(([t, x, i]) => `
+        <li><div class="thumb">${img(i, '')}</div><h3 class="h2">${t}</h3><p class="lead">${x}</p><a class="lnk">Explore</a></li>`).join('')}</ol>
+    </section>
+    <section class="sec iot-places" data-l="2">
+      <h2 class="h1">Where our systems run</h2>
+      <div class="places">${[['iot-1', 'Cold storage', 'Pune'], ['iot-2', 'Logistics depots', 'Nashik'], ['iot-3', 'Machining', 'Rajkot']].map(([i, t, p]) => `
+        <figure><div class="ph">${img(i, t)}</div><figcaption><strong>${t}</strong><span class="cap2">${p}</span></figcaption></figure>`).join('')}</div>
+    </section>
     <div class="sec"><div class="band grid2" style="grid-template-columns:1.4fr 1fr" data-l="8" data-pattern="0.22"><div class="stack"><h2 class="h1">Tell us the problem.</h2><p class="lead">We come back with how we would solve it, in plain language, before we talk about products.</p></div><div class="row" style="justify-content:flex-end">${btn('Tell us the problem')}</div></div></div>
     ${foot()}`;
 
@@ -423,24 +484,51 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     </div></div>`;
 
   /* ---------- AID Defence screens ---------- */
-  const defLanding = (b) => `${defNav(b)}
-    <div class="sec grid2">
-      <div class="stack-lg"><span class="eb">AID Defence · Lighthouse</span>
-        <h1 class="d">Every vehicle on one screen, readable at night.</h1>
-        <p class="lead">Lighthouse is the command software for the NAVIC convoy management system. Built, hosted and supported in India.</p>
-        <div class="row"><span data-l="4">${btn('Request a private briefing')}</span><a class="lnk" data-l="6">What we can share publicly →</a></div></div>
-      <div class="ph" style="height:420px">${img('def-2', 'Empty mountain road at dusk')}</div>
+  const tier = (t) => `<span class="tier" data-tier="${t}">${{ public: 'Public', request: 'On request', briefing: 'Briefing only' }[t]}</span>`;
+  const convoyMap = () => `<svg viewBox="0 0 640 360" role="img" aria-label="Sample route across terrain: four vehicles, one halt, one link switch">
+    <g fill="none" stroke="var(--aid-color-border-subtle)" stroke-width="1.5"><path d="M0 300 C120 260 200 290 320 240 S520 200 640 230"/><path d="M0 250 C140 210 220 240 330 190 S520 150 640 175"/><path d="M0 200 C150 160 240 190 340 140 S520 100 640 120"/><path d="M0 150 C160 110 250 140 350 95 S520 60 640 70"/></g>
+    <path class="planned" d="M40 320 C150 280 230 250 300 200 S430 140 600 80" fill="none" stroke="var(--aid-color-border-strong)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path class="held" d="M40 320 C150 280 230 250 300 200 S430 140 600 80" fill="none" stroke="var(--aid-color-text-link)" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+    <g class="wp" fill="var(--aid-color-surface-default)" stroke="var(--aid-color-border-strong)" stroke-width="2"><rect x="34" y="314" width="12" height="12"/><rect x="294" y="194" width="12" height="12"/><rect x="594" y="74" width="12" height="12"/></g>
+    <g class="convoy"><rect x="-12" y="-9" width="24" height="18" rx="2" fill="var(--aid-symbology-affiliation-friend-fill)" stroke="var(--aid-symbology-affiliation-friend-frame)" stroke-width="2"/></g>
+    <g class="switch"><circle r="22" fill="none" stroke="var(--aid-status-caution-fill)" stroke-width="3"/><text y="-30" text-anchor="middle" font-size="13" font-family="var(--aid-type-data-family)" fill="var(--aid-color-text-primary)">SatCom</text></g></svg>`;
+  const defLanding = (b) => `<div class="tierbar"><span>${tier('public')} This page is cleared for open release.</span><span>Detail marked ${tier('request')} or ${tier('briefing')} is shared in person.</span></div>
+    ${defNav(b)}
+    <div class="def-frame">
+      <section class="ledger">
+        <div class="rail">${tier('public')}<span class="cap2">Lighthouse · NAVIC convoy management</span></div>
+        <div class="body grid2" style="align-items:stretch">
+          <div class="stack-lg" style="justify-content:center"><h1 class="d">Every vehicle on one screen, readable at night.</h1>
+            <p class="lead">Lighthouse is the command software for the NAVIC convoy management system. Built, hosted and supported in India.</p>
+            <div class="row"><span data-l="4">${btn('Request a private briefing')}</span><a class="lnk" data-l="6">What we can share publicly →</a></div></div>
+          <figure class="cellimg">${img('def-2', 'Empty mountain road at dusk')}<figcaption class="cap2">Illustration · not a real location</figcaption></figure>
+        </div>
+      </section>
+      <section class="ledger def-seq" data-seq="def" data-l="6">
+        <div class="rail">${tier('public')}<span class="cap2">How a convoy is held</span></div>
+        <div class="body"><h2 class="h1">One route, held from plan to arrival</h2>
+          <div class="seq-body def"><div class="map">${convoyMap()}</div>
+            <ol class="seq-steps def">${[['Plan', 'The route, halts and handovers are set before the convoy moves.', `Waypoints ${D('9')} · ${D('212 km')}`], ['Track', 'Every vehicle reports its NavIC position; the picture updates every few seconds.', `${D('4')} vehicles · fix ${D('3 s')} ago`], ['Hold', 'When a cellular link drops, the vehicle switches to satellite and the picture stays current.', `Link ${D('SatCom')} · no gap in position`]].map(([t, x, d], k) => `
+              <li data-step="${k}"><h3 class="h2">${t}</h3><p class="mut">${x}</p><span class="sm">${d}</span></li>`).join('')}</ol></div></div>
+      </section>
+      <section class="ledger" data-l="6">
+        <div class="rail">${tier('public')}<span class="cap2">Missions</span></div>
+        <div class="body"><h2 class="h1">Two missions, powered by Lighthouse</h2>
+          <div class="cells two">${[['Move convoys safely', 'Plan, track and hand over convoys across terrain where networks come and go.', 'def-3'], ['Keep command when links fail', 'NavIC positioning with satellite fallback keeps the picture current offline.', 'def-1']].map(([t, x, i]) => `
+            <article class="cell"><figure class="cellimg short">${img(i, t)}</figure><h3 class="h3">${t}</h3><p class="mut sm">${x}</p><a class="lnk sm">Read more →</a></article>`).join('')}</div></div>
+      </section>
+      <section class="ledger" data-l="6">
+        <div class="rail"><span class="cap2">Disclosure</span></div>
+        <div class="body"><h2 class="h1">What we share, and where</h2><p class="lead" style="max-width:64ch">Some detail is public, some is on request, and some only in a private briefing. We say which is which.</p>
+          <div class="cells three">${[['public', ['What Lighthouse does', 'Supported hardware families', 'Deployment models']], ['request', ['Technical brochure', 'Integration guide', 'Certifications']], ['briefing', ['Performance and ranges', 'Deployments and users', 'Roadmap']]].map(([t, items]) => `
+            <div class="cell">${tier(t)}<ul class="sm" style="margin:0;padding-left:18px;display:grid;gap:6px">${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>
+      </section>
+      <section class="ledger" data-l="5">
+        <div class="rail">${tier('public')}<span class="cap2">Trust</span></div>
+        <div class="body"><h2 class="h1">Sovereign by design</h2><p class="lead" style="max-width:64ch">Runs on your servers or fully air-gapped. Engineered, built and supported in India. No data leaves your network.</p>
+          <div class="cells four">${[['Self-hosted', 'On-premises or air-gapped'], ['Indian-engineered', 'Hardware and software in-house'], ['Night-ready', 'Red-shifted night mode'], ['Supported', 'Field support in India']].map(([t, x]) => `<div class="cell"><strong>${t}</strong><span class="cap2">${x}</span></div>`).join('')}</div></div>
+      </section>
     </div>
-    <div class="sec stack-lg" data-l="6"><div class="stack"><span class="eb">Missions</span><h2 class="h1">Two missions, powered by Lighthouse</h2></div>
-      <div class="grid2" style="align-items:stretch">
-        ${[['Move convoys safely', 'Plan, track and hand over convoys across terrain where networks come and go.', 'def-3'], ['Keep command when links fail', 'NavIC positioning with satellite fallback keeps the picture current offline.', 'def-1']].map(([t, s, i]) => `
-          <div class="aid-card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr"><div style="min-height:220px">${img(i, t)}</div><div class="stack" style="padding:24px"><h3 class="h3">${t}</h3><p class="mut sm">${s}</p><a class="lnk sm" style="margin-top:auto">Read more →</a></div></div>`).join('')}
-      </div></div>
-    <div class="sec stack-lg" data-l="6"><div class="stack"><span class="eb">Disclosure</span><h2 class="h1">What we share, and where</h2><p class="lead" style="max-width:64ch">Some detail is public, some is on request, and some only in a private briefing. We say which is which.</p></div>
-      <div class="grid3">${[['Public', ['What Lighthouse does', 'Supported hardware families', 'Deployment models']], ['On request', ['Technical brochure', 'Integration guide', 'Certifications']], ['Briefing only', ['Performance and ranges', 'Deployments and users', 'Roadmap']]].map(([t, items], k) => `
-        <div class="aid-card stack"><div class="row" style="justify-content:space-between"><h3 class="h3" style="font-size:20px">${t}</h3>${st(['normal', 'standby', 'caution'][k], ['Open', 'Ask', 'Brief'][k])}</div><ul class="sm mut" style="margin:0;padding-left:18px;display:grid;gap:4px">${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>
-    <div class="sec grid2" data-l="5" data-pattern="0.14"><div class="stack"><span class="eb">Trust</span><h2 class="h1">Sovereign by design</h2><p class="lead">Runs on your servers or fully air-gapped. Engineered, built and supported in India. No data leaves your network.</p></div>
-      <div class="grid2" style="gap:16px">${[['Self-hosted', 'On-premises or air-gapped'], ['Indian-engineered', 'Hardware and software in-house'], ['Night-ready', 'Red-shifted night mode'], ['Supported', 'Field support in India']].map(([t, s]) => `<div class="panel stack" style="gap:4px"><strong>${t}</strong><span class="cap2">${s}</span></div>`).join('')}</div></div>
     ${foot()}`;
 
   const defProduct = (b) => `${defNav(b, 'Lighthouse')}
@@ -484,7 +572,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     'aid-iot': [['landing', 'Landing', iotLanding], ['product', 'Product page', iotProduct], ['app', 'Signal dashboard', iotDash]],
     'aid-defence': [['landing', 'Landing', defLanding], ['product', 'Lighthouse page', defProduct], ['app', 'Lighthouse console', defConsole]],
   };
-  const S = { brand: 'aid-iot', route: { 'aid-iot': 'copper', 'aid-defence': 'brass' }, screen: 'landing', mode: { 'aid-iot': 'light', 'aid-defence': 'dark' }, view: 'one', lessons: false };
+  const S = { brand: 'aid-iot', route: { 'aid-iot': 'copper', 'aid-defence': 'brass' }, screen: 'landing', mode: { 'aid-iot': 'light', 'aid-defence': 'dark' }, view: 'one', motion: 'full', lessons: false };
   try { Object.assign(S, JSON.parse(localStorage.getItem('aid-ui-previews') || '{}')); } catch {}
   const save = () => { try { localStorage.setItem('aid-ui-previews', JSON.stringify(S)); } catch {} };
 
@@ -496,6 +584,31 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
   const swatch = (brand, r) => `<span class="sw" style="background:var(--route-600)" data-brand="${brand}" data-route="${r}"></span>`;
 
   const stagesEl = document.getElementById('stages');
+  /* ---------- Scroll-led sequences: progress through the section drives the steps; reduced motion shows the end state ---------- */
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const reduceMotion = () => S.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function scrub() {
+    const still = reduceMotion();
+    for (const el of stagesEl.querySelectorAll('[data-seq]')) {
+      el.classList.add('js'); el.classList.toggle('still', still);
+      let p = 1;
+      if (!still) { const r = el.getBoundingClientRect(); p = clamp01((innerHeight * 0.7 - r.top) / Math.max(1, r.height * 0.75)); }
+      const s = [0, 1, 2].map((i) => clamp01(p * 3 - i));
+      s.forEach((v, i) => { el.style.setProperty(`--s${i + 1}`, v.toFixed(3)); el.classList.toggle(`s${i + 1}`, v >= 0.999); });
+      el.classList.toggle('n3on', s[2] >= 0.5);
+      el.querySelectorAll('[data-step]').forEach((li, i) => li.classList.toggle('on', i === 0 ? p > 0 : s[i] > 0.15));
+      if (el.dataset.seq === 'def') {
+        const path = el.querySelector('.held'); const t = still ? 1 : clamp01((p - 1 / 3) * 1.5);
+        el.style.setProperty('--t', t.toFixed(3));
+        const pt = path.getPointAtLength(path.getTotalLength() * Math.max(t, 0.001));
+        el.style.setProperty('--cx', `${pt.x.toFixed(1)}px`); el.style.setProperty('--cy', `${pt.y.toFixed(1)}px`);
+      }
+    }
+  }
+  let scrubQueued = false;
+  addEventListener('scroll', () => { if (!scrubQueued) { scrubQueued = true; requestAnimationFrame(() => { scrubQueued = false; scrub(); }); } }, { passive: true });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', scrub);
+
   function fit() {
     for (const vp of stagesEl.querySelectorAll('.viewport')) {
       const sc = vp.querySelector('.scaler'); const s = vp.clientWidth / 1280;
@@ -510,6 +623,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     seg('c-screen', screens.map(([k, l]) => [k, l]), S.screen, (k) => { S.screen = k; });
     seg('c-mode', [['light', 'Light'], ['dark', 'Dark'], ['night', 'Night']], S.mode[brand], (k) => { S.mode[brand] = k; });
     seg('c-view', [['one', 'One route'], ['compare', 'Compare all three']], S.view, (k) => { S.view = k; });
+    seg('c-motion', [['full', 'Full'], ['reduced', 'Reduced']], S.motion, (k) => { S.motion = k; });
     seg('c-lessons', [['on', 'Show lessons']], S.lessons ? 'on' : '', () => { S.lessons = !S.lessons; });
     document.getElementById('previews').classList.toggle('show-lessons', S.lessons);
     const tpl = screens.find(([k]) => k === S.screen)[2];
@@ -520,6 +634,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     document.getElementById('pv-note').textContent = `${brand === 'aid-iot' ? 'AID IoT' : 'AID Defence'} · ${screens.find(([k]) => k === S.screen)[1]}. Built from the brand library tokens and components; only the brand palette and neutrals change between routes. Figures are sample values. ${kit() ? 'Logo: modernised current mark.' : 'Logo: current mark in one colour (modernised versions are in progress).'}`;
     paintPatterns();
     fit();
+    scrub();
     stagesEl.querySelectorAll('img').forEach((i) => i.addEventListener('load', fit, { once: true }));
   }
   new ResizeObserver(fit).observe(stagesEl);
