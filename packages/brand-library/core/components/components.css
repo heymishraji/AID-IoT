@@ -166,7 +166,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--aid-space-inline-xs);
-  min-height: calc(var(--aid-size-control-height) - 2 * var(--aid-space-inset-xs) - 2 * var(--aid-border-width-default));
+  min-height: var(--aid-size-target-min);
   min-width: var(--aid-size-target-min);
   padding-inline: var(--aid-space-inset-sm);
   border: var(--aid-border-width-default) solid transparent;
@@ -185,9 +185,6 @@
   border-color: var(--aid-color-border-selected);
 }
 .aid-toggle:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); background: transparent; cursor: not-allowed; }
-/* The group's inner controls are shorter than 44px; the padded group keeps every target ≥ 44px tall in total.
-   On touch screens the toggles take the full control height instead. */
-@media (pointer: coarse) { .aid-toggle { min-height: var(--aid-size-target-min); } }
 
 /* ---------- Tabs: role="tablist" > role="tab" with aria-selected; arrow keys move between tabs (see README). ---------- */
 .aid-tabs {
@@ -285,7 +282,9 @@ button.aid-chip[aria-pressed="true"] { background: var(--aid-color-surface-selec
 button.aid-chip:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); border-color: var(--aid-color-border-disabled); cursor: not-allowed; }
 
 /* ---------- KPI tile: label, value (data face), optional context line. No decorative accent. ---------- */
-.aid-kpi { display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); min-width: 0; container-type: inline-size; }
+/* The value scales with the tile (container query), so the tile needs a width of its own: a grid track, or the
+   flex basis below when tiles sit in a row. Size containment would otherwise collapse it to nothing. */
+.aid-kpi { display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); flex: 1 1 8rem; min-inline-size: 8rem; container-type: inline-size; }
 .aid-kpi__label { font-size: var(--aid-type-label-size); font-weight: var(--aid-type-label-weight); color: var(--aid-color-text-secondary); }
 .aid-kpi__value {
   font-family: var(--aid-type-data-family);

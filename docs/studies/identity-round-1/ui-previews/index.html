@@ -721,7 +721,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     stagesEl.className = 'stages' + (S.view === 'compare' ? ' three' : '') + (S.device === 'phone' ? ' phones' : '');
     document.getElementById('barsum').textContent = `Preview settings: ${brand === 'aid-iot' ? 'AID IoT' : 'AID Defence'} · ${routes.find(([k]) => k === S.route[brand])[1]} · ${screens.find(([k]) => k === S.screen)[1]} · ${S.mode[brand]} · ${S.device}`;
     stagesEl.innerHTML = list.map(([r, label]) => `<div class="stage"><div class="cap">${swatch(brand, r)}${label} · ${S.mode[brand]}</div>
-      <div class="viewport"><div class="scaler"><div class="screen${S.device === 'phone' ? ' phone' : ''}" data-brand="${brand}" data-route="${r}" data-mode="${S.mode[brand]}" data-density="comfortable">${tpl(brand)}</div></div></div></div>`).join('');
+      <div class="viewport"><div class="scaler" inert><div class="screen${S.device === 'phone' ? ' phone' : ''}" data-brand="${brand}" data-route="${r}" data-mode="${S.mode[brand]}" data-density="comfortable">${tpl(brand)}</div></div></div></div>`).join('');
     document.getElementById('pv-note').textContent = `${brand === 'aid-iot' ? 'AID IoT' : 'AID Defence'} · ${screens.find(([k]) => k === S.screen)[1]}. Built from the brand library tokens and components; only the brand palette and neutrals change between routes. Figures are sample values. ${kit() ? 'Logo: modernised current mark.' : 'Logo: current mark in one colour (modernised versions are in progress).'}`;
     paintPatterns();
     fit();
