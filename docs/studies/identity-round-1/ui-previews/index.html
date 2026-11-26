@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AID UI Previews</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +40,7 @@ button:focus-visible{outline:3px solid var(--rv-accent);outline-offset:2px}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}
 .lesson{background:var(--rv-panel);border:1px solid var(--rv-line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .lesson .n{font:700 .78rem var(--rv-mono);color:var(--rv-accent)}
-.lesson h3{margin:0;font:700 1.12rem/1.3 var(--rv-font);text-wrap:balance}
+.lesson h2{margin:0;font:700 1.12rem/1.3 var(--rv-font);text-wrap:balance}
 .lesson dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:.92rem}
 .lesson dt{color:var(--rv-muted);font-weight:600}
 .lesson dd{margin:0}
@@ -245,7 +249,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<div class="wrap">
+<main class="wrap">
   <header style="display:flex;flex-direction:column;gap:10px">
     <span class="rv-label">AID brand identity · round 1 · 30 Oct 2026</span>
     <h1 class="rv">What the research teaches, and how it looks on AID screens</h1>
@@ -259,52 +263,52 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
   <!-- ===================== WHAT WE LEARNED ===================== -->
   <section id="learned" class="panelcol" role="tabpanel" aria-labelledby="t-learned">
     <div class="lessons">
-      <article class="lesson"><span class="aid-table__num">LESSON 1</span><h3>Name products by the job they do, not the part number</h3>
+      <article class="lesson"><span class="n">LESSON 1</span><h2>Name products by the job they do, not the part number</h2>
         <dl><dt>Best do</dt><dd>Families and pages are named for the outcome; model codes live on the datasheet.</dd>
         <dt>AID does</dt><dd>Five AID IoT families named by job (Fleet &amp; Mobility, Cold Chain, Industrial Connectivity, Connected Machines, Business Software). Product pages lead with a descriptive heading: "Vehicle tracker for fleets that cannot go dark".</dd>
         <dt>See it</dt><dd>IoT landing (families), IoT product page (heading, model code).</dd></dl>
         <span class="who">From Samsara, Samsara Vehicle Gateway, Disruptive Technologies, Stripe</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 2</span><h3>Navigate on two axes: what it is, and what it solves</h3>
+      <article class="lesson"><span class="n">LESSON 2</span><h2>Navigate on two axes: what it is, and what it solves</h2>
         <dl><dt>Best do</dt><dd>A Products menu beside an Outcomes or Industries menu, so buyers enter by either door.</dd>
         <dt>AID does</dt><dd>AID IoT navigation: Products · Outcomes · Industries · Signal platform. Industries shown with real places.</dd>
         <dt>See it</dt><dd>IoT landing navigation and industries row.</dd></dl>
         <span class="who">From Stripe, Samsara, Atlassian Collections</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 3</span><h3>Show the mechanism, not the atmosphere</h3>
+      <article class="lesson"><span class="n">LESSON 3</span><h2>Show the mechanism, not the atmosphere</h2>
         <dl><dt>Best do</dt><dd>One worked example or numbered figure explains how it works; hardware and software appear in the same frame.</dd>
         <dt>AID does</dt><dd>"Three nodes, one fix": sense, connect, decide, the same story as the logo. Hero images show the device in place with live data beside it.</dd>
         <dt>See it</dt><dd>IoT landing hero and mechanism, product page figures.</dd></dl>
         <span class="who">From Linear, Tractian, Augury, Framework</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 4</span><h3>Ask for a conversation, not a checkout</h3>
+      <article class="lesson"><span class="n">LESSON 4</span><h2>Ask for a conversation, not a checkout</h2>
         <dl><dt>Best do</dt><dd>A human call to action, repeated calmly: talk to a person, request a briefing.</dd>
         <dt>AID does</dt><dd>AID IoT: "Tell us the problem". AID Defence: "Request a private briefing". One primary action per view.</dd>
         <dt>See it</dt><dd>Every landing and product page.</dd></dl>
         <span class="who">From Blues, Epirus, Saab</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 5</span><h3>Prove it calmly, with evidence people can take away</h3>
+      <article class="lesson"><span class="n">LESSON 5</span><h2>Prove it calmly, with evidence people can take away</h2>
         <dl><dt>Best do</dt><dd>A short credibility strip, downloadable factbooks and datasheets, a trust centre. The weak ones pile on badges and awards.</dd>
         <dt>AID does</dt><dd>A proof strip that stays empty until leadership confirms numbers; datasheets and installation guides as downloads; a Defence trust section on sovereignty.</dd>
         <dt>See it</dt><dd>IoT landing proof strip, product downloads, Defence trust.</dd></dl>
         <span class="who">From Zen Technologies, DroneShield, Skydio, Saab; avoid Dedrone's badge wall</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 6</span><h3>Disclose in tiers for sensitive products</h3>
+      <article class="lesson"><span class="n">LESSON 6</span><h2>Disclose in tiers for sensitive products</h2>
         <dl><dt>Best do</dt><dd>Public key facts, configurations in prose, performance only in a briefing; missions "powered by" one platform.</dd>
         <dt>AID does</dt><dd>AID Defence states what is public, what is on request and what is briefing-only. Missions are "powered by Lighthouse".</dd>
         <dt>See it</dt><dd>Defence landing (tiers, missions), Lighthouse page.</dd></dl>
         <span class="who">From Anduril Sentry and Counter Intrusion, Saab Gripen</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 7</span><h3>Restraint is the identity</h3>
+      <article class="lesson"><span class="n">LESSON 7</span><h2>Restraint is the identity</h2>
         <dl><dt>Best do</dt><dd>One brand colour plus neutrals; colour reserved for meaning; less chrome, softer borders. One colour change can separate whole brands.</dd>
         <dt>AID does</dt><dd>One colour per brand. Status colours (normal, caution, serious, critical) are reserved and never brand-coloured. Colour marks the one action and the data that matters.</dd>
         <dt>See it</dt><dd>Every screen; dashboard and console status chips.</dd></dl>
         <span class="who">From Polestar, Nothing, Teenage Engineering, Linear, Siemens Healthineers, GOV.UK</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 8</span><h3>A mark with behaviour, type with a detail</h3>
+      <article class="lesson"><span class="n">LESSON 8</span><h2>A mark with behaviour, type with a detail</h2>
         <dl><dt>Best do</dt><dd>Marks that move and change state; symbols that work alone; one detail shared between type and symbol.</dd>
         <dt>AID does</dt><dd>The modernised current mark gives a loader, state glyphs and a pattern; the data face's slashed zero and open 4 are the type detail.</dd>
         <dt>See it</dt><dd>Dashboard and console loaders and state glyphs (from the logo work).</dd></dl>
         <span class="who">From Mozilla, Decathlon, Rivian, Walmart, Lamborghini</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 9</span><h3>Step out of the category's sameness</h3>
+      <article class="lesson"><span class="n">LESSON 9</span><h2>Step out of the category's sameness</h2>
         <dl><dt>Best do</dt><dd>Choose colour and art direction by auditing competitors, then go where they are not.</dd>
         <dt>AID does</dt><dd>AID IoT avoids navy and orange glow (Copper, Indigo, Jamun). AID Defence avoids monochrome grey and black-and-red threat looks (Brass, Glacier, Bone accents).</dd>
         <dt>See it</dt><dd>Compare view: three routes on the same screen.</dd></dl>
         <span class="who">From Innomotics, Castelion; avoid Anduril's baseline, Geotab's blue, DroneShield's drama</span></article>
-      <article class="lesson"><span class="aid-table__num">LESSON 10</span><h3>The parent is a signature, not a storefront</h3>
+      <article class="lesson"><span class="n">LESSON 10</span><h2>The parent is a signature, not a storefront</h2>
         <dl><dt>Best do</dt><dd>The holding company governs and signs; the brands do the talking.</dd>
         <dt>AID does</dt><dd>Inordinate Industrial Innovation appears only in legal footers. Neither brand names the other.</dd>
         <dt>See it</dt><dd>Every footer.</dd></dl>
@@ -343,7 +347,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     <p class="note" id="pv-note"></p>
     <div class="stages" id="stages"></div>
   </section>
-</div>
+</main>
 
 <script>
 (() => {
@@ -406,10 +410,18 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
   /* ---------- Tabs ---------- */
   const tabs = { learned: document.getElementById('t-learned'), previews: document.getElementById('t-previews') };
   const showTab = (k) => {
-    for (const [id, t] of Object.entries(tabs)) { const on = id === k; t.setAttribute('aria-selected', String(on)); document.getElementById(id).hidden = !on; }
+    for (const [id, t] of Object.entries(tabs)) { const on = id === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(id).hidden = !on; }
     if (k === 'previews') render();
   };
   tabs.learned.onclick = () => showTab('learned'); tabs.previews.onclick = () => showTab('previews');
+  const order = ['learned', 'previews'];
+  document.querySelector('.tabs[role="tablist"]').addEventListener('keydown', (e) => {
+    const i = order.findIndex((k) => tabs[k] === document.activeElement);
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: order.length - 1 }[e.key];
+    if (i < 0 || next === undefined) return;
+    e.preventDefault();
+    const k = order[(next + order.length) % order.length]; showTab(k); tabs[k].focus();
+  });
 
   /* ---------- Logo: modernised kit if present, else the current mark in one colour ---------- */
   const currentMark = (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">
@@ -676,7 +688,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
 
   function fit() {
     for (const vp of stagesEl.querySelectorAll('.viewport')) {
-      const sc = vp.querySelector('.scaler'); const w = S.device === 'phone' ? 390 : 1280; const s = Math.min(1, vp.clientWidth / w);
+      const sc = vp.querySelector('.scaler'); const w = S.device === 'phone' ? 390 : 1280; const s = S.device === 'phone' ? Math.min(1, vp.clientWidth / w) : vp.clientWidth / w;
       sc.style.width = `${w}px`; vp.style.maxWidth = S.device === 'phone' ? '390px' : '';
       sc.style.transform = `scale(${s})`; vp.style.height = `${Math.ceil(sc.scrollHeight * s)}px`;
     }

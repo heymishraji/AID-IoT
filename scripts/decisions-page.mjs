@@ -38,7 +38,9 @@ const card = (o) => `
       </article>`;
 const updated = log[0]?.date ?? '';
 
-const html = `<meta charset="utf-8">
+const html = `<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
 <title>AID Decision Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">

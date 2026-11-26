@@ -184,7 +184,7 @@ export async function build() {
     let light;
     for (const mode of MODES) {
       const tokens = await runSD(brand, mode, 'comfortable', [
-        { destination: `css/${mode}.css`, format: 'css/variables', options: { selector: sel('mode', mode), outputReferences: true, fileHeader: header(brand, `mode: ${mode}`) } },
+        { destination: `css/${mode}.css`, format: 'css/variables', options: { selector: mode === 'light' ? `${sel('mode', 'light')}, [data-brand="${brand.id}"]:not([data-mode]), [data-brand="${brand.id}"][data-mode="auto"]` : sel('mode', mode), outputReferences: true, fileHeader: header(brand, `mode: ${mode}`) } },
         { destination: `json/${mode}.json`, format: 'json/flat' },
         ...(mode === 'light'
           ? [{ destination: 'css/density-comfortable.css', format: 'css/variables', filter: (t) => fromFile(t, '/density/'), options: { selector: sel('density', 'comfortable'), fileHeader: header(brand, 'density: comfortable') } },
@@ -202,8 +202,15 @@ export async function build() {
 
     const out = path.join(ROOT, 'dist', brand.id);
     // Bundle: modes first, density last (equal specificity, so density overrides the defaults).
-    const bundle = [...MODES.map((m) => `css/${m}.css`), ...DENSITIES.map((d) => `css/density-${d}.css`)]
-      .map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n');
+    // No data-mode (or data-mode="auto") follows the OS: light by default, dark under prefers-color-scheme: dark.
+    // Light's selector already covers both; this block repeats dark's values for them inside the media query.
+    const auto = `[data-brand="${brand.id}"]:not([data-mode]), [data-brand="${brand.id}"][data-mode="auto"]`;
+    const darkCss = fs.readFileSync(path.join(out, 'css/dark.css'), 'utf8');
+    const autoDark = `/* data-mode absent or "auto": follow the operating system's colour scheme. */\n@media (prefers-color-scheme: dark) {\n`
+      + darkCss.slice(darkCss.indexOf(sel('mode', 'dark'))).replace(sel('mode', 'dark'), auto) + '}\n';
+    const parts = [...MODES.map((m) => `css/${m}.css`), ...DENSITIES.map((d) => `css/density-${d}.css`)]
+      .map((f) => fs.readFileSync(path.join(out, f), 'utf8'));
+    const bundle = [parts[0], parts[1], autoDark, ...parts.slice(2)].join('\n');
     writeFile(path.join(out, 'css/tokens.css'), bundle);
     writeFile(path.join(out, 'figma/variables.json'), JSON.stringify({
       note: 'Figma-variables-friendly export. One collection per tier; Color has light/dark/night modes, Density has comfortable/compact. alias = Figma variable name to bind to. FLOAT dimensions are px, durations ms.',

@@ -11,7 +11,7 @@ Status: DRAFT. Structure is real; every visual value is a placeholder.
 ## Rules
 - This brand only. Never use another brand's logo, colours, imagery, templates or voice.
 - Use tokens: web code links `dist/aid-iot/css/tokens.css` and sets
-  `data-brand="aid-iot" data-mode="light|dark|night" data-density="comfortable|compact"`.
+  `data-brand="aid-iot" data-mode="auto|light|dark|night" data-density="comfortable|compact"`.
 - Components and templates use semantic tokens only; never hex, rgb, `--aid-palette-*` or `--aid-brand-*`.
 - Do not override `status`, `focus` (protected, owned by core).
 - To change the identity, edit `tokens/` only, then `npm run build` and `npm run check`.

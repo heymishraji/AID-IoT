@@ -20,7 +20,11 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
 - Semantic tokens for those states: `color.text.placeholder|disabled|link-hover`, `color.surface.disabled|selected`,
   `color.border.disabled|selected`, `radius.inner`, `motion.loading.duration`; all in the contrast check.
 - `.aid-data--wrap` lets a long specification value wrap inside a table (IDs, plates, times and numbers never wrap).
+- `data-mode="auto"` (or no `data-mode`): tokens follow the OS colour scheme, light by default and dark under
+  `prefers-color-scheme: dark`. The sample card uses it.
 ### Changed
+- `core/fonts/fonts.css` now self-hosts both faces from `files/` (no third-party request; works air-gapped);
+  the Google Fonts loader moved to `fonts-google.css` for pages that need italics or Archivo widths.
 - Secondary button border and night `border.strong` raised to 3:1 (were 1.56:1 light, 2.95:1 dark, 1.26:1 night).
   New primitive `color.night.600`.
 - Type: Archivo as the shared text face, Atkinson Hyperlegible Next as the shared data face (replaces the
