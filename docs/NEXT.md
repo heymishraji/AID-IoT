@@ -1,19 +1,15 @@
 # Next steps
 
-0. **Decide whether the repo stays public, then connect the iPad (owner, on GitHub and claude.ai).** Steps: `docs/CLOUD.md`.
-   Why: the repo holds defence strategy and unconfirmed claims, and only the owner can change its visibility.
-1. **Owner review of round 1 (end to end, ready now).** Figma: https://www.figma.com/design/IxAZrYXdTZpYgPzZD8mWSV
-   (start at Cover, then 00 · Read me). UI previews + lessons: https://claude.ai/artifact/6JCbNb5c7mEqH1a7g4dTWB.
-   Logo showcase: https://claude.ai/artifact/JK6tg57QvjLkfzA12ndfvq. Picks needed: modernised mark (Beacon + Facet
-   or Refined), one colour route per brand, imagery to keep.
-   Why: every token value, template and DESIGN.md rule waits on these choices.
-2. **Set the picks into the brand library**: brand palettes and roles (`packages/brand-library/brands/<id>/tokens/`),
-   the mark SVGs into `brands/<id>/assets/logo/`, regenerate the logo files with `node docs/studies/logo-modernisation/build.mjs`,
-   rebuild and run the checks (contrast included).
-   Why: one change propagates to every output, and the checks prove the real values pass AA.
-3. **Close the three library gaps the previews exposed**: night versions of status/symbology/classification, a brand
-   neutral role if a tinted route wins, and calmer status colours.
-   Why: night mode is a Lighthouse requirement, and the bright placeholders clash with every route.
-Also: doodle test and covered-logo test with five people; trademark search (classes 9, 38, 42, 13); a type designer
-checks the AID / IoT wordmark spacing; regenerate the two touchpoint scenes with Indian flags in the background
-(carton, exhibition stand); split PRODUCT-FACTS per brand.
+1. **Owner reviews the fix branch `claude/laughing-darwin-gi78at` (seven commits, one per round), then decides to merge.**
+   Start with the library front door (`packages/brand-library/examples/token-preview.html`, try `?mode=night`) and the
+   identity previews (`docs/studies/identity-round-1/ui-previews/index.html`, Landing for each brand, Device: Phone).
+   Why: nothing reaches main without the owner, and the previews now carry new layout and motion directions.
+2. **Approve or redirect the new Open decisions**: each brand's layout grammar (IoT photographic/editorial, Defence
+   ledger) and signature scroll sequence. Then promote the approved grammar from study CSS into the library.
+   Why: they are recommendations built to show the direction in use, not yet decided, and agents read DESIGN.md as rules.
+3. **Identity round 1 picks (unchanged, still blocking values)**: modernised mark (Beacon + Facet or Refined), one
+   colour route per brand, imagery to keep. Figma: https://www.figma.com/design/IxAZrYXdTZpYgPzZD8mWSV · previews and
+   logo artifacts linked in DECISIONS evidence. Then set them into `brands/<id>/tokens/` and rerun `npm run check`.
+   Why: every token value still waits on these, and the checks now prove contrast and night suitability for real values.
+Also: decide whether the repo stays public (DECISIONS → Security); confirm the customer classification scheme and the
+Lighthouse symbology standard so their placeholder night values can be replaced; tune the bright status placeholders.
