@@ -22,6 +22,11 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
 - `.aid-data--wrap` lets a long specification value wrap inside a table (IDs, plates, times and numbers never wrap).
 - `data-mode="auto"` (or no `data-mode`): tokens follow the OS colour scheme, light by default and dark under
   `prefers-color-scheme: dark`. The sample card uses it.
+- `examples/token-preview.html` is now the library's front door: follows the OS colour mode by default, keeps
+  brand/mode/density in the URL, hides the fixture brand (`?fixture=1` shows it), shows a state matrix for every
+  interactive component plus a working sample, and keeps raw brand values behind a disclosure. Plain wording.
+- `.is-hover`, `.is-focus`, `.is-active` force a state for documentation only.
+- KPI values scale with a narrow tile; tab focus ring is drawn inside the tab (the strip scrolls).
 ### Changed
 - `core/fonts/fonts.css` now self-hosts both faces from `files/` (no third-party request; works air-gapped);
   the Google Fonts loader moved to `fonts-google.css` for pages that need italics or Archivo widths.
