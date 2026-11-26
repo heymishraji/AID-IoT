@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/routes.css">
 <script src="logo/logo-kit.js"></script>
 <style>
+p,li,dd,figcaption{text-wrap:pretty}
 /* Review room: a quiet frame around the previews. The chrome uses the system face and its own tokens;
    everything inside .screen comes from the brand library's semantic tokens only. */
 :root{
@@ -651,7 +652,17 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
   };
   const S = { brand: 'aid-iot', route: { 'aid-iot': 'copper', 'aid-defence': 'brass' }, screen: 'landing', mode: { 'aid-iot': 'light', 'aid-defence': 'dark' }, view: 'one', motion: 'full', device: innerWidth < 700 ? 'phone' : 'desktop', lessons: false };
   try { Object.assign(S, JSON.parse(localStorage.getItem('aid-ui-previews') || '{}')); } catch {}
-  const save = () => { try { localStorage.setItem('aid-ui-previews', JSON.stringify(S)); } catch {} };
+  // The address holds the view, so a link opens exactly this brand, route, screen, mode and device.
+  const Q = new URLSearchParams(location.search);
+  if (ROUTES[Q.get('brand')]) S.brand = Q.get('brand');
+  if (Q.get('route') && ROUTES[S.brand].some(([k]) => k === Q.get('route'))) S.route[S.brand] = Q.get('route');
+  if (['light', 'dark', 'night'].includes(Q.get('mode'))) S.mode[S.brand] = Q.get('mode');
+  for (const [k, ok] of [['screen', ['landing', 'product', 'app']], ['device', ['desktop', 'phone']], ['view', ['one', 'compare']], ['motion', ['full', 'reduced']]]) if (ok.includes(Q.get(k))) S[k] = Q.get(k);
+  const save = () => {
+    try { localStorage.setItem('aid-ui-previews', JSON.stringify(S)); } catch {}
+    const q = new URLSearchParams({ brand: S.brand, route: S.route[S.brand], screen: S.screen, mode: S.mode[S.brand], device: S.device, view: S.view, motion: S.motion });
+    history.replaceState(null, '', `?${q}#previews`);
+  };
 
   const seg = (id, items, cur, on) => {
     const el = document.getElementById(id);
@@ -718,7 +729,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.88rem}
     stagesEl.querySelectorAll('img').forEach((i) => i.addEventListener('load', fit, { once: true }));
   }
   new ResizeObserver(fit).observe(stagesEl);
-  const start = location.hash === '#previews' ? 'previews' : 'learned';
+  const start = location.hash === '#previews' || Q.has('brand') ? 'previews' : 'learned';
   if (innerWidth < 700) document.getElementById('barwrap').open = false;
   kit()?.injectCss?.();
   showTab(start);

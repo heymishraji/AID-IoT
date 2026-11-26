@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
 <style>
+p,li,dd,figcaption{text-wrap:pretty}
 /* Route 2: one family name, Archivo for everything except digits, which come from Atkinson Hyperlegible Next.
    The later rule wins where ranges overlap. size-adjust 104.5% matches Atkinson's figure height (0.668 em) to Archivo's (0.698 em). */
 @font-face{font-family:"AID Splice";font-weight:100 900;font-display:swap;
@@ -87,7 +88,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--proof);outline
 .group > .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--rule);padding-bottom:6px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .card{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card.pinned{border-color:var(--proof);box-shadow:inset 0 3px 0 var(--proof)}
+.card.pinned{border-color:var(--proof);box-shadow:0 0 0 1px var(--proof)}
 .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card .nm{font-weight:700;font-size:1rem;line-height:1.25}
 .card .by{font-size:.8rem;color:var(--ink-2)}
@@ -115,7 +116,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--proof);outline
 .cc .eb{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 .cc table{border-collapse:collapse;width:100%;font-size:.88rem}
 .cc th,.cc td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--rule);white-space:nowrap}
-.cc th{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.cc th{font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
 .cc td.n,.cc th.n{text-align:right;font-variant-numeric:tabular-nums}
 .cc .ds td:first-child{color:var(--ink-2)} .cc .ds td{white-space:normal}
 .cc .para{font-size:.98rem;line-height:1.55}
@@ -144,7 +145,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--proof);outline
 /* Round 3: same panel per route. --t = text face, --d = data face. */
 .routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .rt{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0;font-family:var(--t)}
-.rt.mine{border-color:var(--proof);box-shadow:inset 0 3px 0 var(--proof)}
+.rt.mine{border-color:var(--proof);box-shadow:0 0 0 1px var(--proof)}
 .rt .rh{font-family:var(--chrome);display:flex;flex-direction:column;gap:2px}
 .rt .rh b{font-size:.98rem}
 .rt .rh span{font-size:.82rem;color:var(--ink-2)}
