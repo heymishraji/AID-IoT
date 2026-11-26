@@ -1,0 +1,82 @@
+{
+  "$description": "PROTECTED optional module `symbology` · NIGHT overrides. Affiliation hues kept (standard-defined), dimmed under 0.05 luminance; frames switch from black to the night ramp so the symbol outline stays visible on a dark fill. PLACEHOLDER until the Lighthouse symbology standard is confirmed.",
+  "symbology": {
+    "$extensions": {
+      "org.aid.library": {
+        "protected": true,
+        "placeholder": true,
+        "mode": "night"
+      }
+    },
+    "affiliation": {
+      "friend": {
+        "fill": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0863,
+              0.251,
+              0.302
+            ],
+            "hex": "#16404d"
+          }
+        },
+        "frame": {
+          "$value": "{color.night.800}"
+        }
+      },
+      "hostile": {
+        "fill": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3216,
+              0.102,
+              0.102
+            ],
+            "hex": "#521a1a"
+          }
+        },
+        "frame": {
+          "$value": "{color.night.800}"
+        }
+      },
+      "neutral": {
+        "fill": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0902,
+              0.2471,
+              0.0902
+            ],
+            "hex": "#173f17"
+          }
+        },
+        "frame": {
+          "$value": "{color.night.800}"
+        }
+      },
+      "unknown": {
+        "fill": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2392,
+              0.2314,
+              0.051
+            ],
+            "hex": "#3d3b0d"
+          }
+        },
+        "frame": {
+          "$value": "{color.night.800}"
+        }
+      }
+    }
+  }
+}

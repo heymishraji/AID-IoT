@@ -29,12 +29,34 @@ export function listBrands(root = ROOT) {
     .map((d) => ({ ...readJson(path.join(dir, d, 'brand.json')), dir: path.join(dir, d) }));
 }
 
-/** Core protected files a brand receives: always-on ones plus the optional modules it lists. */
-export function protectedFiles(brand, root = ROOT) {
-  return tokenFiles(path.join(root, 'core/tokens/protected')).filter((f) => {
+/**
+ * Core protected files a brand receives: always-on ones plus the optional modules it lists.
+ * Each one is followed by its override for this mode from protected/<mode>/ when one exists (same token
+ * names, values designed for that mode): night is a real mode for status, focus and the modules, and dark
+ * has its own focus ring.
+ */
+export function protectedFiles(brand, root = ROOT, mode) {
+  const base = tokenFiles(path.join(root, 'core/tokens/protected')).filter((f) => {
     const name = path.basename(f, '.tokens.json');
     return !OPTIONAL_MODULES.includes(name) || (brand.modules ?? []).includes(name);
   });
+  if (!mode) return base;
+  return base.flatMap((f) => {
+    const own = modeOverride(f, mode);
+    return fs.existsSync(own) ? [f, own] : [f];
+  });
+}
+const modeOverride = (f, mode) => path.join(path.dirname(f), mode, path.basename(f));
+
+/**
+ * Style Dictionary inputs for one brand × mode × density. A protected file that has an override for this mode
+ * goes in `include` (base values) and the override in `source`, so the override replaces it without
+ * a collision; everything else stays in `source`, where any other collision is still an error.
+ */
+export function sourceSets(brand, mode, density, root = ROOT) {
+  const all = sources(brand, mode, density, root);
+  const overridden = new Set(all.filter((f) => all.includes(modeOverride(f, mode))));
+  return { include: all.filter((f) => overridden.has(f)), source: all.filter((f) => !overridden.has(f)) };
 }
 
 /**
@@ -49,7 +71,7 @@ export function sources(brand, mode, density, root = ROOT) {
     ...core('semantic'),
     path.join(root, 'core/tokens/modes', `${mode}.tokens.json`),
     path.join(root, 'core/tokens/density', `${density}.tokens.json`),
-    ...protectedFiles(brand, root),
+    ...protectedFiles(brand, root, mode),
   ];
 }
 

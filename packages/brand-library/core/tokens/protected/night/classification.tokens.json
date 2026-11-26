@@ -1,0 +1,142 @@
+{
+  "$description": "PROTECTED optional module `classification` · NIGHT overrides. Same hue per level (the marking scheme is mandated, so hue is kept, not red-shifted), dimmed to under 0.05 luminance with a light tinted label. PLACEHOLDER until the customer-mandated scheme, including its night rules, replaces it.",
+  "classification": {
+    "$extensions": {
+      "org.aid.library": {
+        "protected": true,
+        "placeholder": true,
+        "mode": "night"
+      }
+    },
+    "unclassified": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0235,
+            0.2,
+            0.1059
+          ],
+          "hex": "#06331b"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6118,
+            0.7882,
+            0.6627
+          ],
+          "hex": "#9cc9a9"
+        }
+      }
+    },
+    "restricted": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.1137,
+            0.2784
+          ],
+          "hex": "#2a1d47"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7961,
+            0.7333,
+            0.9137
+          ],
+          "hex": "#cbbbe9"
+        }
+      }
+    },
+    "confidential": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.1137,
+            0.2902
+          ],
+          "hex": "#0b1d4a"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.7686,
+            0.9333
+          ],
+          "hex": "#b4c4ee"
+        }
+      }
+    },
+    "secret": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.0392,
+            0.0863
+          ],
+          "hex": "#5c0a16"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.702,
+            0.7294
+          ],
+          "hex": "#f4b3ba"
+        }
+      }
+    },
+    "top-secret": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3529,
+            0.1922,
+            0.0
+          ],
+          "hex": "#5a3100"
+        }
+      },
+      "fg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9137,
+            0.7255,
+            0.498
+          ],
+          "hex": "#e9b97f"
+        }
+      }
+    }
+  }
+}

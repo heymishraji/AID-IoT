@@ -1,5 +1,5 @@
 {
-  "$description": "Tier 2 · semantic colour · NIGHT mode (Lighthouse and operator consoles). BRAND-IMMUNE by design: no brand.* references, low luminance, red-shifted. Status/symbology/classification keep their protected values; a night-adapted protected set is an open question.",
+  "$description": "Tier 2 · semantic colour · NIGHT mode (Lighthouse and operator consoles). BRAND-IMMUNE by design: no brand.* references, low luminance, red-shifted. Status, focus, classification and symbology get their own night values from core/tokens/protected/night/ (dim fills, red-shifted status and focus); `npm run check` tests night suitability.",
   "color": {
     "text": {
       "primary": {
@@ -49,7 +49,7 @@
         "$value": "{color.night.200}"
       },
       "strong": {
-        "$value": "{color.night.500}"
+        "$value": "{color.night.600}"
       }
     },
     "action": {
@@ -75,7 +75,7 @@
           "$value": "{color.night.800}"
         },
         "border": {
-          "$value": "{color.night.300}"
+          "$value": "{color.night.600}"
         }
       },
       "accent": {

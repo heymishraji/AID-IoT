@@ -1,0 +1,36 @@
+{
+  "$description": "PROTECTED `focus` · NIGHT overrides. Red-shifted ring on a black halo: the white daytime halo would be the brightest thing on a night console. Ring is ≥3:1 on every night surface (checked).",
+  "focus": {
+    "$extensions": {
+      "org.aid.library": {
+        "protected": true,
+        "placeholder": true,
+        "mode": "night"
+      }
+    },
+    "ring": {
+      "color": {
+        "$value": "{color.night.800}",
+        "$description": "Focus ring colour (night): red-shifted."
+      },
+      "halo": {
+        "$value": "{color.night.0}",
+        "$description": "Inner halo (night): black, so the ring is the only lit edge."
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import StyleDictionary from 'style-dictionary';
-import { ROOT, MODES, DENSITIES, listBrands, sources, writeFile, writeAggregates } from './lib.mjs';
+import { ROOT, MODES, DENSITIES, listBrands, sourceSets, writeFile, writeAggregates } from './lib.mjs';
 
 const version = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
 const PREFIX = 'aid';
@@ -20,7 +20,7 @@ const fromFile = (t, part) => t.filePath.split(path.sep).join('/').includes(part
 /** Run Style Dictionary for one brand × mode × density; returns the transformed tokens. */
 async function runSD(brand, mode, density, files) {
   const sd = new StyleDictionary({
-    source: sources(brand, mode, density),
+    ...sourceSets(brand, mode, density),
     parsers: ['aid/dtcg-file'],
     log: { verbosity: 'silent', warnings: 'error' },
     platforms: {

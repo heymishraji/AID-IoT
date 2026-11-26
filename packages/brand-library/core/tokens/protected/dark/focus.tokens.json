@@ -1,0 +1,45 @@
+{
+  "$description": "PROTECTED `focus` · DARK overrides. A lighter blue ring on a black halo: #0b5fff falls under 3:1 on dark raised surfaces, and a white halo would out-shine the ring. Ring ≥3:1 on every dark surface and on the halo (checked).",
+  "focus": {
+    "$extensions": {
+      "org.aid.library": {
+        "protected": true,
+        "placeholder": true,
+        "mode": "dark"
+      }
+    },
+    "ring": {
+      "color": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.6039,
+            1.0
+          ],
+          "hex": "#5b9aff"
+        },
+        "$description": "Focus ring colour (dark)."
+      },
+      "halo": {
+        "$value": "{color.neutral.1000}",
+        "$description": "Inner halo (dark): black."
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

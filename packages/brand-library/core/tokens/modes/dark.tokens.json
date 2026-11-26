@@ -75,7 +75,7 @@
           "$value": "{color.neutral.50}"
         },
         "border": {
-          "$value": "{color.neutral.600}"
+          "$value": "{color.neutral.400}"
         }
       },
       "accent": {

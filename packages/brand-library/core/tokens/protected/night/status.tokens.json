@@ -1,0 +1,168 @@
+{
+  "$description": "PROTECTED `status` · NIGHT overrides (loaded after status.tokens.json in night mode only). Dark, red-shifted fills with light tinted labels: every fill stays under relative luminance 0.05 and has red ≥ blue, so no level emits the short-wavelength light that destroys dark adaptation. Levels stay apart by label text first, then by warm hue and a rising fill luminance towards critical. PLACEHOLDER values; `npm run check` tests contrast and night suitability.",
+  "status": {
+    "$extensions": {
+      "org.aid.library": {
+        "protected": true,
+        "placeholder": true,
+        "mode": "night"
+      }
+    },
+    "off": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.0784,
+            0.0745
+          ],
+          "hex": "#1c1413"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7216,
+            0.5843,
+            0.5608
+          ],
+          "hex": "#b8958f"
+        }
+      }
+    },
+    "standby": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.0863,
+            0.098
+          ],
+          "hex": "#2a1619"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8863,
+            0.651,
+            0.6706
+          ],
+          "hex": "#e2a6ab"
+        }
+      }
+    },
+    "normal": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1451,
+            0.1255,
+            0.0353
+          ],
+          "hex": "#252009"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8392,
+            0.7804,
+            0.5569
+          ],
+          "hex": "#d6c78e"
+        }
+      }
+    },
+    "caution": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2314,
+            0.1686,
+            0.0196
+          ],
+          "hex": "#3b2b05"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.7216,
+            0.3686
+          ],
+          "hex": "#e8b85e"
+        }
+      }
+    },
+    "serious": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3333,
+            0.1255,
+            0.0392
+          ],
+          "hex": "#55200a"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9765,
+            0.651,
+            0.4549
+          ],
+          "hex": "#f9a674"
+        }
+      }
+    },
+    "critical": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.0627,
+            0.0471
+          ],
+          "hex": "#6e100c"
+        }
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.7255,
+            0.6824
+          ],
+          "hex": "#f2b9ae"
+        }
+      }
+    }
+  }
+}

@@ -5,6 +5,16 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
 
 ## [Unreleased]
 ### Added
+- Night mode for the protected namespaces: `core/tokens/protected/night/` gives status, focus, classification and
+  symbology their own night values (fills under 0.05 luminance, red-shifted status and focus ring, black focus halo).
+  `core/tokens/protected/dark/focus` gives dark mode a lighter ring (#0b5fff was 2.56:1 on dark raised surfaces).
+  Mode overrides load through `sourceSets()` (base file in `include`, override in `source`).
+- `npm run check`: contrast now covers every pair components draw (status, classification, symbology frames, focus
+  ring on surfaces and halo, control borders, text on raised surfaces; 396 pairs), plus a night-suitability test
+  (dim fills, nothing brighter than the brightest night text, red-shifted status and focus, no reused bright values).
+### Changed
+- Secondary button border and night `border.strong` raised to 3:1 (were 1.56:1 light, 2.95:1 dark, 1.26:1 night).
+  New primitive `color.night.600`.
 - Type: Archivo as the shared text face, Atkinson Hyperlegible Next as the shared data face (replaces the
   system-stack placeholder). `font.family.data`, `font.match.*` (measured size and weight match), semantic
   `type.data` and `type.data-strong`, `.aid-data` component class, `core/fonts/` (loading + README).
