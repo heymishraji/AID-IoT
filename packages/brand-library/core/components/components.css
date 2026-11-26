@@ -313,6 +313,8 @@ button.aid-chip:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-t
 }
 .aid-table :is(th, td).aid-table__num { text-align: end; font-variant-numeric: tabular-nums; }
 .aid-table :is(.aid-data, .aid-status, .aid-chip) { white-space: nowrap; }
+/* Long values (a specification sentence) may wrap: add .aid-data--wrap. IDs, plates, times and numbers never do. */
+.aid-table .aid-data--wrap { white-space: normal; }
 @media (hover: hover) { .aid-table tbody tr:hover { background: var(--aid-color-surface-sunken); } }
 .aid-table tbody tr[aria-selected="true"] { background: var(--aid-color-surface-selected); }
 

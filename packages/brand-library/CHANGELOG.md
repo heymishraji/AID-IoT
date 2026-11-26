@@ -19,6 +19,7 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
   single-choice toggle groups. `components/README.md`: markup, states and do/don't rules.
 - Semantic tokens for those states: `color.text.placeholder|disabled|link-hover`, `color.surface.disabled|selected`,
   `color.border.disabled|selected`, `radius.inner`, `motion.loading.duration`; all in the contrast check.
+- `.aid-data--wrap` lets a long specification value wrap inside a table (IDs, plates, times and numbers never wrap).
 ### Changed
 - Secondary button border and night `border.strong` raised to 3:1 (were 1.56:1 light, 2.95:1 dark, 1.26:1 night).
   New primitive `color.night.600`.

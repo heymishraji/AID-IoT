@@ -37,7 +37,7 @@ Load order: `core/fonts/fonts.css` → `dist/<brand>/css/tokens.css` → `core/c
 | `.aid-table-wrap` + `.aid-table` | Rows a reader compares. Numbers right-aligned with `.aid-table__num`; values in `.aid-data` | `<div class="aid-table-wrap" role="region" aria-label="Vehicles" tabindex="0"><table class="aid-table">…</table></div>` |
 | `.aid-status` | Protected six-level status, always with its word | `<span class="aid-status" data-status="caution">Caution</span>` |
 | `.aid-classification` | Protected classification banner (brands with the module) | `<div class="aid-classification" data-level="restricted">Restricted</div>` |
-| `.aid-data`, `.aid-data--strong` | Values people compare, check or copy | `<span class="aid-data">MH 12 AB 4471</span>` |
+| `.aid-data`, `.aid-data--strong`, `.aid-data--wrap` | Values people compare, check or copy. In tables they stay on one line; `--wrap` lets a long specification value wrap | `<span class="aid-data">MH 12 AB 4471</span>` |
 
 ## Do and don't
 
