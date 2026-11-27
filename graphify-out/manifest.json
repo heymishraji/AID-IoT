@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "docs/CONTEXT.md": {
-    "mtime": 1795765237.179357,
-    "seen": 1795765239.668881,
-    "ast_hash": "ad80e7775821fccdfa732ea333a93cb4",
+    "mtime": 1795765826.5109968,
+    "seen": 1795765828.1235502,
+    "ast_hash": "58b632441e661c97187bf092a63dee23",
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795765237.1800911,
-    "seen": 1795765239.6688826,
-    "ast_hash": "7c921d930ce6785c5749c5e83d564080",
+    "mtime": 1795765826.5113642,
+    "seen": 1795765828.1235518,
+    "ast_hash": "3704abcb2f0981287b4b6a856af44974",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795765238.3756332,
-    "seen": 1795765239.6689048,
-    "ast_hash": "ac497c0f9f23173ec56cd5977d52909e",
+    "mtime": 1795765826.8248434,
+    "seen": 1795765828.1235683,
+    "ast_hash": "e2d83a18a9c9d6d0805b62e1f83556e9",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -1242,9 +1242,15 @@
     "semantic_hash": ""
   },
   "docs/projects/lighthouse/README.md": {
-    "mtime": 1795765237.1789615,
-    "seen": 1795765239.6689126,
-    "ast_hash": "9ff27921fbbf05e6ee2f6666f63919b9",
+    "mtime": 1795765826.510409,
+    "seen": 1795765828.1235695,
+    "ast_hash": "b3e118d37e13944bb02bcec4ca2f6732",
+    "semantic_hash": ""
+  },
+  "docs/projects/lighthouse/build_tracker_detailed.py": {
+    "mtime": 1795765807.4768422,
+    "seen": 1795765828.1234741,
+    "ast_hash": "2976cb27de50d9ca5af10e797f850303",
     "semantic_hash": ""
   },
   "packages/brand-library/package-lock.json": {
