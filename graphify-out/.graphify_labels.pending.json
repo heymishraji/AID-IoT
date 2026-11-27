@@ -1,7 +1,7 @@
 {
   "1": "check.mjs",
   "3": "09 Multi-product clarity and multi-brand systems",
-  "4": "Dashboard.tsx",
+  "4": "patterns.tsx",
   "6": "IoT vs Defence side-by-side dimensions table",
   "7": "Lighthouse (software side of NAVIC CMS)",
   "9": "docs/CONTEXT.md",
@@ -83,7 +83,7 @@
   "88": "sample.ts",
   "89": "main.tsx",
   "90": "App.tsx",
-  "91": "icons.tsx",
+  "91": "Dashboard.tsx",
   "92": "compilerOptions",
   "93": "Research 11 — Lighthouse command software: dashboard, ops design systems, maps, icons, React delivery",
   "94": "compilerOptions",
@@ -101,9 +101,16 @@
   "106": "sheet.tsx",
   "107": "Lighthouse dashboard · UX brief (draft 2, for the working session)",
   "108": "dropdown-menu.tsx",
-  "109": "Triangulation story: three nodes, one fix",
-  "110": "Developer handoff · Lighthouse UI (concept v0.2)",
+  "109": "App.tsx",
+  "110": "08 Defence competitors and brand exemplars (AID Defence)",
   "111": "Research 12 · Dashboard references: heuristic evaluation and component inventory",
-  "112": "Geologica (sharpness axis; test first)",
-  "113": "Category cliches (AI in first line, triplet slogans, stat walls, dark HUD hero)"
+  "112": "Research 15 — Base maps for Lighthouse: Ola Maps and Google Maps",
+  "113": "ref_react",
+  "114": "Dashboard",
+  "115": "table.tsx",
+  "116": "[0.0.1] - 2026-10-27",
+  "117": "empty.tsx",
+  "118": "tabs.tsx",
+  "119": "Consistent product-page spine",
+  "120": "logo/README.md"
 }

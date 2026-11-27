@@ -15,23 +15,29 @@ import brief from '../../../docs/studies/lighthouse-dashboard/UX-BRIEF.md?raw';
 import references from '../../../docs/research/12-dashboard-references.md?raw';
 import audit from '../../../docs/studies/lighthouse-dashboard/AUDIT.md?raw';
 import handoff from '../HANDOFF.md?raw';
+import mapSpec from '../../../docs/studies/lighthouse-dashboard/MAP-SPEC.md?raw';
 
 type Place = { id: string; label: string; icon: IconName };
 const NAV: { group: string; items: Place[] }[] = [
   { group: 'Operations', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'system' }, { id: 'map', label: 'Live map', icon: 'picture' }, { id: 'journeys', label: 'Journeys', icon: 'route' }, { id: 'schedule', label: 'Schedule', icon: 'schedule' }, { id: 'alerts', label: 'Alerts', icon: 'alerts' }] },
   { group: 'Fleet', items: [{ id: 'vehicles', label: 'Vehicles', icon: 'vehicle' }, { id: 'devices', label: 'Devices', icon: 'vehicleTracker' }, { id: 'locations', label: 'Locations', icon: 'waypoint' }] },
   { group: 'Administration', items: [{ id: 'links', label: 'Communication links', icon: 'satellite' }, { id: 'config', label: 'Configuration', icon: 'settings' }, { id: 'users', label: 'Users and roles', icon: 'users' }] },
-  { group: 'For our review', items: [{ id: 'brief', label: 'UX brief', icon: 'book' }, { id: 'research', label: 'Reference research', icon: 'search' }, { id: 'audit', label: 'Audit of current app', icon: 'audit' }, { id: 'illustrations', label: 'Illustration styles', icon: 'palette' }, { id: 'system', label: 'Design system', icon: 'iconset' }, { id: 'handoff', label: 'Developer handoff', icon: 'handoff' }] },
+  { group: 'For our review', items: [{ id: 'brief', label: 'UX brief', icon: 'book' }, { id: 'research', label: 'Reference research', icon: 'search' }, { id: 'audit', label: 'Audit of current app', icon: 'audit' }, { id: 'illustrations', label: 'Illustration styles', icon: 'palette' }, { id: 'maps', label: 'Map providers', icon: 'picture' }, { id: 'system', label: 'Design system', icon: 'iconset' }, { id: 'handoff', label: 'Developer handoff', icon: 'handoff' }] },
 ];
 const ALL = NAV.flatMap((g) => g.items);
 const placeFromHash = () => { const id = location.hash.replace(/^#\/?/, '') || 'dashboard'; return ALL.some((p) => p.id === id) ? id : 'dashboard'; };
 
-/** The current AID mark (kept until the team decides otherwise). */
+/**
+ * The AID Defence mark (owner decision 2026-11-27): the Facet geometry, links cut sharp and square to each corner,
+ * in the original AID colours the founders keep. Source: packages/brand-library/brands/aid-defence/assets/logo/.
+ */
 function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 120" aria-hidden className={className}>
-      <g stroke="currentColor" strokeWidth="13" strokeLinecap="round"><line x1="50.07" y1="34.5" x2="25.93" y2="79.5" /><line x1="69.93" y1="34.5" x2="94.07" y2="79.5" /><line x1="37" y1="98" x2="83" y2="98" /></g>
-      <g fill="var(--primary)"><circle cx="60" cy="16" r="9" /><circle cx="16" cy="98" r="9" /><circle cx="104" cy="98" r="9" /></g>
+      <path d="M44.8 36.33L21.68 76.38L28.03 87.38L57.5 36.33Z" fill="#37A955" />
+      <path d="M98.32 76.38L75.2 36.33L62.5 36.33L91.97 87.38Z" fill="#4687F3" />
+      <path d="M36.88 102.71L83.12 102.71L89.47 91.71L30.53 91.71Z" fill="#FF9B06" />
+      <circle cx="60" cy="21" r="8.5" fill="#FF9B06" /><circle cx="16" cy="97.21" r="8.5" fill="#4687F3" /><circle cx="104" cy="97.21" r="8.5" fill="#37A955" />
     </svg>
   );
 }
@@ -58,7 +64,7 @@ export function App() {
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
                   <a href="#/">
-                    <span className="grid size-8 place-items-center rounded-lg border bg-card text-foreground"><Mark className="size-5" /></span>
+                    <span className="grid size-8 place-items-center rounded-lg border bg-card"><Mark className="size-6" /></span>
                     <span className="grid leading-tight"><span className="font-semibold">Lighthouse</span><span className="text-xs text-muted-foreground">AID Defence</span></span>
                   </a>
                 </SidebarMenuButton>
@@ -133,9 +139,10 @@ export function App() {
             {place === 'research' && <Doc source={references} />}
             {place === 'audit' && <Doc source={audit} />}
             {place === 'handoff' && <Doc source={handoff} />}
+            {place === 'maps' && <Doc source={mapSpec} />}
             {place === 'illustrations' && <Illustrations />}
             {place === 'system' && <DesignSystem />}
-            {!['dashboard', 'brief', 'research', 'audit', 'handoff', 'illustrations', 'system'].includes(place) && (
+            {!['dashboard', 'brief', 'research', 'audit', 'handoff', 'maps', 'illustrations', 'system'].includes(place) && (
               <div className="p-6">
                 <Empty className="border bg-card">
                   <EmptyHeader>

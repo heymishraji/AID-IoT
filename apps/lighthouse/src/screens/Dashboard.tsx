@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Area, AreaChart, CartesianGrid, ReferenceLine, XAxis, YAxis } from 'recharts';
 import {
   Alert, AlertDescription, AlertTitle, Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
-  ChartContainer, ChartTooltip, ChartTooltipContent, Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
+  ChartContainer, ChartTooltip, ChartTooltipContent, Empty, ToggleGroup, ToggleGroupItem, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
   Freshness, Icon, MilestoneTrack, Progress, ScheduleTimeline, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle,
   StatCard, StateBadge, StatusBar, Switch, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsContent,
   TabsList, TabsTrigger, Timeline, type ChartConfig, type IconName, type Tone,
@@ -39,6 +39,7 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, now, lastUpdateS }:
   const [selected, setSelected] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [sound, setSound] = useState(true);
+  const [provider, setProvider] = useState<'ola' | 'google'>('ola');
   const select = (id: string) => { setSelected(id); setOpen(true); };
 
   const active = journeys.filter((j) => j.status === 'moving' || j.status === 'halted');
@@ -87,8 +88,13 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, now, lastUpdateS }:
         <Card className="gap-0 overflow-hidden py-0 xl:col-span-2">
           <CardHeader className="border-b py-4">
             <CardTitle>Live map</CardTitle>
-            <CardDescription>Active journeys and today's plan. Select a journey for details.</CardDescription>
-            <CardAction><Button variant="outline" size="sm" asChild><a href="#/map"><Icon name="fullscreen" />Open map</a></Button></CardAction>
+            <CardDescription>Active journeys. Select one for details. Base map: {provider === 'ola' ? 'Ola Maps' : 'Google Maps'} in production; this preview uses a bundled offline map with the same overlays.</CardDescription>
+            <CardAction className="flex items-center gap-2">
+              <ToggleGroup type="single" size="sm" variant="outline" value={provider} onValueChange={(v) => v && setProvider(v as 'ola' | 'google')} aria-label="Base map provider">
+                <ToggleGroupItem value="ola">Ola Maps</ToggleGroupItem><ToggleGroupItem value="google">Google Maps</ToggleGroupItem>
+              </ToggleGroup>
+              <Button variant="outline" size="sm" asChild><a href="#/map" aria-label="Open the full map"><Icon name="fullscreen" /></a></Button>
+            </CardAction>
           </CardHeader>
           <MapView className="h-[420px] w-full" journeys={journeys} vehicles={vehicles} stateOf={stateOf} selected={selected} onSelect={select} />
         </Card>

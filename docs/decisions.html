@@ -47,9 +47,9 @@ td.rej{color:var(--muted)}
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>19</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>20</b></div>
       <div class="count lead"><span class="label">Waiting on leadership</span><b>8</b></div>
-      <div class="count done"><span class="label">Decided</span><b>53</b></div>
+      <div class="count done"><span class="label">Decided</span><b>54</b></div>
     </div>
   </header>
 
@@ -67,11 +67,20 @@ td.rej{color:var(--muted)}
       </article>
       <article class="card">
         <span class="area">Identity</span>
-        <h3>Modernised mark: Beacon (AID IoT) + Facet (AID Defence), or the runner-up Refined?</h3>
+        <h3>AID IoT mark: Beacon, or keep the current mark? (AID Defence decided: Facet in original colours)</h3>
         <dl>
-          <dt>Recommendation</dt><dd>Beacon + Facet (27/28 each on the research checklist)</dd>
+          <dt>Recommendation</dt><dd>Beacon</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma page 02 and 05, docs/studies/logo-modernisation/ (RESEARCH.md, README.md)</code></dd>
+          <dt>Evidence</dt><dd><code>docs/studies/logo-modernisation/</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Identity</span>
+        <h3>AID Defence mark: add the reactor-core triangle at the centre, or keep the plain Facet?</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Keep plain Facet (the core adds a detail that disappears below 32 px)</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>brands/aid-defence/assets/logo/</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -311,6 +320,7 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-27</td><td>AID Defence mark is the Facet geometry (links cut sharp and square to each corner, an &quot;arc reactor&quot; read with the dots at the ends) in the original AID colours (blue #4687F3, green #37A955, orange #FF9B06), as discussed with the founders</td><td>keeps the identity and recall of the current mark while giving Defence a sharper character</td><td class="rej">recolouring the mark to the Graphite &amp; Glacier palette rejected by the owner</td></tr>
         <tr><td class="date">2026-11-27</td><td>Concept map uses MapLibre with a basemap cut from Natural Earth (public domain), bundled, without national borders</td><td>works offline and inside the review artifact; no third-party tiles</td><td class="rej">drawing India's boundary from Natural Earth rejected (Survey of India compliance)</td></tr>
         <tr><td class="date">2026-11-27</td><td>&quot;Journey&quot; stays the operator's term (it is the current app's); the dashboard leads with active journeys, not device counters</td><td>the people at the screen think in movements; &quot;Ping&quot; and fixed speed thresholds removed</td><td class="rej">keeping the old card set rejected</td></tr>
         <tr><td class="date">2026-11-27</td><td>shadcn components use Tabler icons (one icon set); touch screens get 44 px targets through a pointer: coarse rule while mouse users keep shadcn sizes</td><td>keeps shadcn source unedited and upgradable</td><td class="rej">editing every component's sizes rejected</td></tr>

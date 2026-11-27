@@ -5,6 +5,9 @@ import {
   TabsTrigger, Timeline, ToggleGroup, ToggleGroupItem, aidGlyphs, icons, type IconName,
 } from '@aid/ui-react';
 
+import markUrl from '@aid/brand-library/brands/aid-defence/assets/logo/aid-defence-mark.svg';
+import reactorUrl from '@aid/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-reactor.svg';
+
 const ROLES = ['background', 'card', 'primary', 'secondary', 'muted', 'accent', 'border', 'ring', 'sidebar', 'ok', 'warn', 'danger', 'info', 'idle', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'];
 
 /** The design system as used by Lighthouse: shadcn/ui themed by AID tokens, plus the AID patterns. */
@@ -20,7 +23,7 @@ export function DesignSystem() {
       </header>
 
       <Tabs defaultValue="components">
-        <TabsList><TabsTrigger value="components">Components</TabsTrigger><TabsTrigger value="patterns">AID patterns</TabsTrigger><TabsTrigger value="colour">Colour</TabsTrigger><TabsTrigger value="icons">Icons</TabsTrigger></TabsList>
+        <TabsList><TabsTrigger value="components">Components</TabsTrigger><TabsTrigger value="patterns">AID patterns</TabsTrigger><TabsTrigger value="colour">Colour</TabsTrigger><TabsTrigger value="icons">Icons</TabsTrigger><TabsTrigger value="logo">Logo</TabsTrigger></TabsList>
 
         <TabsContent value="components" className="grid gap-4 pt-2 md:grid-cols-2">
           <Card><CardHeader><CardTitle>Buttons and inputs</CardTitle><CardDescription>shadcn Button, Input, Switch, Toggle group</CardDescription></CardHeader>
@@ -66,6 +69,17 @@ export function DesignSystem() {
             <CardContent className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {ROLES.map((r) => <div key={r} className="flex items-center gap-3"><span className="size-9 rounded-md border" style={{ background: `var(--${r})` }} /><span className="font-data text-xs">--{r}</span></div>)}
             </CardContent></Card>
+        </TabsContent>
+
+        <TabsContent value="logo" className="grid gap-4 pt-2 md:grid-cols-2">
+          {[[markUrl, 'Primary mark (Facet, original colours)', 'Links cut sharp and square to each corner: the "arc reactor" read, dots at the ends. Colours kept from the original AID mark, as agreed with the founders.'],
+            [reactorUrl, 'Variant for review: reactor core', 'Adds a small graphite core triangle at the centre. Not approved; shown so we can decide.']].map(([url, t, d]) => (
+            <Card key={t}><CardHeader><CardTitle>{t}</CardTitle><CardDescription>{d}</CardDescription></CardHeader>
+              <CardContent className="flex flex-wrap items-end gap-6">
+                {[120, 64, 32, 20].map((px) => <img key={px} src={url} width={px} height={px} alt={px === 120 ? t : ''} />)}
+                <span className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2"><img src={url} width={24} height={24} alt="" /><span className="grid leading-tight"><span className="font-semibold">Lighthouse</span><span className="text-xs text-muted-foreground">AID Defence</span></span></span>
+              </CardContent></Card>
+          ))}
         </TabsContent>
 
         <TabsContent value="icons" className="flex flex-col gap-3 pt-2">

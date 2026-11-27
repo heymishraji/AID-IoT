@@ -21,7 +21,9 @@ Do NOT load `docs/research/*` unless a task needs the evidence; they are large r
 - One engine, separate identities: AID IoT and AID Defence have their own visuals, imagery and voice on a shared core (type family, structure, components); each brand exports as a self-contained package for its own repo.
 - Spell it "AID Defence" (Indian usage).
 - LLM-readable: every rule is written as text an agent can follow, with rationale and do/don't examples.
-- Keep the current logo (`assets/brand/aid-iot-mark.*`) until the team decides otherwise.
+- Logo: AID Defence uses the Facet mark in the original AID colours (`packages/brand-library/brands/aid-defence/assets/logo/`,
+  decided 2026-11-27). Elsewhere keep the current logo (`assets/brand/aid-iot-mark.*`) until the team decides otherwise.
+  Never recolour the mark to a brand palette: the founders keep its colours.
 
 ## Repo layout: packages vs workspace
 - `packages/<name>/` (and later `apps/<name>/`): self-contained, shareable systems. Each has its own `AGENTS.md`,
