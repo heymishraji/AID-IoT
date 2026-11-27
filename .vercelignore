@@ -1,0 +1,14 @@
+# Upload only what the two apps need to build (used by `vercel deploy` from the repo root).
+**/node_modules
+**/dist
+graphify-out
+.claude
+assets
+docs/projects
+docs/brand
+docs/research/*
+!docs/research/12-dashboard-references.md
+docs/studies/identity-round-1
+docs/studies/logo-modernisation
+docs/studies/type-evidence
+*.xlsx
