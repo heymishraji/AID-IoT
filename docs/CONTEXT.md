@@ -1,6 +1,11 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-04 (repo made self-sufficient for iPad and cloud work; identity round 1 still awaiting owner picks)_
+_Last rewritten: 2026-11-27 (Lighthouse project tracker added; identity round 1 still awaiting owner picks)_
+
+## Lighthouse project tracker (since 2026-11-27)
+- `docs/projects/lighthouse/lighthouse-tracker.xlsx` (+ generator `build_tracker.py`, `README.md`): feature register,
+  software build, hardware requirements, hardware build, milestones, RAID log, dashboard. The owner runs it in Google Sheets;
+  seed rows are drafts. Keep the filled-in copy out of this repo while it is public.
 
 ## Working from a browser or iPad (since 2026-11-04)
 - Guide: `docs/CLOUD.md`. Tested on a real cloud machine: clone, setup, checks, graphify, skills, a video render.

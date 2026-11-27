@@ -1,5 +1,9 @@
 # Next steps
 
+- **Lighthouse tracker (owner):** import `docs/projects/lighthouse/lighthouse-tracker.xlsx` into Google Sheets, add team names
+  on Lists, then confirm, edit or delete the draft features and hardware specs and set real milestone dates.
+  Why: the build tabs and dashboard only mean something once the feature list is approved.
+
 0. **Decide whether the repo stays public, then connect the iPad (owner, on GitHub and claude.ai).** Steps: `docs/CLOUD.md`.
    Why: the repo holds defence strategy and unconfirmed claims, and only the owner can change its visibility.
 1. **Owner review of round 1 (end to end, ready now).** Figma: https://www.figma.com/design/IxAZrYXdTZpYgPzZD8mWSV
