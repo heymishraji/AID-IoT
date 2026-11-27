@@ -1,17 +1,17 @@
-# Graph Report - AID-IoT  (2026-11-27)
+# Graph Report - AID-IoT  (2026-11-26)
 
 ## Corpus Check
-- 105 files · ~169,687 words
+- 105 files · ~173,660 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 14 file(s) not represented in the graph (top: .css 6, .woff2 4, (none) 3)
+- Unclassified: 15 file(s) not represented in the graph (top: .css 7, .woff2 4, (none) 3)
 
 ## Summary
-- 899 nodes · 1486 edges · 85 communities (41 shown, 44 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 152 edges (avg confidence: 0.8)
+- 906 nodes · 1501 edges · 85 communities (43 shown, 42 thin omitted)
+- Extraction: 89% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 157 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4609d449`
+- Built from commit: `22e4350a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -97,7 +97,8 @@
 - AID brand rebuild: questions for leadership
 - Working from a browser or iPad
 - video-kit.sh
-- lighthouse/README.md
+- components.js
+- core/components · reference components
 
 ## God Nodes (most connected - your core abstractions)
 1. `10 Modern brands and rebrands (2024-2026)` - 44 edges
@@ -112,6 +113,8 @@
 10. `06 Brand application layer: collateral, templates, AI generation` - 20 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Added` --references--> `sourceSets()`  [INFERRED]
+  packages/brand-library/CHANGELOG.md → packages/brand-library/scripts/lib.mjs
 - `W3C DTCG 2025.10 tokens as single source of truth` --semantically_similar_to--> `DTCG 2025.10 format module (color objects, aliases, types)`  [INFERRED] [semantically similar]
   docs/research/01-brand-system-anatomy.md → docs/research/03-token-architecture-multibrand.md
 - `Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text)` --semantically_similar_to--> `Rebrand propagation CI pipeline`  [INFERRED] [semantically similar]
@@ -120,8 +123,6 @@
   docs/research/03-token-architecture-multibrand.md → docs/research/04-llm-friendly-design-systems-and-skills.md
 - `Proposed brand-as-code repository shape` --semantically_similar_to--> `Proposed aid-design-tokens folder structure`  [INFERRED] [semantically similar]
   docs/research/01-brand-system-anatomy.md → docs/research/03-token-architecture-multibrand.md
-- `Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...)` --semantically_similar_to--> `Brand toolkit structure: foundations, components, templates, DAM, governance`  [INFERRED] [semantically similar]
-  docs/research/01-brand-system-anatomy.md → docs/research/06-collateral-and-templates.md
 
 ## Import Cycles
 - None detected.
@@ -134,23 +135,23 @@
 - **AID composed design system (own tokens, Base UI, shadcn registry, borrowed patterns)** — docs_research_02_open_source_design_systems_composition_recommendation, docs_research_02_open_source_design_systems_base_ui, docs_research_02_open_source_design_systems_shadcn_ui, docs_research_02_open_source_design_systems_borrow_patterns_table, docs_research_03_token_architecture_multibrand_three_tier_tokens [INFERRED 0.85]
 - **AID Defence discretion-led front door (briefing, tiered disclosure, assurance, what-we-don't-publish)** — docs_research_08_defence_competitors_and_exemplars_request_briefing_cta, docs_research_08_defence_competitors_and_exemplars_three_tier_disclosure, docs_research_08_defence_competitors_and_exemplars_assurance_page, docs_research_08_defence_competitors_and_exemplars_what_we_dont_publish_line [INFERRED 0.85]
 
-## Communities (85 total, 44 thin omitted)
+## Communities (85 total, 42 thin omitted)
 
 ### Community 0 - "Design system base choice"
 Cohesion: 0.08
 Nodes (51): 02 Open-source design systems: survey, scoring, end-to-end taxonomy, Token theme axes: brand x mode x density x platform, Ant Design (algorithmic theming, fallback for IoT admin), Astro UXDS (Space Force mission-console system), Base UI (MUI headless primitives), Patterns to borrow per source system, Recommended composition: AID-owned tokens + Base UI + shadcn-pattern registry, Hardened Defense distribution (self-hosted, no CDN, SBOM, offline docs) (+43 more)
 
 ### Community 1 - "check.mjs"
-Cohesion: 0.08
-Nodes (48): addFigma(), build(), COLLECTIONS, designFrontMatter(), figmaValue(), fromFile(), header(), meta() (+40 more)
+Cohesion: 0.06
+Nodes (55): addFigma(), build(), COLLECTIONS, designFrontMatter(), figmaValue(), fromFile(), header(), meta() (+47 more)
 
 ### Community 2 - "Brand system anatomy"
 Cohesion: 0.09
 Nodes (46): 01 Brand system anatomy, discovery inputs and multi-brand architecture, AID triangle mark and wordmark, Airbus consolidation of EADS divisions under one masterbrand, Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...), Bosch move from 3,600-page PDF to Frontify portal, Brand architecture models (branded house, endorsed, hybrid, house of brands), Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text), Proposed brand-as-code repository shape (+38 more)
 
 ### Community 3 - "09 Multi-product clarity and multi-brand systems"
-Cohesion: 0.09
-Nodes (30): Framework (laptop), Name risks (NAVIC vs NavIC, Lighthouse, ADS) and export/licence language, Saab (08), 09 Multi-product clarity and multi-brand systems, Alphabet, Anduril (09), Apple, Arm naming architecture (+22 more)
+Cohesion: 0.10
+Nodes (27): 09 Multi-product clarity and multi-brand systems, Adevinta Spark, Alphabet, Anduril (09), Apple, Arm naming architecture, Atlassian Collections, Booking Holdings (+19 more)
 
 ### Community 4 - "LLM-ready library and skills"
 Cohesion: 0.11
@@ -158,7 +159,7 @@ Nodes (43): 04 LLM-friendly design systems, machine-readable formats and agent s
 
 ### Community 5 - "Modern brands, logo and fonts"
 Cohesion: 0.09
-Nodes (34): Nothing (07 profile), Adevinta Spark, 10 Modern brands and rebrands (2024-2026), Fonts that read as AI defaults (Inter, Geist, Space Grotesk, Poppins, etc.), Anek Latin + Devanagari (test first), Anthropic / Claude identity, Atkinson Hyperlegible Next (test first), Bosch armature mark (+26 more)
+Nodes (32): 10 Modern brands and rebrands (2024-2026), Fonts that read as AI defaults (Inter, Geist, Space Grotesk, Poppins, etc.), Anek Latin + Devanagari (test first), Anthropic / Claude identity, Atkinson Hyperlegible Next (test first), Bosch armature mark, Current AID mark (three pill strokes, three dots, three colours), Decathlon 2024 rebrand (+24 more)
 
 ### Community 6 - "IoT vs Defence side-by-side dimensions table"
 Cohesion: 0.40
@@ -170,7 +171,7 @@ Nodes (3): Decision: Lighthouse = software side of NAVIC CMS, Lighthouse (softwa
 
 ### Community 8 - "IoT competitors"
 Cohesion: 0.09
-Nodes (25): 07 IoT competitors and design-led exemplars, Ather Energy, Augury, Blues, Category cliches (AI in first line, triplet slogans, stat walls, dark HUD hero), Digi International, Disruptive Technologies, Ecozen (+17 more)
+Nodes (27): 07 IoT competitors and design-led exemplars, Ather Energy, Augury, Blues, Category cliches (AI in first line, triplet slogans, stat walls, dark HUD hero), Digi International, Disruptive Technologies, Ecozen (+19 more)
 
 ### Community 10 - "logo/logo-kit.js"
 Cohesion: 0.12
@@ -229,8 +230,8 @@ Cohesion: 0.29
 Nodes (6): Colors, Do's and Don'ts, Inordinate Industrial Innovation Pvt Ltd · DESIGN (DRAFT), Layout, Overview, Typography
 
 ### Community 27 - "[0.0.1] - 2026-10-27"
-Cohesion: 0.29
-Nodes (6): [0.0.1] - 2026-10-27, Added, Added, Changelog, Notes, [Unreleased]
+Cohesion: 0.25
+Nodes (7): [0.0.1] - 2026-10-27, Added, Added, Changed, Changelog, Notes, [Unreleased]
 
 ### Community 28 - "INDEX · need X → read Y"
 Cohesion: 0.33
@@ -289,8 +290,8 @@ Cohesion: 0.50
 Nodes (3): Next steps, Optional (if time allows), Touchpoint mockups to make in Figma (logo modernisation, round 1)
 
 ### Community 77 - "08 Defence competitors and brand exemplars (AID Defence)"
-Cohesion: 0.12
-Nodes (20): 08 Defence competitors and brand exemplars (AID Defence), Whitespace for AID Defence, Anduril (08), BEL, Castelion, CoreEL Technologies, Counter-drone is the crowded category, D-Fend Solutions (+12 more)
+Cohesion: 0.11
+Nodes (23): 08 Defence competitors and brand exemplars (AID Defence), Whitespace for AID Defence, Anduril (08), BEL, Castelion, CoreEL Technologies, Counter-drone is the crowded category, D-Fend Solutions (+15 more)
 
 ### Community 78 - "AID brand rebuild: questions for leadership"
 Cohesion: 0.15
@@ -300,28 +301,36 @@ Nodes (12): 10. Timing and moments, 1. Company and ambition, 2. Brand structure,
 Cohesion: 0.25
 Nodes (7): If the repo is private, Limits of a cloud session, Start a session, Video, What comes with the repo, What does not come with the repo, Working from a browser or iPad
 
+### Community 83 - "components.js"
+Cohesion: 0.70
+Nodes (4): init(), initTabs(), initToggleGroup(), selectTab()
+
+### Community 84 - "core/components · reference components"
+Cohesion: 0.40
+Nodes (4): Components, core/components · reference components, Do and don't, States every interactive component has
+
 ## Ambiguous Edges - Review These
 - `Branded house with two descriptor sub-brands (AID IoT, AID Defense)` → `Endorsed-brand architecture recommendation with separate store`  [AMBIGUOUS]
   docs/research/01-brand-system-anatomy.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
 - **41 isolated node(s):** `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check`, `Protected namespaces: status, focus, symbology, classification`, `Admired: Apple, Siemens, Samsung; disliked: AI slop, noise, jargon, too many colours` (+36 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 362 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 360 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `10 Modern brands and rebrands (2024-2026)` connect `Modern brands, logo and fonts` to `IoT competitors`, `08 Defence competitors and brand exemplars (AID Defence)`?**
-  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **What connects `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check` to the rest of the system?**
   _41 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Design system base choice` be split into smaller, more focused modules?**
   _Cohesion score 0.08392156862745098 - nodes in this community are weakly interconnected._
-- **Why does `09 Multi-product clarity and multi-brand systems` connect `09 Multi-product clarity and multi-brand systems` to `Modern brands, logo and fonts`?**
+- **Why does `09 Multi-product clarity and multi-brand systems` connect `09 Multi-product clarity and multi-brand systems` to `08 Defence competitors and brand exemplars (AID Defence)`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `check.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07578084997439836 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06438631790744467 - nodes in this community are weakly interconnected._
 - **Why does `04 LLM-friendly design systems, machine-readable formats and agent skills` connect `LLM-ready library and skills` to `Design system base choice`, `Brand system anatomy`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
 

@@ -43,13 +43,13 @@ td.rej{color:var(--muted)}
 </style>
 <main>
   <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="label">AID brand system · last decision 2026-11-26</span>
+    <span class="label">AID brand system · last decision 2026-11-27</span>
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>14</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>16</b></div>
       <div class="count lead"><span class="label">Waiting on leadership</span><b>8</b></div>
-      <div class="count done"><span class="label">Decided</span><b>37</b></div>
+      <div class="count done"><span class="label">Decided</span><b>47</b></div>
     </div>
   </header>
 
@@ -81,15 +81,6 @@ td.rej{color:var(--muted)}
           <dt>Recommendation</dt><dd>Copper (conductor story; keep status chips off copper fills)</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
           <dt>Evidence</dt><dd><code>Figma identity round 1 page 03, docs/studies/identity-round-1/colour-routes.json</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Identity</span>
-        <h3>AID Defence colour route: Slate &amp; Brass, Graphite &amp; Glacier or Basalt &amp; Bone?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Slate &amp; Brass (calm authority, escapes the grey sameness)</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma identity round 1 page 03</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -139,15 +130,6 @@ td.rej{color:var(--muted)}
       </article>
       <article class="card">
         <span class="area">Library</span>
-        <h3>Brand-tinted neutrals: colour routes tint the neutral scale per brand, but neutrals are core-owned today</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Add a brand neutral role if a tinted route wins</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>docs/studies/identity-round-1/ui-previews/README.md</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Library</span>
         <h3>Status colours are bright placeholders (Astro defaults) that clash with the calm brand look</h3>
         <dl>
           <dt>Recommendation</dt><dd>Tune them in their own pass, keeping meaning and contrast</dd>
@@ -180,6 +162,42 @@ td.rej{color:var(--muted)}
           <dt>Recommendation</dt><dd>Make it private, then install the Claude GitHub App on it (visibility can only be changed by the owner on GitHub)</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
           <dt>Evidence</dt><dd><code>docs/CLOUD.md</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Lighthouse</span>
+        <h3>Approve the v1 dashboard direction: map-led picture, alert queue with acknowledge, convoy lines (route strip + order of march) as the roster, chrome shell, rail grouped by job?</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Approve, then build Convoys and Alerts places next</dd>
+          <dt>Decides</dt><dd>Brand owner, then CEO</dd>
+          <dt>Evidence</dt><dd><code>apps/lighthouse (Operations), docs/studies/lighthouse-dashboard/AUDIT.md</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Lighthouse</span>
+        <h3>Classification scheme and banner colours for the deployment, and the symbology standard (MIL-STD-2525 or APP-6, Indian conventions)</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Ask the customer; placeholders until then</dd>
+          <dt>Decides</dt><dd>Customer</dd>
+          <dt>Evidence</dt><dd><code>docs/research/11-lighthouse-platform.md</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Lighthouse</span>
+        <h3>Offline map source: PMTiles from OSM with a Survey of India boundary layer, or Mappls IndiGIS on-premises</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>PMTiles + SoI overlay unless the customer mandates Mappls</dd>
+          <dt>Decides</dt><dd>Brand owner, customer</dd>
+          <dt>Evidence</dt><dd><code>docs/research/11-lighthouse-platform.md §3</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Lighthouse</span>
+        <h3>Vercel deployment protection before the link is shared (the concept is defence material, even with sample data)</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Turn on password or Vercel Authentication</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>apps/lighthouse/README.md</code></dd>
         </dl>
       </article>
     </div>
@@ -266,11 +284,21 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-27</td><td>UX audit of the current Lighthouse dashboard (Impeccable critique, design review + pixel measurement): 13/40, three P0s (map not an operational picture, no night mode or classification, invisible system status)</td><td>the owner asked for an audit before the redesign</td><td class="rej">detector-only audit not possible from screenshots</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Repo becomes an npm workspaces monorepo: packages/brand-library, packages/ui-react (new), apps/lighthouse (new, deployed on Vercel with Root Directory apps/lighthouse)</td><td>the owner wants a living link that doubles as the developer handoff</td><td class="rej">a separate repo per app rejected for now because the design system and the app change together</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Icon library: Tabler Icons (MIT, 5,509 outline icons, tree-shaken React package) as the single interface set, used by meaning through one Icon component; AID glyphs for our hardware on Tabler's grid; milsymbol (MIT) for every tactical unit</td><td>widest IoT and defence coverage, works offline</td><td class="rej">Lucide (2,437, no tank, SOS or GPS), Phosphor (1,512, no satellite, radar or server), Material Symbols (Google look) and Remix (non-free licence since 2026) rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Application chrome is its own token group (color.chrome.*) with contrast and night checks; product UI components live in core/components/app.css</td><td>the shell needs a second neutral layer in every mode</td><td class="rej">reusing surface.inverse rejected because night inverse is bright</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Brands may tint the neutral scale through a brand.neutral role (defaults to core neutrals; night mode stays brand-immune)</td><td>Graphite &amp; Glacier's neutrals are part of the route</td><td class="rej">keeping neutrals core-owned rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>AID Defence palette is Graphite &amp; Glacier (graphite neutrals, glacier for action and selection), starting with the Lighthouse platform</td><td>owner's choice</td><td class="rej">the recommended Slate &amp; Brass and Basalt &amp; Bone not chosen</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Lighthouse platform stack: React + TypeScript front end (Vite), Java back end, MongoDB, AWS IoT Core and Amazon SQS for device traffic; the design system is delivered for it as CSS tokens, a typed token export and a React package</td><td>stated by the owner</td><td class="rej">a UI framework with its own look (MUI, Mantine) rejected because it fights a multi-brand token system</td></tr>
         <tr><td class="date">2026-11-26</td><td>Tokens follow the OS colour scheme when data-mode is absent or &quot;auto&quot;</td><td>every visual deliverable needs light and dark, and consumers got light regardless of the OS</td><td class="rej">forcing an explicit mode attribute rejected</td></tr>
         <tr><td class="date">2026-11-26</td><td>Default font loading self-hosts both faces (core/fonts/fonts.css); Google Fonts moves to fonts-google.css</td><td>Lighthouse runs air-gapped and the default should not depend on a third party</td><td class="rej">keeping Google as default rejected</td></tr>
         <tr><td class="date">2026-11-26</td><td>Core components extended (link, search, toggle group, tabs, nav, chip, KPI, table) with hover, focus, pressed, selected, disabled, error and loading states; studies use them instead of page-local copies</td><td>one source of truth for components, not only colour and type</td><td class="rej">leaving them in the study page rejected</td></tr>
         <tr><td class="date">2026-11-26</td><td>Night mode gets its own values for status, focus, classification and symbology (core/tokens/protected/night/: fills under 0.05 luminance, status and focus red-shifted), and dark mode its own focus ring; `npm run check` now tests every pair components draw plus night suitability</td><td>Lighthouse is sold as night-ready and neon fills or a white halo break dark adaptation</td><td class="rej">keeping one protected set for all modes rejected</td></tr>
         <tr><td class="date">2026-11-26</td><td>Impeccable design audit and critique run, then its fix plan applied in seven rounds (owner approved the fixes after reviewing the findings)</td><td>findings: night mode reused daytime protected colours, six-component library, one shared page skeleton for both brands, no motion, desktop-only previews, contrast and document-basics failures</td><td class="rej">fixing without the audit, or a redesign beyond the findings, rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Both Lighthouse trackers kept: simple two-tab (lighthouse-tracker.xlsx) and the detailed 9-tab version restored (lighthouse-tracker-detailed.xlsx)</td><td>the owner asked for the detailed version back after the simple one</td><td class="rej">deleting either rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Supersedes the same day's 9-tab tracker: Lighthouse tracker is two tabs (Features, Build Tracker) with an Area column for software vs hardware</td><td>the owner asked for a simple tracker</td><td class="rej">the detailed version (separate hardware tabs, milestones, RAID log, dashboard) rejected as too heavy; it stays in git history</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Lighthouse is tracked in one workbook (Google Sheets) with separate register and build tabs for software and hardware, linked by IDs (LH-SW-###, LH-HW-###), plus milestones, RAID log and dashboard</td><td>the owner asked for one systematic tracker covering both sides</td><td class="rej">separate files per side rejected because cross-links (feature ↔ hardware) and one dashboard need one workbook</td></tr>
         <tr><td class="date">2026-11-04</td><td>Brand fonts are kept in the library (core/fonts/files) and scripts/video-kit.sh puts them and GSAP beside a composition</td><td>a cloud test render failed because the render browser cannot reach CDNs, and the same render passed once everything was local</td><td class="rej">Docker rendering rejected because it adds a daemon to every session; passing the proxy to the browser left untested</td></tr>
         <tr><td class="date">2026-11-04</td><td>Repo made self-sufficient for cloud sessions: licensed skills copied into .claude/skills, working rules moved from local memory into CLAUDE.md, leadership questionnaire exported to docs/brand/</td><td>the owner will work from an iPad and may lose this laptop, and a cloud session reads only the repo</td><td class="rej">fetching skills from upstream at startup rejected because the hyperframes repo layout has already diverged from the installed copy; apple-design and brag left out for lack of a licence</td></tr>
         <tr><td class="date">2026-10-30</td><td>Figma file has a cover page (mark lattice pattern, title, one-line goal, status); set as thumbnail by being the first frame of the first page</td><td>the owner wanted the file's purpose and progress visible at a glance</td><td class="rej">API thumbnail setting unavailable</td></tr>

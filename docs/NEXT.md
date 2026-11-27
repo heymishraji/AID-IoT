@@ -1,15 +1,18 @@
 # Next steps
 
-1. **Owner reviews the fix branch `claude/laughing-darwin-gi78at` (seven commits, one per round), then decides to merge.**
-   Start with the library front door (`packages/brand-library/examples/token-preview.html`, try `?mode=night`) and the
-   identity previews (`docs/studies/identity-round-1/ui-previews/index.html`, Landing for each brand, Device: Phone).
-   Why: nothing reaches main without the owner, and the previews now carry new layout and motion directions.
-2. **Approve or redirect the new Open decisions**: each brand's layout grammar (IoT photographic/editorial, Defence
-   ledger) and signature scroll sequence. Then promote the approved grammar from study CSS into the library.
-   Why: they are recommendations built to show the direction in use, not yet decided, and agents read DESIGN.md as rules.
-3. **Identity round 1 picks (unchanged, still blocking values)**: modernised mark (Beacon + Facet or Refined), one
-   colour route per brand, imagery to keep. Figma: https://www.figma.com/design/IxAZrYXdTZpYgPzZD8mWSV · previews and
-   logo artifacts linked in DECISIONS evidence. Then set them into `brands/<id>/tokens/` and rerun `npm run check`.
-   Why: every token value still waits on these, and the checks now prove contrast and night suitability for real values.
-Also: decide whether the repo stays public (DECISIONS → Security); confirm the customer classification scheme and the
-Lighthouse symbology standard so their placeholder night values can be replaced; tune the bright status placeholders.
+1. **Meeting (28 Nov): review the Lighthouse v1 concept and the audit.** Open
+   https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU: Operations (switch light / dark / night in the app bar), then
+   UX audit, Design system, Developer handoff. Decide: approve the direction (Open item "Lighthouse v1"), or redirect.
+   Why: every following screen reuses this shell, the convoy line and the component set.
+2. **Connect Vercel (owner, 10 minutes).** Import the repo, Root Directory `apps/lighthouse`, production branch of
+   your choice, and turn on Deployment Protection before sharing. Steps: `apps/lighthouse/README.md`.
+   Why: the owner wants a living link that updates on every push and serves as the developer handoff.
+3. **Merge `claude/eloquent-feynman-qmhbhh` into `main`** once the meeting approves. It carries the 26 Nov audit
+   fixes, the tracker and this round. Why: nothing reaches main without the owner, and the earlier branches are
+   superseded by this one.
+4. **After approval: build Convoys and Alerts places, then the production map** (MapLibre + self-hosted tiles + SoI
+   boundaries, milsymbol sprites), and hand the data contracts (`apps/lighthouse/src/domain/types.ts`) to the Java
+   team. Why: they are the operator's next two jobs, and the map is the largest technical risk.
+Also: ask the customer for the classification scheme, symbology standard and offline map source; tune the bright
+status colours; trim milsymbol; decide whether the repo stays public (it now holds Lighthouse UI and contracts);
+identity round 1 picks for AID IoT (colour, mark, imagery) are still open.

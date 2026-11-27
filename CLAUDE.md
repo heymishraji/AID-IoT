@@ -26,7 +26,9 @@ Do NOT load `docs/research/*` unless a task needs the evidence; they are large r
 ## Repo layout: packages vs workspace
 - `packages/<name>/` (and later `apps/<name>/`): self-contained, shareable systems. Each has its own `AGENTS.md`,
   `README.md`, `package.json`, `VERSION`, `CHANGELOG.md`, and never points at a file outside its folder
-  (the brand library's `npm run check` enforces it). Today: `packages/brand-library/`.
+  (the brand library's `npm run check` enforces it). Today: `packages/brand-library/`, `packages/ui-react/`
+  (React components) and `apps/lighthouse/` (Lighthouse UI, deployed on Vercel). npm workspaces at the root; an
+  app consumes packages by name (`@aid/brand-library`, `@aid/ui-react`), never by copying values.
 - Root (`docs/`, `assets/`, `scripts/`, `graphify-out/`): the workspace. Research, decisions, state; never shipped.
 - New project = new folder that follows the same contract. Contract and sharing steps: `README.md`.
 
@@ -39,8 +41,8 @@ Do NOT load `docs/research/*` unless a task needs the evidence; they are large r
 - Every deliverable ends with "Next steps" and the reason each step is next.
 
 ## New machine or cloud session
-- `scripts/setup.sh` runs automatically at session start (SessionStart hook): graphify CLI, each package's npm
-  dependencies and build, and ffmpeg in cloud sessions. Run it by hand only if the hook is off.
+- `scripts/setup.sh` runs automatically at session start (SessionStart hook): graphify CLI, the npm workspace
+  install and the brand library build, and ffmpeg in cloud sessions. Run it by hand only if the hook is off.
 - Working from a browser or iPad: `docs/CLOUD.md`. This repo is the only memory a cloud session has, so anything a
   later session must know goes in the repo, not in local memory. Video, design and copy skills live in `.claude/skills/`.
 - Video renders: the render browser in a cloud session cannot reach CDNs. Run `bash scripts/video-kit.sh <folder>`, then
