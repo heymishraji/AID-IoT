@@ -216,41 +216,102 @@ await test('export isolation + standalone build for each brand', async () => {
   return { problems, detail: details.join(' · ') };
 });
 
-// WCAG 2.x contrast for the semantic pairs people actually read. Text needs 4.5:1, non-text UI 3:1.
+// WCAG 2.x contrast for every pair a component actually draws. Text 4.5:1, non-text UI 3:1.
+// Names are dist/<brand>/json/<mode>.json keys without the `aid-` prefix. Pairs whose tokens a brand
+// does not have (optional modules) are skipped.
+const STATUS = ['off', 'standby', 'normal', 'caution', 'serious', 'critical'];
+const CLASSIFICATION = ['unclassified', 'restricted', 'confidential', 'secret', 'top-secret'];
+const AFFILIATION = ['friend', 'hostile', 'neutral', 'unknown'];
+const SURFACES = ['canvas', 'default', 'raised', 'sunken'];
 const CONTRAST_PAIRS = [
-  ...['primary', 'secondary', 'muted'].flatMap((t) => ['canvas', 'default', 'sunken'].map((s) => [`text-${t}`, `surface-${s}`, 4.5])),
-  ['text-link', 'surface-default', 4.5],
-  ['text-inverse', 'surface-inverse', 4.5],
-  ['action-primary-fg', 'action-primary-bg', 4.5],
-  ['action-primary-fg', 'action-primary-bg-hover', 4.5],
-  ['action-secondary-fg', 'action-secondary-bg', 4.5],
-  ['action-accent-fg', 'action-accent-bg', 4.5],
-  ...['info', 'success', 'warning', 'danger'].map((f) => [`feedback-${f}-fg`, `feedback-${f}-bg`, 4.5]),
-  ['border-strong', 'surface-default', 3],
+  ...['primary', 'secondary', 'muted'].flatMap((t) => SURFACES.map((s) => [`color-text-${t}`, `color-surface-${s}`, 4.5])),
+  ...['canvas', 'default', 'raised'].map((s) => [`color-text-link`, `color-surface-${s}`, 4.5]),
+  ['color-text-inverse', 'color-surface-inverse', 4.5],
+  ...['canvas', 'default', 'raised'].map((s) => [`color-text-link-hover`, `color-surface-${s}`, 4.5]),
+  ['color-text-placeholder', 'color-surface-default', 4.5],
+  ['color-text-primary', 'color-surface-selected', 4.5],
+  ['color-border-selected', 'color-surface-default', 3],
+  ['color-border-selected', 'color-surface-canvas', 3],
+  ...['info', 'success', 'warning', 'danger'].flatMap((f) => [[`color-feedback-${f}-fg`, 'color-surface-default', 4.5], [`color-feedback-${f}-border`, 'color-surface-default', 3]]),
+  ['color-action-primary-fg', 'color-action-primary-bg', 4.5],
+  ['color-action-primary-fg', 'color-action-primary-bg-hover', 4.5],
+  ['color-action-secondary-fg', 'color-action-secondary-bg', 4.5],
+  ['color-action-secondary-fg', 'color-action-secondary-bg-hover', 4.5],
+  ['color-action-accent-fg', 'color-action-accent-bg', 4.5],
+  ...['info', 'success', 'warning', 'danger'].map((f) => [`color-feedback-${f}-fg`, `color-feedback-${f}-bg`, 4.5]),
+  // Non-text: control boundaries and the focus ring (WCAG 1.4.11, 2.4.13).
+  ...['canvas', 'default', 'raised'].flatMap((s) => [['color-border-strong', `color-surface-${s}`, 3], ['color-action-secondary-border', `color-surface-${s}`, 3]]),
+  ...['canvas', 'default', 'raised'].map((s) => ['focus-ring-color', `color-surface-${s}`, 3]),
+  ['focus-ring-color', 'focus-ring-halo', 3],
+  // Protected components: label on its own fill.
+  ...STATUS.map((s) => [`status-${s}-on-fill`, `status-${s}-fill`, 4.5]),
+  ...CLASSIFICATION.map((c) => [`classification-${c}-fg`, `classification-${c}-bg`, 4.5]),
+  ...AFFILIATION.map((a) => [`symbology-affiliation-${a}-frame`, `symbology-affiliation-${a}-fill`, 3]),
 ];
-const luminance = (hex) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+const hex = (v) => (/^#[0-9a-f]{6}/i.test(v ?? '') ? v.slice(0, 7) : null);
+const luminance = (h) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+const modeTokens = (b, mode) => {
+  const file = path.join(ROOT, 'dist', b.id, 'json', `${mode}.json`);
+  return fs.existsSync(file) ? readJson(file) : null;
+};
 
-await test('colour contrast (WCAG AA) for every brand × mode', () => {
+await test('colour contrast (WCAG AA) for every pair components draw, every brand × mode', () => {
   const problems = [];
   let pairs = 0;
   for (const b of real) for (const mode of MODES) {
-    const file = path.join(ROOT, 'dist', b.id, 'json', `${mode}.json`);
-    if (!fs.existsSync(file)) continue;
-    const t = readJson(file);
+    const t = modeTokens(b, mode);
+    if (!t) continue;
     for (const [fg, bg, min] of CONTRAST_PAIRS) {
-      const [f, k] = [t[`aid-color-${fg}`], t[`aid-color-${bg}`]];
-      if (!/^#[0-9a-f]{6}/i.test(f ?? '') || !/^#[0-9a-f]{6}/i.test(k ?? '')) continue;
+      const [f, k] = [hex(t[`aid-${fg}`]), hex(t[`aid-${bg}`])];
+      if (!f || !k) continue;
       pairs++;
       const r = ratio(f, k);
       if (r < min) problems.push(`${b.id}/${mode}: ${fg} on ${bg} = ${r.toFixed(2)}:1 (needs ${min}:1)`);
     }
   }
   return { problems, detail: `${pairs} pairs` };
+});
+
+// Night mode protects dark adaptation (Lighthouse, operator consoles). Rules, every brand:
+// 1. Status, classification and symbology fills, the focus halo and every surface stay under 0.05 relative
+//    luminance, and no colour token is brighter than the brightest night text (color.night.900).
+// 2. Status colours and the focus ring are red-shifted: red channel ≥ blue channel. Classification and
+//    symbology keep their mandated hues (dimmed), so rule 2 does not apply to them.
+// 3. Night must not reuse a dark-mode protected colour that is brighter than the fill limit.
+const NIGHT_MAX_FILL = 0.05;
+await test('night mode suits dark adaptation (dim, red-shifted, own protected values)', () => {
+  const problems = [];
+  let checked = 0;
+  for (const b of real) {
+    const night = modeTokens(b, 'night');
+    const dark = modeTokens(b, 'dark');
+    if (!night) continue;
+    const ceiling = luminance(hex(night['aid-color-night-900']) ?? '#ffffff') + 0.005;
+    for (const [name, value] of Object.entries(night)) {
+      const h = hex(value);
+      const short = name.replace(/^aid-/, '');
+      const protectedName = /^(status|focus|classification|symbology)-/.test(short);
+      const semantic = /^color-(text|surface|border|action|feedback|data)-/.test(short);
+      if (!h || !(protectedName || semantic)) continue;
+      checked++;
+      const L = luminance(h);
+      const isFill = /(?<!on)-fill$|-bg$|-halo$/.test(short) && protectedName || short.startsWith('color-surface-') && short !== 'color-surface-inverse';
+      if (isFill && L > NIGHT_MAX_FILL) problems.push(`${b.id}/night: ${short} ${h} luminance ${L.toFixed(3)} (max ${NIGHT_MAX_FILL})`);
+      if (L > ceiling) problems.push(`${b.id}/night: ${short} ${h} is brighter than the brightest night text`);
+      if (/^(status|focus-ring-color)/.test(short)) {
+        const [r, , bl] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        if (bl > r) problems.push(`${b.id}/night: ${short} ${h} is not red-shifted (blue > red)`);
+      }
+      if (protectedName && dark && hex(dark[name]) === h && L > NIGHT_MAX_FILL)
+        problems.push(`${b.id}/night: ${short} reuses its dark-mode value ${h}`);
+    }
+  }
+  return { problems, detail: `${checked} night colours` };
 });
 
 let failed = 0;

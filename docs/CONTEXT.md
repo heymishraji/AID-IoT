@@ -1,11 +1,17 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-27 (Lighthouse project tracker added; identity round 1 still awaiting owner picks)_
+_Last rewritten: 2026-11-26 (Impeccable design audit + critique, then its approved fix plan applied in seven rounds; identity round 1 still awaiting owner picks)_
 
-## Lighthouse project tracker (since 2026-11-27)
-- `docs/projects/lighthouse/lighthouse-tracker.xlsx` (+ generator `build_tracker.py`, `README.md`): simple two tabs,
-  Features and Build Tracker, with an Area column for software vs hardware. Detailed 9-tab version restored alongside it as
-  `lighthouse-tracker-detailed.xlsx`. The owner runs them in Google Sheets; seed rows are drafts. Keep the filled-in copy out of this repo while it is public.
+## This session (2026-11-26): Impeccable evaluation and fixes
+- Impeccable skill installed in `.claude/skills/impeccable/` (+ `.claude/agents/impeccable-*`). Its hook config sits in
+  `.claude/settings.local.json`, deliberately uncommitted (machine-local).
+- Fixes, branch `claude/laughing-darwin-gi78at` (not merged): night protected colours + full contrast/night checks;
+  library components (link, search, toggle group, tabs, nav, chip, KPI, table) with all states and `components.js`;
+  per-brand layout grammar and one scroll-led sequence each (study previews + DESIGN.md Layout/Motion);
+  390px phone screens and a collapsing toolbar; contrast, doctype/lang, keyboard tabs, `<main>`, heading levels;
+  self-hosted fonts by default; `data-mode="auto"` follows the OS; token preview rebuilt as the library front door;
+  stripe-on-card accents removed; previews keep their view in the URL. Before/after report: in the session reply.
+- New decisions awaiting the owner are in DECISIONS → Open (layout grammars, signature motion, preview default brand).
 
 ## Working from a browser or iPad (since 2026-11-04)
 - Guide: `docs/CLOUD.md`. Tested on a real cloud machine: clone, setup, checks, graphify, skills, a video render.
@@ -33,14 +39,16 @@ _Last rewritten: 2026-11-27 (Lighthouse project tracker added; identity round 1 
   `graphify query "<question>"`. Setup on a new machine: `bash scripts/setup.sh`.
 - Studies (pages the owner decides from): `docs/studies/`. Type study → artifact above.
 - Decision tracker: `npm run decisions` → docs/decisions.html → https://claude.ai/artifact/XJfR1n8t9czc79kuS1ARhA
-- `npm run check` now includes WCAG AA contrast for every brand × mode (180 pairs, all passing).
+- `npm run check` tests WCAG AA contrast for every pair components draw, every brand × mode (396 pairs), plus
+  night suitability (dim fills, red-shifted status and focus, no reused bright protected values).
 
 ## Where things live
 - GitHub: https://github.com/heymishraji/AID-IoT (main + tag `archive/website-v3`). Push after every task.
 - Repo = **packages** (self-contained, shareable) + **workspace** (this `docs/`, `assets/`, `scripts/`).
   Contract and sharing steps: `README.md`. Agent router: `AGENTS.md`.
 - `packages/brand-library/`: the brand + design system. Inside it: `AGENTS.md`, `INDEX.md`, `docs/LIBRARY.md`,
-  `core/` (shared foundations: DTCG tokens, modes, density, protected namespaces, components.css),
+  `core/` (shared foundations: DTCG tokens, modes, density, protected namespaces with per-mode overrides in
+  `protected/<mode>/`, components.css + components.js + components/README.md, self-hosted fonts),
   `brands/<aid-iot|aid-defence|inordinate|_fixture-brand>/` (tokens, DESIGN.md draft, VOICE.md, STRATEGY.md,
   assets, templates, skills). It has its own package.json and node_modules.
 - `docs/brand/`: DISCOVERY, PARENT (parent rules), STRATEGY-CONTRAST. `docs/PRODUCT-FACTS.md`: product truth.

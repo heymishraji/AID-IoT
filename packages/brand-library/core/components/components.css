@@ -3,17 +3,46 @@
  * Rule: reference semantic or protected tokens only (var(--aid-color-*), --aid-type-*, --aid-space-inset-*, …).
  * Never a hex/rgb/hsl literal, never a primitive (--aid-color-neutral-*, --aid-space-<n>), never --aid-palette-* or --aid-brand-*.
  * `npm run check` enforces this. A brand changes how these look only by changing its tokens.
+ *
+ * Contents: surface · link · button (+ loading) · field, label, message · search · toggle group · tabs · nav ·
+ * card · chip · KPI tile · table · status · classification · data text.
+ * Every interactive component has rest, hover (pointer devices only), focus-visible, pressed, selected where it
+ * applies, disabled and, for buttons, loading. Markup and do/don't examples: components/README.md.
+ * .is-hover, .is-focus and .is-active force a state for documentation (the state matrix); never use them in product UI.
  */
 
+/* ---------- Surface and browser parts ---------- */
 .aid-surface {
   background: var(--aid-color-surface-canvas);
   color: var(--aid-color-text-primary);
   font-family: var(--aid-type-body-family);
   font-size: var(--aid-type-body-size);
   line-height: var(--aid-type-body-line-height);
+  caret-color: var(--aid-color-action-primary-bg);
+  accent-color: var(--aid-color-action-primary-bg);
+}
+.aid-surface ::selection { background: var(--aid-color-surface-selected); color: var(--aid-color-text-primary); }
+
+:where(.aid-button, .aid-field, .aid-link, .aid-tab, .aid-toggle, .aid-nav__link, .aid-chip, .aid-table-wrap, a):is(:focus-visible, .is-focus) {
+  outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color);
+  outline-offset: var(--aid-focus-ring-offset);
+  box-shadow: 0 0 0 var(--aid-focus-ring-offset) var(--aid-focus-ring-halo);
 }
 
+/* ---------- Link ---------- */
+.aid-link {
+  color: var(--aid-color-text-link);
+  text-decoration: underline;
+  text-decoration-thickness: var(--aid-border-width-default);
+  text-underline-offset: 0.2em;
+  border-radius: var(--aid-radius-inner);
+}
+.aid-link:is(:hover, .is-hover) { color: var(--aid-color-text-link-hover); text-decoration-thickness: var(--aid-border-width-emphasis); }
+.aid-link[aria-disabled="true"] { color: var(--aid-color-text-disabled); text-decoration: none; pointer-events: none; }
+
+/* ---------- Button ---------- */
 .aid-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,34 +56,203 @@
   font-size: var(--aid-type-label-size);
   font-weight: var(--aid-type-label-weight);
   line-height: var(--aid-type-label-line-height);
+  white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing);
+  transition:
+    background-color var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing),
+    transform var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing);
 }
 .aid-button--primary { background: var(--aid-color-action-primary-bg); color: var(--aid-color-action-primary-fg); }
-.aid-button--primary:hover { background: var(--aid-color-action-primary-bg-hover); }
 .aid-button--secondary {
   background: var(--aid-color-action-secondary-bg);
   color: var(--aid-color-action-secondary-fg);
   border-color: var(--aid-color-action-secondary-border);
 }
-.aid-button--secondary:hover { background: var(--aid-color-action-secondary-bg-hover); }
-
-:where(.aid-button, .aid-field, a):focus-visible {
-  outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color);
-  outline-offset: var(--aid-focus-ring-offset);
-  box-shadow: 0 0 0 var(--aid-focus-ring-offset) var(--aid-focus-ring-halo);
+@media (hover: hover) {
+  .aid-button--primary:is(:hover, .is-hover) { background: var(--aid-color-action-primary-bg-hover); }
+  .aid-button--secondary:is(:hover, .is-hover) { background: var(--aid-color-action-secondary-bg-hover); }
 }
+/* Pressed: the hover fill plus a one-pixel settle. */
+.aid-button--primary:is(:active, .is-active) { background: var(--aid-color-action-primary-bg-hover); }
+.aid-button--secondary:is(:active, .is-active) { background: var(--aid-color-action-secondary-bg-hover); }
+.aid-button:is(:active, .is-active) { transform: translateY(1px); }
+/* Disabled: prefer aria-disabled="true" so the control stays focusable and can explain itself. */
+.aid-button:is(:disabled, [aria-disabled="true"]) {
+  background: var(--aid-color-surface-disabled);
+  color: var(--aid-color-text-disabled);
+  border-color: var(--aid-color-border-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+/* Loading: aria-busy="true" on the button; keep the label and change it to the action in progress ("Saving"). */
+.aid-button[aria-busy="true"] { cursor: progress; transform: none; }
+.aid-button[aria-busy="true"]::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  border: var(--aid-border-width-emphasis) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--aid-radius-pill);
+  animation: aid-spin calc(var(--aid-motion-loading-duration) * 3) linear infinite;
+}
+@keyframes aid-spin { to { rotate: 1turn; } }
 
+/* ---------- Field, label, message ---------- */
+.aid-label {
+  display: grid;
+  gap: var(--aid-space-stack-xs);
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  line-height: var(--aid-type-label-line-height);
+  color: var(--aid-color-text-secondary);
+}
 .aid-field {
   min-height: var(--aid-size-control-height);
+  min-width: 0;
   padding-inline: var(--aid-space-inset-sm);
   border: var(--aid-border-width-default) solid var(--aid-color-border-strong);
   border-radius: var(--aid-radius-control);
   background: var(--aid-color-surface-default);
   color: var(--aid-color-text-primary);
   font: inherit;
+  transition: border-color var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing);
 }
+.aid-field::placeholder { color: var(--aid-color-text-placeholder); opacity: 1; }
+@media (hover: hover) {
+  .aid-field:is(:hover, .is-hover):not(:disabled, [aria-invalid="true"]) { border-color: var(--aid-color-text-secondary); }
+}
+.aid-field:disabled {
+  background: var(--aid-color-surface-disabled);
+  color: var(--aid-color-text-disabled);
+  border-color: var(--aid-color-border-disabled);
+  cursor: not-allowed;
+}
+/* Error: aria-invalid="true" plus a message linked with aria-describedby. Never colour alone. */
+.aid-field[aria-invalid="true"] {
+  border-color: var(--aid-color-feedback-danger-border);
+  box-shadow: inset 0 0 0 var(--aid-border-width-default) var(--aid-color-feedback-danger-border);
+}
+.aid-field-message {
+  font-size: var(--aid-type-body-small-size);
+  line-height: var(--aid-type-body-small-line-height);
+  color: var(--aid-color-text-muted);
+}
+.aid-field-message--error { color: var(--aid-color-feedback-danger-fg); font-weight: var(--aid-type-label-weight); }
 
+/* ---------- Search: icon + field. <div class="aid-search"><svg aria-hidden="true">…</svg><input type="search" class="aid-field"></div> */
+.aid-search { position: relative; display: flex; align-items: center; min-width: 0; }
+.aid-search > svg {
+  position: absolute;
+  inset-inline-start: var(--aid-space-inset-sm);
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  color: var(--aid-color-text-muted);
+  pointer-events: none;
+}
+.aid-search > .aid-field { inline-size: 100%; padding-inline-start: calc(var(--aid-space-inset-sm) * 2 + 1.15em); }
+
+/* ---------- Toggle group: one or more pressed options. role="group" + aria-label; buttons use aria-pressed. ---------- */
+.aid-toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--aid-space-inline-xs);
+  padding: var(--aid-space-inset-xs);
+  border: var(--aid-border-width-default) solid var(--aid-color-border-default);
+  border-radius: var(--aid-radius-control);
+  background: var(--aid-color-surface-sunken);
+}
+.aid-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aid-space-inline-xs);
+  min-height: var(--aid-size-target-min);
+  min-width: var(--aid-size-target-min);
+  padding-inline: var(--aid-space-inset-sm);
+  border: var(--aid-border-width-default) solid transparent;
+  border-radius: var(--aid-radius-inner);
+  background: transparent;
+  color: var(--aid-color-text-secondary);
+  font: inherit;
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  cursor: pointer;
+}
+@media (hover: hover) { .aid-toggle:is(:hover, .is-hover) { color: var(--aid-color-text-primary); background: var(--aid-color-surface-default); } }
+.aid-toggle[aria-pressed="true"] {
+  background: var(--aid-color-surface-default);
+  color: var(--aid-color-text-primary);
+  border-color: var(--aid-color-border-selected);
+}
+.aid-toggle:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); background: transparent; cursor: not-allowed; }
+
+/* ---------- Tabs: role="tablist" > role="tab" with aria-selected; arrow keys move between tabs (see README). ---------- */
+.aid-tabs {
+  display: flex;
+  gap: var(--aid-space-inline-xs);
+  border-bottom: var(--aid-border-width-default) solid var(--aid-color-border-default);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.aid-tab {
+  flex: none;
+  min-height: var(--aid-size-target-min);
+  padding-inline: var(--aid-space-inset-md);
+  border: 0;
+  background: transparent;
+  color: var(--aid-color-text-secondary);
+  font: inherit;
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  box-shadow: inset 0 calc(-1 * var(--aid-border-width-emphasis)) 0 transparent;
+  cursor: pointer;
+}
+@media (hover: hover) { .aid-tab:is(:hover, .is-hover) { color: var(--aid-color-text-primary); } }
+.aid-tab[aria-selected="true"] { color: var(--aid-color-text-primary); box-shadow: inset 0 calc(-1 * var(--aid-border-width-emphasis)) 0 var(--aid-color-border-selected); }
+.aid-tab:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); cursor: not-allowed; }
+/* The tab strip scrolls, which would clip an outside ring: draw the focus ring inside the tab. */
+.aid-tab:is(:focus-visible, .is-focus) { outline-offset: calc(-1 * var(--aid-focus-ring-width) - var(--aid-focus-ring-offset)); box-shadow: none; }
+
+/* ---------- Nav: horizontal site/app bar, or .aid-nav--vertical for an app side rail. aria-current="page" marks the place. ---------- */
+.aid-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--aid-space-inline-md);
+  padding: var(--aid-space-inset-sm) var(--aid-space-inset-lg);
+  background: var(--aid-color-surface-default);
+  border-bottom: var(--aid-border-width-default) solid var(--aid-color-border-subtle);
+}
+.aid-nav__links {
+  display: flex;
+  gap: var(--aid-space-inline-xs);
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+.aid-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aid-space-inline-sm);
+  min-height: var(--aid-size-target-min);
+  padding-inline: var(--aid-space-inset-sm);
+  border-radius: var(--aid-radius-control);
+  color: var(--aid-color-text-secondary);
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) { .aid-nav__link:is(:hover, .is-hover) { color: var(--aid-color-text-primary); background: var(--aid-color-surface-sunken); } }
+.aid-nav__link[aria-current="page"] { color: var(--aid-color-text-primary); box-shadow: inset 0 calc(-1 * var(--aid-border-width-emphasis)) 0 var(--aid-color-border-selected); border-radius: 0; }
+.aid-nav--vertical { flex-direction: column; align-items: stretch; flex-wrap: nowrap; border-bottom: 0; border-inline-end: var(--aid-border-width-default) solid var(--aid-color-border-subtle); }
+.aid-nav--vertical .aid-nav__links { flex-direction: column; margin-inline-start: 0; overflow: visible; }
+.aid-nav--vertical .aid-nav__link { display: flex; }
+.aid-nav--vertical .aid-nav__link[aria-current="page"] { background: var(--aid-color-surface-selected); box-shadow: none; border-radius: var(--aid-radius-control); }
+
+/* ---------- Card ---------- */
 .aid-card {
   background: var(--aid-color-surface-raised);
   color: var(--aid-color-text-primary);
@@ -63,7 +261,67 @@
   padding: var(--aid-space-inset-lg);
 }
 
-/* Status pill: protected six-level model. <span class="aid-status" data-status="caution">Caution</span> */
+/* ---------- Chip: a short label (site, filter value, tag). As <button> it toggles with aria-pressed. ---------- */
+.aid-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aid-space-inline-xs);
+  padding: var(--aid-space-inset-xs) var(--aid-space-inset-sm);
+  border: var(--aid-border-width-default) solid var(--aid-color-border-default);
+  border-radius: var(--aid-radius-pill);
+  background: var(--aid-color-surface-default);
+  color: var(--aid-color-text-secondary);
+  font: inherit;
+  font-size: var(--aid-type-caption-size);
+  line-height: var(--aid-type-caption-line-height);
+  white-space: nowrap;
+}
+button.aid-chip { min-height: var(--aid-size-target-min); padding-inline: var(--aid-space-inset-md); font-size: var(--aid-type-label-size); cursor: pointer; }
+@media (hover: hover) { button.aid-chip:is(:hover, .is-hover) { border-color: var(--aid-color-border-strong); color: var(--aid-color-text-primary); } }
+button.aid-chip[aria-pressed="true"] { background: var(--aid-color-surface-selected); border-color: var(--aid-color-border-selected); color: var(--aid-color-text-primary); }
+button.aid-chip:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); border-color: var(--aid-color-border-disabled); cursor: not-allowed; }
+
+/* ---------- KPI tile: label, value (data face), optional context line. No decorative accent. ---------- */
+/* The value scales with the tile (container query), so the tile needs a width of its own: a grid track, or the
+   flex basis below when tiles sit in a row. Size containment would otherwise collapse it to nothing. */
+.aid-kpi { display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); flex: 1 1 8rem; min-inline-size: 8rem; container-type: inline-size; }
+.aid-kpi__label { font-size: var(--aid-type-label-size); font-weight: var(--aid-type-label-weight); color: var(--aid-color-text-secondary); }
+.aid-kpi__value {
+  font-family: var(--aid-type-data-family);
+  font-weight: var(--aid-type-data-strong-weight);
+  /* Shrinks with a narrow tile (down to heading-3) so a value never overflows or wraps. */
+  font-size: clamp(var(--aid-type-heading-3-size), 13cqi, var(--aid-type-heading-1-size));
+  font-size-adjust: cap-height var(--aid-type-data-size-adjust);
+  line-height: var(--aid-type-heading-1-line-height);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.aid-kpi__meta { font-size: var(--aid-type-caption-size); line-height: var(--aid-type-caption-line-height); color: var(--aid-color-text-muted); }
+
+/* ---------- Table: wrap in .aid-table-wrap (role="region", aria-label, tabindex="0") so it scrolls, not the page. ---------- */
+.aid-table-wrap { overflow-x: auto; max-inline-size: 100%; border-radius: var(--aid-radius-inner); }
+.aid-table { inline-size: 100%; border-collapse: collapse; font-size: var(--aid-type-body-small-size); line-height: var(--aid-type-body-small-line-height); }
+.aid-table :is(th, td) {
+  padding: var(--aid-space-inset-xs) var(--aid-space-inset-sm);
+  text-align: start;
+  vertical-align: middle;
+  border-bottom: var(--aid-border-width-default) solid var(--aid-color-border-subtle);
+}
+.aid-table th {
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  color: var(--aid-color-text-secondary);
+  white-space: nowrap;
+  border-bottom-color: var(--aid-color-border-default);
+}
+.aid-table :is(th, td).aid-table__num { text-align: end; font-variant-numeric: tabular-nums; }
+.aid-table :is(.aid-data, .aid-status, .aid-chip) { white-space: nowrap; }
+/* Long values (a specification sentence) may wrap: add .aid-data--wrap. IDs, plates, times and numbers never do. */
+.aid-table .aid-data--wrap { white-space: normal; }
+@media (hover: hover) { .aid-table tbody tr:hover { background: var(--aid-color-surface-sunken); } }
+.aid-table tbody tr[aria-selected="true"] { background: var(--aid-color-surface-selected); }
+
+/* ---------- Status pill: protected six-level model. <span class="aid-status" data-status="caution">Caution</span> ---------- */
 .aid-status {
   display: inline-flex;
   align-items: center;
@@ -71,6 +329,7 @@
   border-radius: var(--aid-radius-pill);
   font-size: var(--aid-type-caption-size);
   font-weight: var(--aid-type-label-weight);
+  white-space: nowrap;
 }
 .aid-status[data-status="off"] { background: var(--aid-status-off-fill); color: var(--aid-status-off-on-fill); }
 .aid-status[data-status="standby"] { background: var(--aid-status-standby-fill); color: var(--aid-status-standby-on-fill); }
@@ -79,7 +338,7 @@
 .aid-status[data-status="serious"] { background: var(--aid-status-serious-fill); color: var(--aid-status-serious-on-fill); }
 .aid-status[data-status="critical"] { background: var(--aid-status-critical-fill); color: var(--aid-status-critical-on-fill); }
 
-/* Classification banner: only defined for brands with the `classification` module. */
+/* ---------- Classification banner: only defined for brands with the `classification` module. ---------- */
 .aid-classification {
   display: block;
   padding-block: var(--aid-space-inset-xs);
@@ -95,8 +354,12 @@
 .aid-classification[data-level="secret"] { background: var(--aid-classification-secret-bg); color: var(--aid-classification-secret-fg); }
 .aid-classification[data-level="top-secret"] { background: var(--aid-classification-top-secret-bg); color: var(--aid-classification-top-secret-fg); }
 
+/* ---------- Reduced motion: state changes stay, movement goes. ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .aid-button { transition: none; }
+  .aid-button, .aid-field { transition: none; }
+  .aid-button:is(:active, .is-active) { transform: none; }
+  /* Loading keeps its ring, still: the label ("Saving") carries the state. */
+  .aid-button[aria-busy="true"]::before { animation: none; border-inline-end-color: currentColor; border-block-start-color: transparent; }
 }
 
 /*

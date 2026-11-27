@@ -12,6 +12,10 @@
     "pill": {
       "$value": "{radius.full}",
       "$description": "Badges and status pills."
+    },
+    "inner": {
+      "$value": "{radius.sm}",
+      "$description": "Controls nested inside a control (toggle inside a toggle group), focus outlines on inline links."
     }
   },
   "border-width": {
@@ -39,6 +43,12 @@
       },
       "easing": {
         "$value": "{motion.easing.standard}"
+      }
+    },
+    "loading": {
+      "duration": {
+        "$value": "{motion.duration.slow}",
+        "$description": "One beat of a loading indicator (a spinner turns once in three beats)."
       }
     }
   }

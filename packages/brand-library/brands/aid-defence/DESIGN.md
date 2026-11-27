@@ -116,6 +116,16 @@ Two faces shared by every brand (decided 2026-10-30; details and loading in `cor
 12-column grid, 4px base. Operator consoles (Lighthouse) use `data-density="compact"`; marketing and
 collateral use comfortable. Placeholder values.
 
+**Grammar: the ledger, a console-framed page** (first shown in `docs/studies/identity-round-1/ui-previews`, Landing).
+- The page sits in a hairline frame. Each section is a row of the ledger: a narrow left rail and a body.
+- The rail carries the section's **disclosure tier** (Public, On request, Briefing only) and a short label. Tiers
+  are told apart by a marker shape (filled square, half square, open square) and the word, never by colour.
+- A tier bar above the navigation says what this page is cleared for and how the other tiers are shared.
+- Content sits in ruled cells (shared hairlines, square corners). Don't use rounded cards, shadows or
+  decorative accents. Images are muted (partly desaturated) and captioned "Illustration · not a real location".
+- Classification banners (`.aid-classification`) are for classified material in operator UI only; disclosure
+  tiers are not classification levels and never use those colours.
+
 ## Elevation & Depth
 Open. Night mode should rely on borders, not shadows.
 
@@ -142,3 +152,10 @@ Imagery direction: open.
 
 ## Motion
 Minimal and functional. Every animated component designs a reduced-motion state.
+
+**The one authored sequence: "one route, held".** As the reader scrolls through the how-it-works section, the
+planned route (dashed) is followed by the held route drawing along it; a vehicle marker travels with it, and at
+the last step a link-switch ring appears where the convoy changes to satellite. The steps beside it read
+*Plan*, *Track*, *Hold*. Progress follows scroll position. Use it once per page; never on operator screens.
+- Reduced motion: the completed route, the marker at the destination, the switch ring shown, every step in full.
+- Without script, the finished state shows.

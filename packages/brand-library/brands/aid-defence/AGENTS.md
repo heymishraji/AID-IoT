@@ -12,7 +12,7 @@ Status: DRAFT. Structure is real; every visual value is a placeholder.
 - This brand only. Never use another brand's logo, colours, imagery, templates or voice.
 - Discretion first: never include real sites, kit, units, customers or locations unless cleared.
 - Use tokens: web code links `dist/aid-defence/css/tokens.css` and sets
-  `data-brand="aid-defence" data-mode="light|dark|night" data-density="comfortable|compact"`.
+  `data-brand="aid-defence" data-mode="auto|light|dark|night" data-density="comfortable|compact"`.
   Lighthouse operator UI: `data-mode="night"` or `dark`, `data-density="compact"`.
 - Components and templates use semantic tokens only; never hex, rgb, `--aid-palette-*` or `--aid-brand-*`.
 - Protected, owned by core, never overridden: `status`, `focus`, `symbology`, `classification`.

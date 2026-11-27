@@ -1,85 +1,193 @@
 <!doctype html>
-<html lang="en-GB" data-mode="light" data-density="comfortable">
+<html lang="en-GB" data-mode="auto" data-density="comfortable">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Token preview</title>
-  <!-- Everything visual on this page comes from built CSS variables. No colour literals allowed (npm run check). -->
+  <title>AID brand library</title>
+  <!-- The library's front door. Everything visual comes from built CSS variables and core components: no colour literals (npm run check). -->
   <link rel="stylesheet" href="../core/fonts/fonts.css">
   <link rel="stylesheet" href="../dist/all.css">
   <link rel="stylesheet" href="../core/components/components.css">
   <script src="../dist/manifest.js"></script>
   <style>
     body { margin: 0; }
-    header, main { padding: var(--aid-space-inset-lg); max-width: var(--aid-grid-max-width); margin-inline: auto; }
-    header { display: flex; flex-wrap: wrap; gap: var(--aid-space-inline-md); align-items: end; }
-    h1 { font-family: var(--aid-type-display-family); font-size: var(--aid-type-heading-1-size); font-weight: var(--aid-type-heading-1-weight); line-height: var(--aid-type-heading-1-line-height); margin: 0 auto 0 0; }
-    h2 { font-size: var(--aid-type-heading-3-size); font-weight: var(--aid-type-heading-3-weight); margin: var(--aid-space-stack-xl) 0 var(--aid-space-stack-sm); }
-    h3 { font-size: var(--aid-type-label-size); font-weight: var(--aid-type-label-weight); color: var(--aid-color-text-secondary); margin: var(--aid-space-stack-md) 0 var(--aid-space-stack-xs); }
-    label { display: grid; gap: var(--aid-space-stack-xs); font-size: var(--aid-type-label-size); color: var(--aid-color-text-secondary); }
-    .note { color: var(--aid-color-text-muted); font-size: var(--aid-type-body-small-size); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--aid-space-inline-sm); }
-    .swatch { display: grid; grid-template-rows: 56px auto; border: var(--aid-border-width-default) solid var(--aid-color-border-default); border-radius: var(--aid-radius-control); overflow: hidden; background: var(--aid-color-surface-default); }
-    .swatch code { padding: var(--aid-space-inset-xs) var(--aid-space-inset-sm); font-family: var(--aid-type-code-family); font-size: var(--aid-type-caption-size); overflow-wrap: anywhere; }
+    .page { max-width: var(--aid-grid-max-width); margin-inline: auto; padding: var(--aid-space-inset-lg); display: flex; flex-direction: column; gap: var(--aid-space-stack-xl); }
+    header { display: flex; flex-wrap: wrap; gap: var(--aid-space-stack-md) var(--aid-space-inline-md); align-items: end; }
+    header .intro { flex: 1 1 420px; display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--aid-space-inline-sm); }
+    h1 { font-family: var(--aid-type-display-family); font-size: var(--aid-type-heading-1-size); font-weight: var(--aid-type-heading-1-weight); line-height: var(--aid-type-heading-1-line-height); margin: 0; text-wrap: balance; }
+    h2 { font-size: var(--aid-type-heading-2-size); font-weight: var(--aid-type-heading-2-weight); line-height: var(--aid-type-heading-2-line-height); margin: 0 0 var(--aid-space-stack-sm); }
+    h3 { font-size: var(--aid-type-heading-3-size); font-weight: var(--aid-type-heading-3-weight); margin: var(--aid-space-stack-md) 0 var(--aid-space-stack-xs); }
+    p { margin: 0; max-width: 72ch; }
+    .note { color: var(--aid-color-text-secondary); }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--aid-space-inline-md); margin: 0; padding: 0; list-style: none; }
+    .toc a { display: inline-flex; align-items: center; min-height: var(--aid-size-target-min); }
+    .matrix th[scope="row"] { white-space: nowrap; }
+    .matrix td { min-width: 9.5rem; padding-block: var(--aid-space-inset-sm); }
+    .matrix thead th { text-align: start; }
     .row { display: flex; flex-wrap: wrap; gap: var(--aid-space-inline-sm); align-items: center; }
-    .type-row { display: grid; grid-template-columns: minmax(96px, 160px) 1fr; gap: var(--aid-space-inline-md); align-items: baseline; padding-block: var(--aid-space-stack-xs); border-bottom: var(--aid-border-width-default) solid var(--aid-color-border-subtle); }
-    .bar { height: var(--aid-space-inset-sm); background: var(--aid-color-action-primary-bg); border-radius: var(--aid-radius-pill); }
+    .sample { display: grid; gap: var(--aid-space-stack-md); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--aid-space-inline-sm); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--aid-space-inline-sm); }
+    .swatch { display: grid; grid-template-rows: 48px auto; border: var(--aid-border-width-default) solid var(--aid-color-border-default); border-radius: var(--aid-radius-control); overflow: hidden; background: var(--aid-color-surface-default); }
+    .swatch code { padding: var(--aid-space-inset-xs) var(--aid-space-inset-sm); font-family: var(--aid-type-code-family); font-size: var(--aid-type-caption-size); overflow-wrap: anywhere; }
+    .type-row { display: grid; grid-template-columns: minmax(96px, 160px) minmax(0, 1fr); gap: var(--aid-space-inline-md); align-items: baseline; padding-block: var(--aid-space-stack-xs); border-bottom: var(--aid-border-width-default) solid var(--aid-color-border-subtle); }
+    .type-row code { font-size: var(--aid-type-caption-size); color: var(--aid-color-text-secondary); }
+    .bar { height: var(--aid-space-inset-sm); background: var(--aid-color-action-primary-bg); border-radius: var(--aid-radius-pill); max-width: 100%; }
+    details > summary { cursor: pointer; min-height: var(--aid-size-target-min); display: flex; align-items: center; font-weight: var(--aid-type-label-weight); }
     @media (max-width: 480px) { .type-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="aid-surface">
-  <header>
-    <h1 id="title">Token preview</h1>
-    <label>Brand <select id="brand" class="aid-field"></select></label>
-    <label>Mode <select id="mode" class="aid-field"></select></label>
-    <label>Density <select id="density" class="aid-field"></select></label>
-  </header>
-  <main>
-    <p class="note" id="note"></p>
-    <h2>Components (core structure, brand tokens)</h2>
-    <div class="row">
-      <button class="aid-button aid-button--primary">Primary action</button>
-      <button class="aid-button aid-button--secondary">Secondary</button>
-      <input class="aid-field" placeholder="Field" aria-label="Example field">
-    </div>
-    <div class="row" id="status" style="margin-top: var(--aid-space-stack-sm)"></div>
-    <div id="classification" style="margin-top: var(--aid-space-stack-sm)"></div>
-    <div class="aid-card" style="margin-top: var(--aid-space-stack-md)">
-      <strong>Card</strong> · surface.raised, border.default, radius.container, inset.lg.
-    </div>
-    <h2>Type roles</h2>
-    <div id="type"></div>
-    <h2>Spacing (density)</h2>
-    <div id="space"></div>
-    <h2>Colour tokens</h2>
-    <div id="swatches"></div>
+  <main class="page">
+    <header>
+      <div class="intro">
+        <h1 id="title">AID brand library</h1>
+        <p class="note" id="note"></p>
+      </div>
+      <div class="controls" role="group" aria-label="View">
+        <label class="aid-label">Brand <select id="brand" class="aid-field"></select></label>
+        <label class="aid-label">Colour mode <select id="mode" class="aid-field"></select></label>
+        <label class="aid-label">Density <select id="density" class="aid-field"></select></label>
+      </div>
+    </header>
+
+    <nav aria-label="On this page"><ul class="toc">
+      <li><a class="aid-link" href="#states">Components and their states</a></li>
+      <li><a class="aid-link" href="#in-use">In use</a></li>
+      <li><a class="aid-link" href="#protected">Status and classification</a></li>
+      <li><a class="aid-link" href="#type">Type</a></li>
+      <li><a class="aid-link" href="#space">Spacing</a></li>
+      <li><a class="aid-link" href="#colour">Colour</a></li>
+    </ul></nav>
+
+    <section id="states" aria-labelledby="h-states">
+      <h2 id="h-states">Components and their states</h2>
+      <p class="note">Every interactive component, in every state it has. These examples are pictures of states, so they are not in the keyboard order; the live versions are under <a class="aid-link" href="#in-use">In use</a>.</p>
+      <div class="aid-table-wrap" role="region" aria-label="Component states" tabindex="0">
+        <table class="aid-table matrix" inert>
+          <thead><tr><th scope="col">Component</th><th scope="col">Rest</th><th scope="col">Hover</th><th scope="col">Keyboard focus</th><th scope="col">Pressed or selected</th><th scope="col">Disabled</th><th scope="col">Error or loading</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="in-use" aria-labelledby="h-in-use" class="sample">
+      <h2 id="h-in-use">In use</h2>
+      <p class="note">The same components working together. Tabs move with the arrow keys; the toggles and buttons respond.</p>
+      <nav class="aid-nav" aria-label="Example site"><strong>Example</strong><ul class="aid-nav__links"><li><a class="aid-nav__link" aria-current="page" href="#in-use">Fleet</a></li><li><a class="aid-nav__link" href="#in-use">Alerts</a></li><li><a class="aid-nav__link" href="#in-use">Reports</a></li></ul></nav>
+      <div class="aid-tabs" role="tablist" aria-label="Fleet views">
+        <button class="aid-tab" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live</button>
+        <button class="aid-tab" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="false">This week</button>
+        <button class="aid-tab" role="tab" id="tab-off" aria-controls="panel-off" aria-selected="false" aria-disabled="true">Archive</button>
+      </div>
+      <div id="panel-live" role="tabpanel" aria-labelledby="tab-live" class="sample">
+        <div class="row">
+          <div class="aid-search" style="flex: 1 1 18rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><input type="search" class="aid-field" placeholder="Search vehicles, drivers, routes" aria-label="Search vehicles, drivers and routes"></div>
+          <div class="aid-toggle-group" role="group" aria-label="Show" data-single><button class="aid-toggle" aria-pressed="true">All</button><button class="aid-toggle" aria-pressed="false">Moving</button><button class="aid-toggle" aria-pressed="false">Alerts</button></div>
+          <span class="aid-chip">Pune depot</span>
+        </div>
+        <div class="kpis">
+          <div class="aid-card aid-kpi"><span class="aid-kpi__label">Reporting now</span><span class="aid-kpi__value">142 / 150</span><span class="aid-kpi__meta">8 in the depot</span></div>
+          <div class="aid-card aid-kpi"><span class="aid-kpi__label">Open alerts</span><span class="aid-kpi__value">3</span><span class="aid-kpi__meta">1 serious</span></div>
+          <div class="aid-card aid-kpi"><span class="aid-kpi__label">Average battery</span><span class="aid-kpi__value">78%</span><span class="aid-kpi__meta">Lowest 11%</span></div>
+        </div>
+        <div class="aid-table-wrap" role="region" aria-label="Vehicles" tabindex="0">
+          <table class="aid-table">
+            <thead><tr><th scope="col">Vehicle</th><th scope="col">Driver</th><th scope="col" class="aid-table__num">km/h</th><th scope="col" class="aid-table__num">Last fix</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="aid-data aid-data--strong">MH 12 AB 4471</span></td><td>R. Patil</td><td class="aid-table__num"><span class="aid-data">46</span></td><td class="aid-table__num"><span class="aid-data">14:41:04</span></td><td><span class="aid-status" data-status="normal">Moving</span></td></tr>
+              <tr aria-selected="true"><td><span class="aid-data aid-data--strong">KA 05 MN 7710</span></td><td>A. Rao</td><td class="aid-table__num"><span class="aid-data">0</span></td><td class="aid-table__num"><span class="aid-data">14:29:40</span></td><td><span class="aid-status" data-status="caution">Low battery</span></td></tr>
+              <tr><td><span class="aid-data aid-data--strong">MH 12 QE 3306</span></td><td>V. Joshi</td><td class="aid-table__num"><span class="aid-data">–</span></td><td class="aid-table__num"><span class="aid-data">13:58:02</span></td><td><span class="aid-status" data-status="serious">No fix</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row"><button class="aid-button aid-button--primary" type="button" id="save">Save view</button><button class="aid-button aid-button--secondary" type="button">Export</button><a class="aid-link" href="#states">How states work</a></div>
+      </div>
+      <div id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden><p>Weekly summary: <span class="aid-data">9,600 km</span> on Thursday, the busiest day.</p></div>
+      <div id="panel-off" role="tabpanel" aria-labelledby="tab-off" hidden></div>
+    </section>
+
+    <section id="protected" aria-labelledby="h-protected">
+      <h2 id="h-protected">Status and classification</h2>
+      <p class="note">Protected: identical in every brand, with their own values in night mode. Always show the word, never colour alone.</p>
+      <div class="row" id="status" style="margin-top: var(--aid-space-stack-sm)"></div>
+      <div id="classification" style="margin-top: var(--aid-space-stack-sm)"></div>
+    </section>
+
+    <section id="type" aria-labelledby="h-type"><h2 id="h-type">Type</h2><div id="typeroles"></div></section>
+    <section id="space" aria-labelledby="h-space"><h2 id="h-space">Spacing</h2><p class="note" id="space-note"></p><div id="spacing"></div></section>
+
+    <section id="colour" aria-labelledby="h-colour">
+      <h2 id="h-colour">Colour</h2>
+      <p class="note">The roles to design with. Raw brand values are for token authors and sit at the end.</p>
+      <div id="swatches"></div>
+      <details id="raw" style="margin-top: var(--aid-space-stack-md)"><summary>Raw brand values (for token authors only)</summary><div id="raw-swatches"></div></details>
+    </section>
   </main>
+  <script src="../core/components/components.js"></script>
   <script>
     const lib = window.AID_LIBRARY;
     const root = document.documentElement;
     const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(location.search);
-    const fill = (sel, items, pick) => { sel.innerHTML = items.map((v) => `<option value="${v[0]}">${v[1]}</option>`).join(''); sel.value = pick ?? items[0][0]; };
-    fill($('brand'), lib.brands.map((b) => [b.id, b.name]), params.get('brand') ?? lib.brands.find((b) => b.role === 'brand')?.id);
-    fill($('mode'), lib.modes.map((m) => [m, m]), params.get('mode'));
-    fill($('density'), lib.densities.map((d) => [d, d]), params.get('density'));
+    const showFixture = params.get('fixture') === '1';
+    const brands = lib.brands.filter((b) => showFixture || b.role !== 'fixture');
+    const MODE_LABEL = { auto: 'Follow my device', light: 'Light', dark: 'Dark', night: 'Night (consoles)' };
+    const fill = (sel, items, pick) => {
+      sel.innerHTML = items.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      sel.value = items.some(([v]) => v === pick) ? pick : items[0][0];
+    };
+    // No brand is named here (each brand exports this file on its own); without ?brand= the first real brand opens.
+    const defaultBrand = (brands.find((b) => b.role === 'brand') ?? brands[0]).id;
+    fill($('brand'), brands.map((b) => [b.id, b.name]), params.get('brand') ?? defaultBrand);
+    fill($('mode'), ['auto', ...lib.modes].map((m) => [m, MODE_LABEL[m] ?? m]), params.get('mode') ?? 'auto');
+    fill($('density'), lib.densities.map((d) => [d, d === 'compact' ? 'Compact (consoles)' : 'Comfortable']), params.get('density'));
     const value = (name) => getComputedStyle(root).getPropertyValue(name).trim() || 'not defined for this brand';
+    const MODULE_TEXT = { symbology: 'tactical map symbols', classification: 'classification banners' };
+
+    // One row per component: rest, hover, focus, pressed/selected, disabled, error/loading.
+    const MATRIX = [
+      ['Primary button', (c) => `<button type="button" class="aid-button aid-button--primary ${c}">Save</button>`, { error: '<button type="button" class="aid-button aid-button--primary" aria-busy="true">Saving</button>' }],
+      ['Secondary button', (c) => `<button type="button" class="aid-button aid-button--secondary ${c}">Export</button>`, { error: '<button type="button" class="aid-button aid-button--secondary" aria-busy="true">Exporting</button>' }],
+      ['Field', (c) => `<input class="aid-field ${c}" placeholder="Vehicle number" aria-label="Vehicle number">`, { pressed: '<input class="aid-field" value="MH 12 AB 4471" aria-label="Vehicle number">', error: '<span style="display:grid;gap:4px"><input class="aid-field" value="MH12" aria-invalid="true" aria-label="Vehicle number"><span class="aid-field-message aid-field-message--error">Use the full number, for example MH 12 AB 4471</span></span>' }],
+      ['Toggle', (c) => `<span class="aid-toggle-group"><button type="button" class="aid-toggle ${c}" aria-pressed="false">Moving</button></span>`, { pressed: '<span class="aid-toggle-group"><button type="button" class="aid-toggle" aria-pressed="true">Moving</button></span>' }],
+      ['Tab', (c) => `<span class="aid-tabs"><button type="button" class="aid-tab ${c}" aria-selected="false">This week</button></span>`, { pressed: '<span class="aid-tabs"><button type="button" class="aid-tab" aria-selected="true">This week</button></span>' }],
+      ['Nav link', (c) => `<a class="aid-nav__link ${c}" href="#states">Alerts</a>`, { pressed: '<a class="aid-nav__link" aria-current="page" href="#states">Alerts</a>', disabled: null }],
+      ['Filter chip', (c) => `<button type="button" class="aid-chip ${c}" aria-pressed="false">Pune</button>`, { pressed: '<button type="button" class="aid-chip" aria-pressed="true">Pune</button>' }],
+      ['Link', (c) => `<a class="aid-link ${c}" href="#states">Datasheet</a>`, { pressed: null }],
+    ];
+    const disabledOf = (html) => html.replace(/class="([^"]*)"/, 'class="$1" aria-disabled="true"').replace('<input class', '<input disabled class');
+    $('matrix').innerHTML = MATRIX.map(([name, make, over]) => {
+      const cell = (key, html) => `<td>${html === null ? '<span class="aid-field-message">Not applicable</span>' : html}</td>`;
+      const pick = (key, html) => (key in over ? over[key] : html);
+      return `<tr><th scope="row">${name}</th>${cell('rest', make(''))}${cell('hover', make('is-hover'))}${cell('focus', make('is-focus'))}${cell('pressed', pick('pressed', make('is-active')))}${cell('disabled', pick('disabled', disabledOf(make(''))))}${cell('error', pick('error', null))}</tr>`;
+    }).join('');
 
     function render() {
-      const brand = lib.brands.find((b) => b.id === $('brand').value);
+      const brand = brands.find((b) => b.id === $('brand').value);
       root.dataset.brand = brand.id; root.dataset.mode = $('mode').value; root.dataset.density = $('density').value;
-      $('title').textContent = `${brand.name} · tokens`;
-      $('note').textContent = `Library v${lib.version} · role: ${brand.role} · modules: ${brand.modules.join(', ') || 'none'} · all values are PLACEHOLDERS.`;
-      $('status').innerHTML = ['off', 'standby', 'normal', 'caution', 'serious', 'critical'].map((s) => `<span class="aid-status" data-status="${s}">${s}</span>`).join('');
+      const q = new URLSearchParams({ brand: brand.id, mode: $('mode').value, density: $('density').value });
+      if (showFixture) q.set('fixture', '1');
+      history.replaceState(null, '', `?${q}${location.hash}`);
+      $('title').textContent = `${brand.name} · brand library`;
+      const extras = brand.modules.map((m) => MODULE_TEXT[m] ?? m);
+      $('note').textContent = `Every shared component, state, type style, space and colour, in the brand and mode you choose. ${extras.length ? `${brand.name} also includes ${extras.join(' and ')}. ` : ''}Colours and logo are placeholders until the owner's picks. Your choices stay in the address, so you can share this exact view. Library v${lib.version}.`;
+      $('status').innerHTML = [['off', 'Off'], ['standby', 'Standby'], ['normal', 'Normal'], ['caution', 'Caution'], ['serious', 'Serious'], ['critical', 'Critical']].map(([s, l]) => `<span class="aid-status" data-status="${s}">${l}</span>`).join('');
       $('classification').innerHTML = brand.modules.includes('classification')
-        ? ['unclassified', 'restricted', 'confidential', 'secret', 'top-secret'].map((l) => `<span class="aid-classification" data-level="${l}">${l.replace('-', ' ')} · placeholder</span>`).join('')
-        : '<p class="note">No classification module for this brand.</p>';
-      $('type').innerHTML = brand.typeRoles.map((r) => `<div class="type-row"><code>${r}</code><span style="font-family:var(--aid-type-${r}-family);font-size:var(--aid-type-${r}-size);font-weight:var(--aid-type-${r}-weight);line-height:var(--aid-type-${r}-line-height)">Convoy position updated 12 s ago</span></div>`).join('');
-      $('space').innerHTML = brand.spacing.map((v) => `<div class="type-row"><code>${v.replace('--aid-', '')} · ${value(v)}</code><div class="bar" style="width:var(${v})"></div></div>`).join('');
-      $('swatches').innerHTML = Object.entries(brand.swatches).map(([group, names]) =>
-        `<h3>${group}</h3><div class="grid">${names.map((n) => `<div class="swatch"><div style="background:var(${n})"></div><code>${n.replace('--aid-', '')}<br>${value(n)}</code></div>`).join('')}</div>`).join('');
+        ? ['unclassified', 'restricted', 'confidential', 'secret', 'top-secret'].map((l) => `<div class="aid-classification" data-level="${l}">${l.replace('-', ' ')} · placeholder marking</div>`).join('')
+        : `<p class="note">${brand.name} does not use classification banners.</p>`;
+      $('typeroles').innerHTML = brand.typeRoles.map((r) => `<div class="type-row"><code>${r}</code><span style="font-family:var(--aid-type-${r}-family);font-size:var(--aid-type-${r}-size);font-weight:var(--aid-type-${r}-weight);line-height:var(--aid-type-${r}-line-height)">Convoy position updated 12 s ago</span></div>`).join('');
+      $('space-note').textContent = `Density: ${$('density').value}. Compact is for pointer-only operator consoles.`;
+      $('spacing').innerHTML = brand.spacing.map((v) => `<div class="type-row"><code>${v.replace('--aid-', '')} · ${value(v)}</code><div class="bar" style="width:var(${v})"></div></div>`).join('');
+      const group = ([g, names]) => `<h3>${g.replace('color.', '').replace(' (protected)', ', protected')}</h3><div class="grid">${names.map((n) => `<div class="swatch"><div style="background:var(${n})"></div><code>${n.replace('--aid-', '')}<br>${value(n)}</code></div>`).join('')}</div>`;
+      const entries = Object.entries(brand.swatches);
+      const raw = (g) => g === 'brand roles' || g === 'brand palette';
+      $('swatches').innerHTML = entries.filter(([g]) => !raw(g)).map(group).join('');
+      $('raw-swatches').innerHTML = entries.filter(([g]) => raw(g)).map(group).join('');
     }
     ['brand', 'mode', 'density'].forEach((id) => $(id).addEventListener('change', render));
+    $('save').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Saving'; setTimeout(() => { b.removeAttribute('aria-busy'); b.textContent = 'Saved'; }, 1200); });
     render();
   </script>
 </body>
