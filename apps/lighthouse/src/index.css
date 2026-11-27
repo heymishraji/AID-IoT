@@ -26,3 +26,5 @@
 /* MapLibre controls in the shadcn look. */
 .maplibregl-ctrl-group { @apply rounded-md! border! shadow-xs!; }
 .maplibregl-ctrl-attrib { @apply text-[10px]! text-muted-foreground!; }
+.maplibregl-ctrl-scale { @apply text-xs! font-data!; }
+.maplibregl-ctrl-attrib { @apply text-[11px]!; }

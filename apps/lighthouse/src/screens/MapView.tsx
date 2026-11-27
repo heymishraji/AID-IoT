@@ -9,7 +9,7 @@ import places from '../domain/places.json';
 const tok = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--aid-${name}`).trim();
 
 const STATE = {
-  moving: { word: 'On the move', dot: 'ok' }, halted: { word: 'Halted', dot: 'danger' }, late: { word: 'Late', dot: 'warn' },
+  moving: { word: 'On plan', dot: 'ok' }, halted: { word: 'Halted', dot: 'danger' }, late: { word: 'Late', dot: 'warn' },
   planned: { word: 'Planned', dot: 'idle' }, completed: { word: 'Completed', dot: 'idle' },
 } as const;
 export type JourneyState = keyof typeof STATE;
@@ -118,8 +118,9 @@ export function MapView({ journeys, vehicles, stateOf, selected, onSelect, class
         const b = mk.getElement() as HTMLButtonElement;
         b.setAttribute('aria-label', `${j.id}, ${j.from} to ${j.to}, ${STATE[s].word}. Show details`);
         b.className = `flex items-center gap-1.5 rounded-full border bg-card py-0.5 pr-2.5 pl-0.5 text-xs font-medium shadow-sm outline-none transition-shadow focus-visible:ring-[3px] focus-visible:ring-ring/50 ${sel ? 'border-primary ring-2 ring-primary/25' : 'border-border hover:border-input'}`;
-        const bg = s === 'planned' ? 'bg-muted text-muted-foreground' : sel ? 'bg-primary text-primary-foreground' : 'bg-foreground text-background';
-        b.innerHTML = `<span class="grid size-6 place-items-center rounded-full ${bg}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"/></svg></span><span>${j.from} → ${j.to}</span><span class="size-1.5 rounded-full bg-${STATE[s].dot}"></span>`;
+        // The disc carries the state (same colours as the badges); the ring marks the selection.
+        const bg = s === 'halted' ? 'bg-danger text-white' : s === 'late' ? 'bg-warn text-foreground' : s === 'moving' ? 'bg-ok text-white' : 'bg-muted text-muted-foreground';
+        b.innerHTML = `<span class="grid size-6 place-items-center rounded-full ${bg}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"/></svg></span><span>${j.from} → ${j.to}</span><span class="text-muted-foreground">${STATE[s].word}</span>`;
         mk.setLngLat(at);
       }
     };

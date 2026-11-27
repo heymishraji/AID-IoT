@@ -62,7 +62,7 @@ export const initialVehicles: Vehicle[] = [
 
 export const initialAlerts: Alert[] = [
   { id: 'AL-1042', level: 'critical', kind: 'noSignal', journeyId: 'J-1026', vehicleId: 'Charlie 2', title: 'Charlie 2 has stopped sending its position', where: 'Delhi → Agra · last seen near Kosi Kalan', minutesAgo: 9, repeats: 3 },
-  { id: 'AL-1043', level: 'warning', kind: 'unplannedHalt', journeyId: 'J-1026', title: 'Unplanned halt for 14 min', where: 'Delhi → Agra · 4 km before Kosi Kalan halt', minutesAgo: 14, repeats: 1 },
+  { id: 'AL-1043', level: 'critical', kind: 'unplannedHalt', journeyId: 'J-1026', title: 'Delhi → Agra halted for 14 min, off plan', where: 'Delhi → Agra · 11 km before Kosi Kalan halt', minutesAgo: 14, repeats: 1 },
   { id: 'AL-1041', level: 'warning', kind: 'late', journeyId: 'J-1024', title: 'Running 22 min behind plan', where: 'Delhi → Jaipur · after Behror', minutesAgo: 6, repeats: 1 },
   { id: 'AL-1036', level: 'info', kind: 'overspeed', journeyId: 'J-1025', vehicleId: 'Bravo 3', title: 'Bravo 3 at 64 km/h in a 50 km/h section', where: 'Ambala → Delhi · near Karnal', minutesAgo: 21, repeats: 1, acknowledgedBy: 'Nk. P. Rao' },
 ];

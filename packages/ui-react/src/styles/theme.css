@@ -32,24 +32,24 @@
   --destructive: var(--aid-color-feedback-danger-fg);
   --border: var(--aid-brand-neutral-200);
   --input: var(--aid-brand-neutral-300);
-  --ring: var(--aid-palette-glacier-500);
+  --ring: var(--aid-brand-color-data-viz-1);
 
-  /* Charts: glacier and graphite; state colours are never used as series colours. */
-  --chart-1: var(--aid-palette-glacier-600);
-  --chart-2: var(--aid-palette-glacier-300);
-  --chart-3: var(--aid-brand-neutral-500);
-  --chart-4: var(--aid-palette-glacier-800);
-  --chart-5: var(--aid-brand-neutral-300);
+  /* Charts: the brand's data-viz roles; state colours are never used as series colours. Brand roles only in this file. */
+  --chart-1: var(--aid-brand-color-data-viz-1);
+  --chart-2: var(--aid-brand-color-data-viz-3);
+  --chart-3: var(--aid-brand-color-data-viz-2);
+  --chart-4: var(--aid-brand-color-data-viz-4);
+  --chart-5: var(--aid-brand-color-data-viz-5);
 
   /* Sidebar: same quiet page colour, hairline edge; the active item is a white chip. */
   --sidebar: var(--aid-brand-neutral-50);
-  --sidebar-foreground: var(--aid-color-text-secondary);
+  --sidebar-foreground: var(--aid-brand-neutral-800); /* group labels render at 70% of this: 4.6:1 on the sidebar */
   --sidebar-primary: var(--aid-brand-color-primary-base);
   --sidebar-primary-foreground: var(--aid-brand-color-primary-on);
   --sidebar-accent: var(--aid-brand-neutral-100);
   --sidebar-accent-foreground: var(--aid-color-text-primary);
   --sidebar-border: var(--aid-brand-neutral-200);
-  --sidebar-ring: var(--aid-palette-glacier-500);
+  --sidebar-ring: var(--aid-brand-color-data-viz-1);
 
   /* AID additions: state colours (from the AA-checked feedback tokens), each with text, soft fill and border. */
   --ok: var(--aid-color-feedback-success-border);
@@ -146,3 +146,16 @@
   font-variant-numeric: tabular-nums;
   font-size-adjust: cap-height var(--aid-type-data-size-adjust, 0.698);
 }
+
+/*
+ * Unlayered on purpose (beats Tailwind utilities, keeps shadcn source unedited). Each line fixes a measured issue.
+ */
+/* Inactive tabs: shadcn's foreground/60 is 4.1:1 on muted; muted-foreground is 5.2:1. */
+[data-slot="tabs-trigger"]:not([data-state="active"]) { color: var(--muted-foreground); }
+/* A solid 2 px keyboard ring everywhere (shadcn's 50 % ring is about 1.8:1 against cards). */
+:where(a, button, input, select, textarea, [tabindex], [role="tab"], [role="switch"]):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.maplibregl-ctrl button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; box-shadow: none; }
+/* Sheet close button: 32 px target instead of the 16 px icon. */
+[data-slot="sheet-content"] > button:last-child { display: grid; place-items: center; width: 2rem; height: 2rem; top: 0.75rem; right: 0.75rem; border-radius: calc(var(--radius) - 2px); }
+/* Card titles are headings in our pages (h2/h3 via role); keep shadcn's look. */
+[data-slot="card-title"][role="heading"] { font-size: 1rem; }

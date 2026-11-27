@@ -12,7 +12,7 @@ import type { SVGProps } from 'react';
 
 const C = {
   ink: 'var(--aid-brand-neutral-700)', soft: 'var(--aid-brand-neutral-300)', paper: 'var(--aid-brand-neutral-0)',
-  tint: 'var(--aid-palette-glacier-100)', accent: 'var(--aid-palette-glacier-600)', ground: 'var(--aid-brand-neutral-200)',
+  tint: 'var(--aid-brand-color-primary-subtle)', accent: 'var(--aid-brand-color-data-viz-1)', ground: 'var(--aid-brand-neutral-200)',
   warn: 'var(--aid-color-feedback-warning-bg)', warnInk: 'var(--aid-color-feedback-warning-border)',
   danger: 'var(--aid-color-feedback-danger-bg)', dangerInk: 'var(--aid-color-feedback-danger-border)',
   ok: 'var(--aid-color-feedback-success-bg)', okInk: 'var(--aid-color-feedback-success-border)',

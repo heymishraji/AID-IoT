@@ -25,3 +25,7 @@ export * from './components/ui/toggle';
 export * from './components/ui/toggle-group';
 export * from './components/ui/tooltip';
 export * from './patterns';
+export * from './brand';
+export * from './illustrations/Illustration';
+export * from './illustrations/StyleStudy';
+export * from './brand-geometry';

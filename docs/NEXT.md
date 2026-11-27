@@ -1,18 +1,16 @@
 # Next steps
 
-1. **Meeting (28 Nov): review the Lighthouse v1 concept and the audit.** Open
-   https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU: Operations (switch light / dark / night in the app bar), then
-   UX audit, Design system, Developer handoff. Decide: approve the direction (Open item "Lighthouse v1"), or redirect.
-   Why: every following screen reuses this shell, the convoy line and the component set.
-2. **Connect Vercel (owner, 10 minutes).** Import the repo, Root Directory `apps/lighthouse`, production branch of
-   your choice, and turn on Deployment Protection before sharing. Steps: `apps/lighthouse/README.md`.
-   Why: the owner wants a living link that updates on every push and serves as the developer handoff.
-3. **Merge `claude/eloquent-feynman-qmhbhh` into `main`** once the meeting approves. It carries the 26 Nov audit
-   fixes, the tracker and this round. Why: nothing reaches main without the owner, and the earlier branches are
-   superseded by this one.
-4. **After approval: build Convoys and Alerts places, then the production map** (MapLibre + self-hosted tiles + SoI
-   boundaries, milsymbol sprites), and hand the data contracts (`apps/lighthouse/src/domain/types.ts`) to the Java
-   team. Why: they are the operator's next two jobs, and the map is the largest technical risk.
-Also: ask the customer for the classification scheme, symbology standard and offline map source; tune the bright
-status colours; trim milsymbol; decide whether the repo stays public (it now holds Lighthouse UI and contracts);
-identity round 1 picks for AID IoT (colour, mark, imagery) are still open.
+1. **Working session with the owner on the Lighthouse dashboard v0.2** (preview link in CONTEXT). Walk the UX brief's
+   element-by-element decisions and answer its open questions (journey vs convoy, commander's tablet view, speed
+   limits, who acknowledges, the first action on a halted convoy).
+   Why: the owner asked to review the first draft together before more screens reuse its patterns.
+2. **Approve or change the polished logos, the loader and the illustration direction** on the design system site
+   (Brand › Logo, Loader, Illustration). Then outline the lockups for print and take the marks to the founders.
+   Why: the marks are shared by every touchpoint; changing them later costs more.
+3. **Connect Vercel** for `apps/lighthouse` and `apps/design-system` (Root Directory per app; Deployment Protection
+   on), and decide whether the repo stays public. Steps: each app's README.
+   Why: living links for the team and the developers.
+4. **Build the Ola Maps renderer with our overlays, then Google's**, and hand `apps/lighthouse/src/domain/types.ts` to
+   the Java team. Why: the map is the biggest technical risk, and the contracts unblock the back end.
+Also: merge the branch to main after the session; confirm workstation browsers (Tailwind v4 floor); choose the AID
+IoT colour route; classification scheme and symbology standard from the customer.

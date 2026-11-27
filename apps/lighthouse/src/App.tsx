@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  Avatar, AvatarFallback, Badge, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  AidMark, Avatar, AvatarFallback, Badge, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, Icon, Input, Kbd, Separator, Sidebar,
   SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuBadge,
   SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger, TooltipProvider, type IconName,
@@ -10,7 +10,7 @@ import { Dashboard } from './screens/Dashboard';
 import { Illustrations } from './screens/Illustrations';
 import { DesignSystem } from './screens/DesignSystem';
 import { Doc } from './screens/Doc';
-import { Illustration } from './illustrations/Illustration';
+import { Illustration } from '@aid/ui-react';
 import brief from '../../../docs/studies/lighthouse-dashboard/UX-BRIEF.md?raw';
 import references from '../../../docs/research/12-dashboard-references.md?raw';
 import audit from '../../../docs/studies/lighthouse-dashboard/AUDIT.md?raw';
@@ -27,21 +27,6 @@ const NAV: { group: string; items: Place[] }[] = [
 const ALL = NAV.flatMap((g) => g.items);
 const placeFromHash = () => { const id = location.hash.replace(/^#\/?/, '') || 'dashboard'; return ALL.some((p) => p.id === id) ? id : 'dashboard'; };
 
-/**
- * The AID Defence mark (owner decision 2026-11-27): the Facet geometry, links cut sharp and square to each corner,
- * in the original AID colours the founders keep. Source: packages/brand-library/brands/aid-defence/assets/logo/.
- */
-function Mark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 120" aria-hidden className={className}>
-      <path d="M44.8 36.33L21.68 76.38L28.03 87.38L57.5 36.33Z" fill="#37A955" />
-      <path d="M98.32 76.38L75.2 36.33L62.5 36.33L91.97 87.38Z" fill="#4687F3" />
-      <path d="M36.88 102.71L83.12 102.71L89.47 91.71L30.53 91.71Z" fill="#FF9B06" />
-      <circle cx="60" cy="21" r="8.5" fill="#FF9B06" /><circle cx="16" cy="97.21" r="8.5" fill="#4687F3" /><circle cx="104" cy="97.21" r="8.5" fill="#37A955" />
-    </svg>
-  );
-}
-
 export function App() {
   const [place, setPlace] = useState(placeFromHash);
   const [alerts, setAlerts] = useState(initialAlerts);
@@ -54,17 +39,19 @@ export function App() {
   useEffect(() => { document.title = `${current.label} · Lighthouse`; }, [current]);
   const waiting = alerts.filter((a) => !a.acknowledgedBy).length;
   const acknowledge = (id: string) => setAlerts((as) => as.map((a) => (a.id === id ? { ...a, acknowledgedBy: 'You' } : a)));
+  const undo = (id: string) => setAlerts((as) => as.map((a) => (a.id === id ? { ...a, acknowledgedBy: undefined } : a)));
 
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }} className="sr-only z-50 rounded-md bg-card px-3 py-2 text-sm font-medium shadow focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
+      <SidebarProvider defaultOpen={typeof window === 'undefined' || window.matchMedia('(min-width: 1280px)').matches}>
         <Sidebar collapsible="icon">
           <SidebarHeader>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
                   <a href="#/">
-                    <span className="grid size-8 place-items-center rounded-lg border bg-card"><Mark className="size-6" /></span>
+                    <span className="grid size-8 place-items-center rounded-lg border bg-card"><AidMark brand="aid-defence" size={24} /></span>
                     <span className="grid leading-tight"><span className="font-semibold">Lighthouse</span><span className="text-xs text-muted-foreground">AID Defence</span></span>
                   </a>
                 </SidebarMenuButton>
@@ -129,12 +116,12 @@ export function App() {
                 <Input aria-label="Search journeys, vehicles and devices" placeholder="Search journeys, vehicles, devices" className="h-8 w-72 bg-card pl-8" />
                 <Kbd className="absolute top-1/2 right-2 -translate-y-1/2">⌘K</Kbd>
               </div>
-              <Badge variant="outline" className="hidden gap-1.5 bg-card sm:inline-flex"><span className="size-1.5 rounded-full bg-ok" />Sample data</Badge>
+              <Badge variant="outline" className="hidden gap-1.5 bg-card sm:inline-flex"><span className="size-1.5 rounded-full bg-idle" />Sample data</Badge>
             </div>
           </header>
 
-          <main id="main" className="flex-1">
-            {place === 'dashboard' && <Dashboard vehicles={vehicles} alerts={alerts} onAcknowledge={acknowledge} now={now} lastUpdateS={lastUpdateS} />}
+          <div id="main" tabIndex={-1} className="flex-1 outline-none">
+            {place === 'dashboard' && <Dashboard vehicles={vehicles} alerts={alerts} onAcknowledge={acknowledge} onUndo={undo} now={now} lastUpdateS={lastUpdateS} />}
             {place === 'brief' && <Doc source={brief} />}
             {place === 'research' && <Doc source={references} />}
             {place === 'audit' && <Doc source={audit} />}
@@ -154,7 +141,7 @@ export function App() {
                 </Empty>
               </div>
             )}
-          </main>
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

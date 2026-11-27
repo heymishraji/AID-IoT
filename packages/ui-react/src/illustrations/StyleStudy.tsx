@@ -7,7 +7,7 @@ import { Illustration } from './Illustration';
 
 const ink = 'var(--aid-brand-neutral-700)', soft = 'var(--aid-brand-neutral-300)', faint = 'var(--aid-brand-neutral-200)', paper = 'var(--aid-brand-neutral-0)';
 const g50 = 'var(--aid-brand-neutral-50)', g100 = 'var(--aid-brand-neutral-100)';
-const t100 = 'var(--aid-palette-glacier-100)', t200 = 'var(--aid-palette-glacier-200)', t300 = 'var(--aid-palette-glacier-300)', t500 = 'var(--aid-palette-glacier-500)', t600 = 'var(--aid-palette-glacier-600)', t700 = 'var(--aid-palette-glacier-700)';
+const t100 = 'var(--aid-brand-color-primary-subtle)', t200 = 'var(--aid-brand-color-data-viz-3)', t300 = 'var(--aid-brand-color-primary-dark-base)', t500 = 'var(--aid-brand-color-data-viz-1)', t600 = 'var(--aid-brand-color-primary-base)', t700 = 'var(--aid-brand-color-primary-hover)';
 const dangerInk = 'var(--aid-color-feedback-danger-border)', warnInk = 'var(--aid-color-feedback-warning-border)', warn = 'var(--aid-color-feedback-warning-bg)';
 const L = { stroke: ink, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
 const svg = (children: ReactNode) => <svg viewBox="0 0 160 100" className="h-auto w-full" aria-hidden>{children}</svg>;

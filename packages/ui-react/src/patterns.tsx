@@ -85,11 +85,11 @@ export function StatCard({ title, icon, value, unit, context, tone, children, hr
   children?: React.ReactNode; href?: string; linkLabel?: string; className?: string;
 }) {
   return (
-    <div data-slot="card" className={cn('flex flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground shadow-xs', className)}>
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        {icon && <Icon name={icon} />}
-        <span className="font-medium">{title}</span>
-        {href && <a href={href} className="ml-auto inline-flex items-center gap-0.5 rounded-sm text-xs font-medium text-primary hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">{linkLabel}<Icon name="next" className="size-3.5" /></a>}
+    <div data-slot="card" className={cn('flex flex-col gap-3 rounded-xl border bg-card px-6 py-5 text-card-foreground shadow-xs', className)}>
+      <div className="flex min-h-7 items-center gap-2 text-sm">
+        {icon && <Icon name={icon} className="size-4 text-muted-foreground" />}
+        <h2 className="font-semibold">{title}</h2>
+        {href && <a href={href} className="-mr-2 ml-auto inline-flex min-h-7 items-center gap-0.5 rounded-md px-2 text-xs font-medium text-primary hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">{linkLabel}<Icon name="next" className="size-3.5" /></a>}
       </div>
       <div className="flex items-baseline gap-1.5">
         <span className={cn('font-data text-3xl font-semibold tracking-tight', tone === 'danger' && 'text-danger-foreground', tone === 'warn' && 'text-warn-foreground')}>{value}</span>
@@ -110,7 +110,7 @@ export function Freshness({ seconds, interval = 10, className }: { seconds: numb
   return (
     <span data-slot="freshness" className={cn('inline-flex items-center gap-1.5 text-xs text-muted-foreground', state !== 'ok' && 'font-medium text-foreground', className)}>
       <span aria-hidden className={toneDot({ tone: state })} />
-      {state === 'ok' ? `Updated ${age} ago` : state === 'warn' ? `Delayed · ${age}` : `No data · ${age}`}
+      {state === 'ok' ? (seconds < 5 ? 'Updated just now' : `Updated ${age} ago`) : state === 'warn' ? `Delayed · ${age}` : `No data · ${age}`}
     </span>
   );
 }
@@ -124,14 +124,18 @@ export interface Milestone { label: string; at: number; kind?: 'start' | 'checkp
  * dots (filled when passed), and the convoy as a marker. `progress` and `at` are 0–1. Tone colours the travelled part.
  */
 export function MilestoneTrack({ stops, progress, tone = 'brand', labels = 'ends', className }: {
-  stops: Milestone[]; progress: number; tone?: 'brand' | 'warn' | 'danger' | 'idle'; labels?: 'none' | 'ends' | 'all'; className?: string;
+  stops: Milestone[]; progress: number; tone?: 'brand' | 'ok' | 'warn' | 'danger' | 'idle'; labels?: 'none' | 'ends' | 'all'; className?: string;
 }) {
   const p = Math.max(0, Math.min(1, progress));
-  const fill = { brand: 'bg-primary', warn: 'bg-warn', danger: 'bg-danger', idle: 'bg-idle' }[tone];
+  const fill = { brand: 'bg-primary', ok: 'bg-ok', warn: 'bg-warn', danger: 'bg-danger', idle: 'bg-idle' }[tone];
   const next = stops.find((s) => s.at > p);
+  const passed = stops.filter((s) => s.at <= p).length;
+  // Hide the next-checkpoint label when it would collide with an end label.
+  const nearEnd = (s: Milestone) => labels === 'ends' && s !== stops[0] && s !== stops[stops.length - 1] && (s.at < 0.14 || s.at > 0.86);
   return (
     <div data-slot="milestone-track" className={cn('relative w-full', labels !== 'none' ? 'pb-5' : '', className)}>
-      <div className="relative h-5">
+      <span className="sr-only">{`${passed} of ${stops.length} checkpoints passed${next ? `, next ${next.label}` : ', arrived'}.`}</span>
+      <div className="relative h-5" aria-hidden>
         <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-muted" />
         <div className={cn('absolute left-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full', fill)} style={{ width: `${p * 100}%` }} />
         {stops.map((s) => (
@@ -146,8 +150,8 @@ export function MilestoneTrack({ stops, progress, tone = 'brand', labels = 'ends
         </span>
       </div>
       {labels !== 'none' && (
-        <div className="absolute inset-x-0 bottom-0 h-4 text-[11px] leading-4 text-muted-foreground">
-          {stops.filter((s, i) => labels === 'all' || i === 0 || i === stops.length - 1 || s === next).map((s, i, arr) => (
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-4 text-xs leading-4 text-muted-foreground">
+          {stops.filter((s, i) => labels === 'all' || i === 0 || i === stops.length - 1 || (s === next && !nearEnd(s))).map((s, i, arr) => (
             <span key={s.label} className={cn('absolute whitespace-nowrap', s === next && 'font-medium text-foreground', i === 0 ? 'left-0' : i === arr.length - 1 && s.at === 1 ? 'right-0' : '-translate-x-1/2')}
               style={i === 0 || (i === arr.length - 1 && s.at === 1) ? undefined : { left: `${s.at * 100}%` }}>{s.label}</span>
           ))}
@@ -185,7 +189,7 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
 
 /* ------------------------------------------------------------------ ScheduleTimeline */
 
-export interface ScheduleRow { id: string; label: string; sublabel?: string; start: number; end: number; state: 'done' | 'active' | 'late' | 'planned' }
+export interface ScheduleRow { id: string; label: string; sublabel?: string; start: number; end: number; state: 'done' | 'active' | 'late' | 'halted' | 'planned' }
 
 /**
  * A day as a resource timeline (Deputy / Square pattern): one row per journey, a bar from departure to arrival, a
@@ -197,18 +201,20 @@ export function ScheduleTimeline({ rows, from = 0, to = 24, now, onSelect, selec
   const x = (h: number) => `${((Math.max(from, Math.min(to, h)) - from) / (to - from)) * 100}%`;
   const first = Math.ceil(from / 3) * 3;
   const ticks = Array.from({ length: Math.floor((to - first) / 3) + 1 }, (_, i) => first + i * 3);
+  // Same state colours as StateBadge everywhere: green on plan, amber late, red halted, grey done, dashed planned.
   const style = {
-    done: 'bg-muted-foreground/25 text-foreground',
-    active: 'bg-primary text-primary-foreground',
-    late: 'bg-warn text-foreground',
-    planned: 'border border-dashed border-primary/50 bg-brand-soft text-primary',
+    done: 'border border-border bg-muted text-muted-foreground',
+    active: 'border border-ok/40 bg-ok-soft text-ok-foreground',
+    late: 'border border-warn/50 bg-warn-soft text-warn-foreground',
+    halted: 'border border-danger/40 bg-danger-soft text-danger-foreground',
+    planned: 'border border-dashed border-input bg-card text-muted-foreground',
   } as const;
-  const word = { done: 'Completed', active: 'On the move', late: 'Running late', planned: 'Planned' } as const;
+  const word = { done: 'Completed', active: 'On the move', late: 'Running late', halted: 'Halted', planned: 'Planned' } as const;
   const hhmm = (h: number) => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
   return (
     <div data-slot="schedule-timeline" className={cn('grid grid-cols-[minmax(7rem,9rem)_1fr] gap-x-3 text-sm', className)}>
       <div />
-      <div className="relative h-5 text-[11px] text-muted-foreground">
+      <div className="relative h-5 text-xs text-muted-foreground">
         {ticks.map((t) => <span key={t} className="absolute -translate-x-1/2 font-data" style={{ left: x(t) }}>{String(((t % 24) + 24) % 24).padStart(2, '0')}</span>)}
       </div>
       {rows.map((r) => (
@@ -220,21 +226,21 @@ export function ScheduleTimeline({ rows, from = 0, to = 24, now, onSelect, selec
           <div className="relative py-1.5">
             {ticks.map((t) => <span key={t} aria-hidden className="absolute inset-y-0 w-px bg-border/70" style={{ left: x(t) }} />)}
             {(() => {
-              const cls = cn('absolute top-1/2 flex h-7 -translate-y-1/2 items-center overflow-hidden rounded-md px-2 text-xs font-medium whitespace-nowrap', style[r.state],
+              const cls = cn('absolute top-1/2 flex h-7 min-w-6 -translate-y-1/2 items-center overflow-hidden rounded-md px-2 text-xs font-medium', style[r.state],
                 selected === r.id && 'ring-[3px] ring-ring/60', onSelect && 'cursor-pointer outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60');
               const st = { left: x(r.start), width: `calc(${x(r.end)} - ${x(r.start)})` };
               const text = `${hhmm(r.start)}–${hhmm(r.end)}`;
               return onSelect
-                ? <button type="button" className={cls} style={st} onClick={() => onSelect(r.id)} aria-label={`${r.label}: ${word[r.state]}, ${text}`}>{text}</button>
-                : <span className={cls} style={st} title={`${word[r.state]}, ${text}`}>{text}</span>;
+                ? <button type="button" className={cls} style={st} onClick={() => onSelect(r.id)} aria-label={`${r.label}: ${word[r.state]}, ${text}`} title={`${word[r.state]}, ${text}`}><span className="min-w-0 truncate">{text}</span></button>
+                : <span className={cls} style={st} title={`${word[r.state]}, ${text}`}><span className="min-w-0 truncate">{text}</span></span>;
             })()}
           </div>
         </React.Fragment>
       ))}
       <div />
       <div className="pointer-events-none relative -mt-1 h-0">
-        <span aria-hidden className="absolute bottom-0 w-px bg-danger" style={{ left: x(now), height: `${rows.length * 2.5 + 1.5}rem` }} />
-        <span className="absolute top-1 -translate-x-1/2 rounded bg-danger px-1 font-data text-[10px] text-white" style={{ left: x(now) }}>Now {hhmm(now)}</span>
+        <span aria-hidden className="absolute bottom-0 w-px bg-foreground/70" style={{ left: x(now), height: `${rows.length * 2.5 + 1.5}rem` }} />
+        <span className="absolute top-1 -translate-x-1/2 rounded-md border bg-card px-1.5 font-data text-xs whitespace-nowrap shadow-xs" style={{ left: x(now) }}>Now {hhmm(now)}</span>
       </div>
     </div>
   );

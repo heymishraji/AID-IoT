@@ -1,6 +1,6 @@
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, StateBadge } from '@aid/ui-react';
-import { Illustration, illustrationNames, type IllustrationName } from '../illustrations/Illustration';
-import { STYLES } from '../illustrations/StyleStudy';
+import { Illustration, illustrationNames, type IllustrationName } from '@aid/ui-react';
+import { STYLES } from '@aid/ui-react';
 
 const SCENES = [['route', 'Convoy on route, all clear'], ['lost', 'Tracker stopped reporting'], ['service', 'Maintenance due']] as const;
 const USE: Record<IllustrationName, string> = {

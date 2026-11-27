@@ -1,12 +1,9 @@
 import { useState } from 'react';
 import {
-  Alert, AlertDescription, AlertTitle, Badge, Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle, Freshness,
+  AidLockup, AidMark, Alert, AlertDescription, AlertTitle, Badge, Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle, Freshness,
   Icon, Input, MilestoneTrack, Progress, ScheduleTimeline, StatCard, StateBadge, StatusBar, StatusDot, Switch, Tabs, TabsContent, TabsList,
   TabsTrigger, Timeline, ToggleGroup, ToggleGroupItem, aidGlyphs, icons, type IconName,
 } from '@aid/ui-react';
-
-import markUrl from '@aid/brand-library/brands/aid-defence/assets/logo/aid-defence-mark.svg';
-import reactorUrl from '@aid/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-reactor.svg';
 
 const ROLES = ['background', 'card', 'primary', 'secondary', 'muted', 'accent', 'border', 'ring', 'sidebar', 'ok', 'warn', 'danger', 'info', 'idle', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'];
 
@@ -71,15 +68,9 @@ export function DesignSystem() {
             </CardContent></Card>
         </TabsContent>
 
-        <TabsContent value="logo" className="grid gap-4 pt-2 md:grid-cols-2">
-          {[[markUrl, 'Primary mark (Facet, original colours)', 'Links cut sharp and square to each corner: the "arc reactor" read, dots at the ends. Colours kept from the original AID mark, as agreed with the founders.'],
-            [reactorUrl, 'Variant for review: reactor core', 'Adds a small graphite core triangle at the centre. Not approved; shown so we can decide.']].map(([url, t, d]) => (
-            <Card key={t}><CardHeader><CardTitle>{t}</CardTitle><CardDescription>{d}</CardDescription></CardHeader>
-              <CardContent className="flex flex-wrap items-end gap-6">
-                {[120, 64, 32, 20].map((px) => <img key={px} src={url} width={px} height={px} alt={px === 120 ? t : ''} />)}
-                <span className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2"><img src={url} width={24} height={24} alt="" /><span className="grid leading-tight"><span className="font-semibold">Lighthouse</span><span className="text-xs text-muted-foreground">AID Defence</span></span></span>
-              </CardContent></Card>
-          ))}
+        <TabsContent value="logo" className="pt-2">
+          <Card><CardHeader><CardTitle>AID Defence mark and lockup</CardTitle><CardDescription>Facet ends (cut square to each node) in the founders' colours. Full guidance, variations and applications: the AID design system site, Brand › Logo.</CardDescription></CardHeader>
+            <CardContent className="flex flex-wrap items-end gap-8"><AidMark brand="aid-defence" size={96} /><AidMark brand="aid-defence" size={32} /><AidMark brand="aid-defence" size={16} /><AidLockup brand="aid-defence" height={32} product="Lighthouse" /></CardContent></Card>
         </TabsContent>
 
         <TabsContent value="icons" className="flex flex-col gap-3 pt-2">
