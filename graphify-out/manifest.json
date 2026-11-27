@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795795436.8510323,
-    "seen": 1795795504.7607331,
-    "ast_hash": "22c05fd5f4413468d767e7d5af562294",
+    "mtime": 1795795842.1965783,
+    "seen": 1795795931.2932143,
+    "ast_hash": "f6262a5cfc04652b9178f426698578ca",
     "semantic_hash": ""
   },
   "README.md": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "docs/CONTEXT.md": {
-    "mtime": 1795795455.1703274,
-    "seen": 1795795504.7607744,
-    "ast_hash": "07e756244b1e94d2b0b54c8d0db20223",
+    "mtime": 1795795929.1695802,
+    "seen": 1795795931.2932467,
+    "ast_hash": "0c5dab6e5852f6915e7e9f695d7facb2",
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795795436.850497,
-    "seen": 1795795504.7607768,
-    "ast_hash": "3d17d0c58c038c488b0d85e76950740e",
+    "mtime": 1795795929.1692066,
+    "seen": 1795795931.2932484,
+    "ast_hash": "90a660f45dec9d4576d81157af8618d5",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795795436.9903262,
-    "seen": 1795795504.760797,
-    "ast_hash": "3b2ea2b90e03e67945cf6198b157a05c",
+    "mtime": 1795795929.2943556,
+    "seen": 1795795931.2932668,
+    "ast_hash": "2c6d1d876185cbc94e757534f2075388",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/App.tsx": {
-    "mtime": 1795795292.258034,
-    "seen": 1795795504.760611,
-    "ast_hash": "1ea1ce310d0a0f1b5a11274d28523aa6",
+    "mtime": 1795795614.928839,
+    "seen": 1795795931.2930963,
+    "ast_hash": "6abc3eafe6ad098ecd55612e5b92b7ee",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/sample.ts": {
@@ -1416,9 +1416,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Dashboard.tsx": {
-    "mtime": 1795795020.123928,
-    "seen": 1795795504.7606237,
-    "ast_hash": "9ebfcdffe37a01b3afd63ca9341300d7",
+    "mtime": 1795795753.6050837,
+    "seen": 1795795931.2931073,
+    "ast_hash": "b3154abe42f6dc90ef1aeff3f1d10e46",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Doc.tsx": {
@@ -1578,15 +1578,15 @@
     "semantic_hash": ""
   },
   "packages/ui-react/src/patterns.tsx": {
-    "mtime": 1795794756.618686,
-    "seen": 1795795504.7607229,
-    "ast_hash": "9cb1beaa2462091e8bfd43000cb95e36",
+    "mtime": 1795795842.18052,
+    "seen": 1795795931.2932026,
+    "ast_hash": "2a4587f827c36959fa59cfe2a400b4cb",
     "semantic_hash": ""
   },
   "apps/lighthouse/HANDOFF.md": {
-    "mtime": 1795794248.0902555,
-    "seen": 1795794496.7038298,
-    "ast_hash": "1c9d93df0587385aebbce71ce23fdc7d",
+    "mtime": 1795795842.1969113,
+    "seen": 1795795931.2932248,
+    "ast_hash": "213e3ce63227e5d1d57b36838ca1c2ce",
     "semantic_hash": ""
   },
   "docs/research/12-dashboard-references.md": {
@@ -1644,9 +1644,9 @@
     "semantic_hash": ""
   },
   "apps/design-system/src/App.tsx": {
-    "mtime": 1795795415.763567,
-    "seen": 1795795504.7605846,
-    "ast_hash": "42bb1a3f824ec1f8dcde68f2889c6592",
+    "mtime": 1795795614.9297245,
+    "seen": 1795795931.2930598,
+    "ast_hash": "959fbdff73ed7c770cdd919277218c6a",
     "semantic_hash": ""
   },
   "apps/design-system/src/doc/Doc.tsx": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "apps/design-system/src/pages/Foundations.tsx": {
-    "mtime": 1795795236.6263144,
-    "seen": 1795795504.7605937,
-    "ast_hash": "72191403335a27982def110c357c6090",
+    "mtime": 1795795842.1972394,
+    "seen": 1795795931.2930763,
+    "ast_hash": "d06acc4241c2d24d31d153c03a1c9a03",
     "semantic_hash": ""
   },
   "apps/design-system/src/pages/Loader.tsx": {
@@ -1686,9 +1686,9 @@
     "semantic_hash": ""
   },
   "apps/design-system/src/pages/Logo.tsx": {
-    "mtime": 1795795415.78075,
-    "seen": 1795795504.7605963,
-    "ast_hash": "aa8eeb6f846077d353bfc57b069f7826",
+    "mtime": 1795795614.9300623,
+    "seen": 1795795931.2930808,
+    "ast_hash": "a58b54f91a0422d21d48ddde4ac4daa9",
     "semantic_hash": ""
   },
   "apps/design-system/src/pages/Overview.tsx": {

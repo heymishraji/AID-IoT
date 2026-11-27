@@ -101,7 +101,7 @@ export function App() {
           <SidebarRail />
         </Sidebar>
 
-        <SidebarInset>
+        <SidebarInset className="min-w-0">
           <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="mr-1 h-4!" />
@@ -111,12 +111,12 @@ export function App() {
               <span className="truncate font-medium">{current.label}</span>
             </nav>
             <div className="ml-auto flex items-center gap-2">
-              <div className="relative hidden md:block">
+              <div className="relative hidden lg:block">
                 <Icon name="search" className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input aria-label="Search journeys, vehicles and devices" placeholder="Search journeys, vehicles, devices" className="h-8 w-72 bg-card pl-8" />
+                <Input aria-label="Search journeys, vehicles and devices" placeholder="Search journeys, vehicles, devices" className="h-8 w-56 bg-card pl-8 xl:w-72" />
                 <Kbd className="absolute top-1/2 right-2 -translate-y-1/2">⌘K</Kbd>
               </div>
-              <Badge variant="outline" className="hidden gap-1.5 bg-card sm:inline-flex"><span className="size-1.5 rounded-full bg-idle" />Sample data</Badge>
+              <Badge variant="outline" className="hidden gap-1.5 bg-card xl:inline-flex"><span className="size-1.5 rounded-full bg-idle" />Sample data</Badge>
             </div>
           </header>
 

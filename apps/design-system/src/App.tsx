@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react';
-import { AidLockup, Icon, ToggleGroup, ToggleGroupItem, TooltipProvider, cn, type AidBrand } from './doc/ui';
+import { AidLockup, AidMark, Icon, ToggleGroup, ToggleGroupItem, TooltipProvider, cn, type AidBrand } from './doc/ui';
 import { Overview } from './pages/Overview';
 import { Using } from './pages/Using';
 import { Logo } from './pages/Logo';
@@ -34,11 +34,11 @@ export function App() {
       <a href="#content" className="sr-only z-50 rounded-md bg-card px-3 py-2 text-sm shadow focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
       <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/90 px-4 backdrop-blur md:px-6">
         <button type="button" className="grid size-9 place-items-center rounded-md hover:bg-accent md:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Icon name="more" /></button>
-        <a href="#/overview" className="flex items-center gap-3 rounded-md"><AidLockup brand={brand} height={28} /><span className="hidden border-l pl-3 text-sm text-muted-foreground sm:inline">Design system</span></a>
+        <a href="#/overview" className="flex items-center gap-3 rounded-md" aria-label="AID design system home"><span className="sm:hidden"><AidMark brand={brand} size={28} /></span><span className="hidden sm:inline-flex"><AidLockup brand={brand} height={28} /></span><span className="hidden border-l pl-3 text-sm text-muted-foreground sm:inline">Design system</span></a>
         <div className="ml-auto flex items-center gap-3">
           <span className="hidden text-sm text-muted-foreground lg:inline">Showing</span>
           <ToggleGroup type="single" variant="outline" size="sm" value={brand} onValueChange={(v) => v && setBrand(v as AidBrand)} aria-label="Brand">
-            <ToggleGroupItem value="aid-iot">AID IoT</ToggleGroupItem><ToggleGroupItem value="aid-defence">AID Defence</ToggleGroupItem>
+            <ToggleGroupItem value="aid-iot" aria-label="AID IoT"><span className="sm:hidden">IoT</span><span className="hidden sm:inline">AID IoT</span></ToggleGroupItem><ToggleGroupItem value="aid-defence" aria-label="AID Defence"><span className="sm:hidden">Defence</span><span className="hidden sm:inline">AID Defence</span></ToggleGroupItem>
           </ToggleGroup>
         </div>
       </header>

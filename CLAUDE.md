@@ -70,6 +70,9 @@ Do NOT load `docs/research/*` unless a task needs the evidence; they are large r
 ## Conventions
 - British English. Plain language first, engineering detail one level down.
 - Accessibility: WCAG 2.2 AA minimum, 44px targets, reduced-motion states designed.
+- Responsive, always: every web screen works at every width from 360 px to 1920 px+ (phone, iPad portrait and
+  landscape, laptop, wide desktop). No horizontal page scroll; wide tables and timelines get a phone layout
+  (cards or lists), not a sideways scroll. Check 360, 390, 768, 1024, 1280, 1440 and 1920 before showing work.
 - Commit small and often; commit messages say what and why. Push to GitHub when each piece of work is done.
 
 ## graphify

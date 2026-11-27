@@ -107,7 +107,13 @@ export function Layout(_: { brand: AidBrand }) {
           ['4. Detail', 'The list people act on, worst first', 'Active journeys'],
           ['5. Next', 'What comes next and what to fix', 'Schedule, needs attention'],
         ]} />
-        <P className="text-sm">Breakpoints: phone (stacked), iPad landscape 1024 (two columns; sidebar collapsed), desktop 1280+ (full).</P>
+        <P className="text-sm">Every screen works at every width; we check 360, 390, 768, 1024, 1280, 1440 and 1920 px before anything is shown.</P>
+        <Spec head={['Width', 'Layout', 'Rule']} rows={[
+          ['Phone, 360–639', 'One column; summary cards stack; alerts before the map', 'No sideways page scroll: wide tables become cards, timelines become lists'],
+          ['Tablet portrait, 640–1023', 'One or two columns; tables appear from 768', 'Touch targets 44 px'],
+          ['Tablet landscape and laptop, 1024–1279', 'Picture beside alerts; sidebar collapsed to icons', 'The answer to the first question stays above the fold'],
+          ['Desktop, 1280+', 'Full layout; sidebar expanded; content capped at 1440 px', 'Extra width goes to the map and tables, not to wider text'],
+        ]} />
       </Section>
     </Page>
   );

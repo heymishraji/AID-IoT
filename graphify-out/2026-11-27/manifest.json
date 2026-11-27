@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1795771700.6833615,
-    "seen": 1795772831.825839,
-    "ast_hash": "604f98e6b554644acc952128b0701c0e",
+    "mtime": 1795795045.1305616,
+    "seen": 1795795504.760661,
+    "ast_hash": "46e5f22d86912ef878411a15e7edacc1",
     "semantic_hash": ""
   },
   "scripts/setup.sh": {
@@ -18,33 +18,33 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795794662.5804048,
-    "seen": 1795794671.518425,
-    "ast_hash": "8f79ff0db5953347665c2956917408ec",
+    "mtime": 1795795436.8510323,
+    "seen": 1795795504.7607331,
+    "ast_hash": "22c05fd5f4413468d767e7d5af562294",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795772762.498721,
-    "seen": 1795772831.8258667,
-    "ast_hash": "e13546b9648631db8b984caac60df6d0",
+    "mtime": 1795795436.851248,
+    "seen": 1795795504.7607346,
+    "ast_hash": "60a66d2d63d1cea5a86646a65568c22a",
     "semantic_hash": ""
   },
   "docs/CONTEXT.md": {
-    "mtime": 1795772810.4182553,
-    "seen": 1795772831.825887,
-    "ast_hash": "1419bbf66e37fcc8b71a6a6da6f94f39",
+    "mtime": 1795795455.1703274,
+    "seen": 1795795504.7607744,
+    "ast_hash": "07e756244b1e94d2b0b54c8d0db20223",
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795794662.5798993,
-    "seen": 1795794671.5184927,
-    "ast_hash": "49e072c37a51947e2a453b9d21969741",
+    "mtime": 1795795436.850497,
+    "seen": 1795795504.7607768,
+    "ast_hash": "3d17d0c58c038c488b0d85e76950740e",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
-    "mtime": 1795772816.4622557,
-    "seen": 1795772831.8258896,
-    "ast_hash": "c10e55664364e99bc91f22dc810bcc23",
+    "mtime": 1795795460.1663277,
+    "seen": 1795795504.760778,
+    "ast_hash": "09dd41ab45432a8a3b94c8915ad08555",
     "semantic_hash": ""
   },
   "docs/PRODUCT-FACTS.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795794662.7222803,
-    "seen": 1795794671.5185287,
-    "ast_hash": "77c650b9cce49777836ecffe9a5ff319",
+    "mtime": 1795795436.9903262,
+    "seen": 1795795504.760797,
+    "ast_hash": "3b2ea2b90e03e67945cf6198b157a05c",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -234,8 +234,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/_fixture-brand/DESIGN.md": {
-    "mtime": 1795794625.8476114,
-    "seen": 1795794671.518595,
+    "mtime": 1795795466.513859,
+    "seen": 1795795504.7608457,
     "ast_hash": "d80301cb9cc7b7e5572b6cf0fd0ccbc0",
     "semantic_hash": ""
   },
@@ -258,8 +258,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-defence/DESIGN.md": {
-    "mtime": 1795794626.0953963,
-    "seen": 1795794671.5186014,
+    "mtime": 1795795466.6591043,
+    "seen": 1795795504.7608507,
     "ast_hash": "d005cc520201a8ceb4b879b2a59a0dd2",
     "semantic_hash": ""
   },
@@ -300,8 +300,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/DESIGN.md": {
-    "mtime": 1795794626.238908,
-    "seen": 1795794671.5186124,
+    "mtime": 1795795466.793397,
+    "seen": 1795795504.760861,
     "ast_hash": "8ce82c5cebde4c2d6ef7f6bc67d24d2a",
     "semantic_hash": ""
   },
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/inordinate/DESIGN.md": {
-    "mtime": 1795794626.4382782,
-    "seen": 1795794671.5186224,
+    "mtime": 1795795466.9205735,
+    "seen": 1795795504.7608707,
     "ast_hash": "777de709ffd7ebe0e42851deac4ef2d1",
     "semantic_hash": ""
   },
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark.svg": {
-    "mtime": 1795676974.7051945,
-    "seen": 1795772831.8261168,
-    "ast_hash": "a43be05e71c1d3e0891d8d4ad5e9f124",
+    "mtime": 1795794993.692059,
+    "seen": 1795795504.7610164,
+    "ast_hash": "f4f97e9ef704436982d845c39a079008",
     "semantic_hash": ""
   },
   "docs/studies/type-study.html": {
@@ -1254,15 +1254,15 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/App.tsx": {
-    "mtime": 1795794637.7023633,
-    "seen": 1795794671.5182629,
-    "ast_hash": "5eb2518458ac95936df3593742b34988",
+    "mtime": 1795795292.258034,
+    "seen": 1795795504.760611,
+    "ast_hash": "1ea1ce310d0a0f1b5a11274d28523aa6",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/sample.ts": {
-    "mtime": 1795794346.9254606,
-    "seen": 1795794496.7037008,
-    "ast_hash": "ff3d6102831679ad82e721798bc8b67d",
+    "mtime": 1795794836.2907515,
+    "seen": 1795795504.7606184,
+    "ast_hash": "5f3cc9283bce676111a8c0632b53b634",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/types.ts": {
@@ -1278,9 +1278,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/DesignSystem.tsx": {
-    "mtime": 1795794647.423656,
-    "seen": 1795794671.518294,
-    "ast_hash": "8c100d4fc2927c19f55c6f9c215036bc",
+    "mtime": 1795795331.4350564,
+    "seen": 1795795504.7606254,
+    "ast_hash": "1d60da4d4088d6bfe38a4d5e61a7964c",
     "semantic_hash": ""
   },
   "apps/lighthouse/tsconfig.json": {
@@ -1332,9 +1332,9 @@
     "semantic_hash": ""
   },
   "packages/ui-react/src/index.ts": {
-    "mtime": 1795793733.642225,
-    "seen": 1795794496.7038116,
-    "ast_hash": "0d1e0e9098291446ced5e01ad4c18aff",
+    "mtime": 1795795091.9663057,
+    "seen": 1795795504.760722,
+    "ast_hash": "32e3a4449853e09ab5ae4c52de48c34f",
     "semantic_hash": ""
   },
   "packages/ui-react/tsconfig.json": {
@@ -1415,40 +1415,28 @@
     "ast_hash": "ec0edbb8acbacd7ba430ed120cb5380e",
     "semantic_hash": ""
   },
-  "apps/lighthouse/src/illustrations/Illustration.tsx": {
-    "mtime": 1795794427.5132189,
-    "seen": 1795794496.7037044,
-    "ast_hash": "11d658a5f55f574d0653f92155289a20",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/illustrations/StyleStudy.tsx": {
-    "mtime": 1795794427.5140245,
-    "seen": 1795794496.703706,
-    "ast_hash": "96c1ebc7ed740d64a61caf42b67cc2d4",
-    "semantic_hash": ""
-  },
   "apps/lighthouse/src/screens/Dashboard.tsx": {
-    "mtime": 1795794583.1903064,
-    "seen": 1795794671.5182915,
-    "ast_hash": "10d246f926f02f68a2c5c5975376505b",
+    "mtime": 1795795020.123928,
+    "seen": 1795795504.7606237,
+    "ast_hash": "9ebfcdffe37a01b3afd63ca9341300d7",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Doc.tsx": {
-    "mtime": 1795794204.194253,
-    "seen": 1795794496.703714,
+    "mtime": 1795795020.125,
+    "seen": 1795795504.760627,
     "ast_hash": "7da5a2b3e1abaa5e2f0a975a72455386",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Illustrations.tsx": {
-    "mtime": 1795794171.786251,
-    "seen": 1795794496.7037153,
-    "ast_hash": "b26ad8b165369835201e56f41b8edaad",
+    "mtime": 1795795020.1254473,
+    "seen": 1795795504.7606282,
+    "ast_hash": "9124915d9ba9c3f9bb71aaab38f07c35",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/MapView.tsx": {
-    "mtime": 1795794346.9273827,
-    "seen": 1795794496.7037168,
-    "ast_hash": "48492010506d332a380fbb7c306b98eb",
+    "mtime": 1795795375.9430165,
+    "seen": 1795795504.7606294,
+    "ast_hash": "5fbd71ad95bbe9065a7e24e3403190b5",
     "semantic_hash": ""
   },
   "packages/ui-react/src/components/ui/alert.tsx": {
@@ -1590,9 +1578,9 @@
     "semantic_hash": ""
   },
   "packages/ui-react/src/patterns.tsx": {
-    "mtime": 1795794346.9262607,
-    "seen": 1795794496.7038126,
-    "ast_hash": "e66c66bf0d144a8aacf74c119f2df354",
+    "mtime": 1795794756.618686,
+    "seen": 1795795504.7607229,
+    "ast_hash": "9cb1beaa2462091e8bfd43000cb95e36",
     "semantic_hash": ""
   },
   "apps/lighthouse/HANDOFF.md": {
@@ -1638,27 +1626,243 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-defence/assets/logo/README.md": {
-    "mtime": 1795794624.77372,
-    "seen": 1795794671.5186071,
-    "ast_hash": "57da778c251793b21e21f42594cb07b5",
-    "semantic_hash": ""
-  },
-  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-reactor.svg": {
-    "mtime": 1795794624.7736716,
-    "seen": 1795794671.5187685,
-    "ast_hash": "57ab64e70527360fb1dd3ad1efcb1016",
+    "mtime": 1795794938.7466223,
+    "seen": 1795795504.7608562,
+    "ast_hash": "67e42394ff0049cbafc614d2bc78f630",
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark.svg": {
-    "mtime": 1795794624.773398,
-    "seen": 1795794671.51877,
-    "ast_hash": "e8962b09a30e50fffc5d4bd17799c8f4",
+    "mtime": 1795794993.6957076,
+    "seen": 1795795504.7610066,
+    "ast_hash": "bb7f0f8d672521bfaf4e66fb09e2c99d",
+    "semantic_hash": ""
+  },
+  "apps/design-system/package.json": {
+    "mtime": 1795795067.675917,
+    "seen": 1795795504.7605767,
+    "ast_hash": "a3a2f2202dcf82a01bea1a7e5a1dbdfd",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/App.tsx": {
+    "mtime": 1795795415.763567,
+    "seen": 1795795504.7605846,
+    "ast_hash": "42bb1a3f824ec1f8dcde68f2889c6592",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/doc/Doc.tsx": {
+    "mtime": 1795795061.050304,
+    "seen": 1795795504.7605877,
+    "ast_hash": "adc428393c9846e3e2ac6c91a4d166c3",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/doc/ui.ts": {
+    "mtime": 1795795062.8684537,
+    "seen": 1795795504.7605898,
+    "ast_hash": "bdcbf2a3853c872f7aa3def68eb92cbb",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/main.tsx": {
+    "mtime": 1795795039.202022,
+    "seen": 1795795504.7605913,
+    "ast_hash": "ab8d3e4ff285f3b8e450e719f26992cf",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Components.tsx": {
+    "mtime": 1795795264.274316,
+    "seen": 1795795504.7605927,
+    "ast_hash": "c29107349a5c3af7a5ec7812b9a5f51c",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Foundations.tsx": {
+    "mtime": 1795795236.6263144,
+    "seen": 1795795504.7605937,
+    "ast_hash": "72191403335a27982def110c357c6090",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Loader.tsx": {
+    "mtime": 1795795170.4543104,
+    "seen": 1795795504.7605948,
+    "ast_hash": "dccc57b565697f5cdcab004810059ff0",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Logo.tsx": {
+    "mtime": 1795795415.78075,
+    "seen": 1795795504.7605963,
+    "ast_hash": "aa8eeb6f846077d353bfc57b069f7826",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Overview.tsx": {
+    "mtime": 1795795186.5743115,
+    "seen": 1795795504.7605975,
+    "ast_hash": "0cc9357dec7066596ab901c0fec0b621",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Patterns.tsx": {
+    "mtime": 1795795279.9743168,
+    "seen": 1795795504.7605984,
+    "ast_hash": "bfa91c18f69816490d24f37fab90b648",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/pages/Using.tsx": {
+    "mtime": 1795795197.770312,
+    "seen": 1795795504.7606,
+    "ast_hash": "6b342af916a64b4635b12453ba33a1b6",
+    "semantic_hash": ""
+  },
+  "apps/design-system/tsconfig.json": {
+    "mtime": 1795795039.192798,
+    "seen": 1795795504.7606015,
+    "ast_hash": "55f3793b8990fb3e1956cd14fdd92737",
+    "semantic_hash": ""
+  },
+  "apps/design-system/vercel.json": {
+    "mtime": 1795795039.196552,
+    "seen": 1795795504.7606025,
+    "ast_hash": "a6bd479ecdf9dc8d7ae847c73a2ec767",
+    "semantic_hash": ""
+  },
+  "apps/design-system/vite.config.ts": {
+    "mtime": 1795795039.1928492,
+    "seen": 1795795504.760604,
+    "ast_hash": "f0ee70eeffea10eab69766cc83efadd4",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/brand-geometry.ts": {
+    "mtime": 1795794993.699261,
+    "seen": 1795795504.7606804,
+    "ast_hash": "0dd951c3007538440cb35a1fdd559e0a",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/brand.tsx": {
+    "mtime": 1795794970.1062984,
+    "seen": 1795795504.7606816,
+    "ast_hash": "41200d9408f7382bcb7e4e63ae47f776",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/illustrations/Illustration.tsx": {
+    "mtime": 1795794886.1891682,
+    "seen": 1795795504.7607186,
+    "ast_hash": "c697e3bfdcec738181849410715c4bc1",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/illustrations/StyleStudy.tsx": {
+    "mtime": 1795795020.1327152,
+    "seen": 1795795504.7607205,
+    "ast_hash": "7bf67ceecc279e4187723462b8c254fc",
+    "semantic_hash": ""
+  },
+  "scripts/aid-mark.py": {
+    "mtime": 1795794993.6618392,
+    "seen": 1795795504.7607255,
+    "ast_hash": "65ce7b6c51b7d8fc898a26b5e4c32212",
+    "semantic_hash": ""
+  },
+  "apps/design-system/AGENTS.md": {
+    "mtime": 1795795436.8339329,
+    "seen": 1795795504.7607424,
+    "ast_hash": "ee9a6253a251edbe89221f89ead61e29",
+    "semantic_hash": ""
+  },
+  "apps/design-system/CHANGELOG.md": {
+    "mtime": 1795795436.8356316,
+    "seen": 1795795504.7607439,
+    "ast_hash": "3b9f865410a357d4040d25b3521b6e1c",
+    "semantic_hash": ""
+  },
+  "apps/design-system/README.md": {
+    "mtime": 1795795436.8356316,
+    "seen": 1795795504.7607453,
+    "ast_hash": "b599d8d944d105008675e66d30dd5dec",
+    "semantic_hash": ""
+  },
+  "apps/design-system/index.html": {
+    "mtime": 1795795039.198636,
+    "seen": 1795795504.760746,
+    "ast_hash": "05883f3dc830cfef36020bc65c202ee2",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/README.md": {
+    "mtime": 1795794938.7460225,
+    "seen": 1795795504.7608654,
+    "ast_hash": "9e6dff8dfdfee6433b459749dd79f6ba",
+    "semantic_hash": ""
+  },
+  "apps/design-system/src/original-mark.png": {
+    "mtime": 1795795091.9758573,
+    "seen": 1795795504.760888,
+    "ast_hash": "0e69d89317d77947c6e9a94a95951bbc",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-mono-small.svg": {
+    "mtime": 1795794993.6982565,
+    "seen": 1795795504.7610009,
+    "ast_hash": "0c34c54e163ff755322b432f21ce267c",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-mono.svg": {
+    "mtime": 1795794993.6962032,
+    "seen": 1795795504.761002,
+    "ast_hash": "4cdf914cf437648fbb01d93fa9facdc1",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-reverse-small.svg": {
+    "mtime": 1795794993.698674,
+    "seen": 1795795504.7610033,
+    "ast_hash": "d4c77b2a932cb94e59a2aa38623c16fa",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-reverse.svg": {
+    "mtime": 1795794993.6967332,
+    "seen": 1795795504.7610042,
+    "ast_hash": "73f85c24ab2330e4894a9a690598ea8f",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-defence/assets/logo/aid-defence-mark-small.svg": {
+    "mtime": 1795794993.6973062,
+    "seen": 1795795504.7610054,
+    "ast_hash": "c020f8b45f4df320a13de0a267daf3de",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-mono-small.svg": {
+    "mtime": 1795794993.6942797,
+    "seen": 1795795504.7610078,
+    "ast_hash": "09f12737e4448e3d0be32b796faf090a",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-mono.svg": {
+    "mtime": 1795794993.6928,
+    "seen": 1795795504.7610092,
+    "ast_hash": "11064e2d22d1112ee4cd88d8d8e1db6a",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-original.svg": {
+    "mtime": 1795794938.7222967,
+    "seen": 1795795504.7610104,
+    "ast_hash": "a43be05e71c1d3e0891d8d4ad5e9f124",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-reverse-small.svg": {
+    "mtime": 1795794993.6948442,
+    "seen": 1795795504.7610116,
+    "ast_hash": "f2c79356488613700b919ecb8c99289b",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-reverse.svg": {
+    "mtime": 1795794993.693186,
+    "seen": 1795795504.7610128,
+    "ast_hash": "855bae9b8ee960b0231d75cb76ee2332",
+    "semantic_hash": ""
+  },
+  "packages/brand-library/brands/aid-iot/assets/logo/aid-iot-mark-small.svg": {
+    "mtime": 1795794993.6937137,
+    "seen": 1795795504.7610137,
+    "ast_hash": "23ee34905efd548326f4ef7b9c963f72",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795793867.498233,
-    "seen": 1795794496.7041914,
-    "ast_hash": "965ee16bf271b0ec981ec1b42f5a6962",
+    "mtime": 1795795045.738303,
+    "seen": 1795795504.7610178,
+    "ast_hash": "750604b7f0cd07e8e5cd2f9e290b4f7a",
     "semantic_hash": ""
   },
   "packages/brand-library/package-lock.json": {

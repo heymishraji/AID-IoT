@@ -31,7 +31,8 @@ design system site). Branch `claude/eloquent-feynman-qmhbhh` (not yet on main)._
 - Brand library: Graphite & Glacier for AID Defence; brand.neutral; chrome tokens; typed tokens; 531 contrast pairs pass.
 
 ## Links
-- Lighthouse preview: https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU · Design system site: see NEXT (new artifact).
+- Lighthouse preview: https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU · Design system site: https://claude.ai/artifact/Vxau8djczeamKHUiqzPoZG
+- Responsive rule: every screen checked at 360/390/768/1024/1280/1440/1920 (both apps pass; scan script in the session only).
 - Decision tracker: https://claude.ai/artifact/XJfR1n8t9czc79kuS1ARhA · Vercel: not connected yet (owner).
 
 ## State and confirmed

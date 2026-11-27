@@ -1,25 +1,25 @@
 # Graph Report - AID-IoT  (2026-11-27)
 
 ## Corpus Check
-- 192 files · ~233,726 words
+- 192 files · ~234,311 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 22 file(s) not represented in the graph (top: .css 11, (none) 6, .woff2 4)
 
 ## Summary
-- 1634 nodes · 3062 edges · 124 communities (75 shown, 49 thin omitted)
+- 1729 nodes · 2948 edges · 137 communities (87 shown, 50 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 187 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `072434bf`
+- Built from commit: `f5bd0352`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Design system base choice
 - scripts/build.mjs
-- Brand system anatomy
-- 09 Multi-product clarity and multi-brand systems
+- 05 Domain and landscape: AID IoT and AID Defense
+- 08 Defence competitors and brand exemplars (AID Defence)
 - design-system/src/App.tsx
 - Modern brands, logo and fonts
 - IoT vs Defence side-by-side dimensions table
@@ -101,7 +101,7 @@
 - core/components · reference components
 - What is in it
 - ui-react/package.json
-- build_tracker_detailed.py
+- Dashboard.tsx
 - sample.ts
 - App.tsx
 - design-system/package.json
@@ -116,17 +116,16 @@
 - [0.1.0] · 2026-11-27 (concept)
 - [0.1.0] · 2026-11-27 (unreleased; the brand owner cuts releases)
 - projects/lighthouse/README.md
-- Dashboard.tsx
+- ref_react
 - check.mjs
 - Research 14: Illustration language for AID (AID IoT + AID Defence)
 - compilerOptions
 - Lighthouse dashboard · UX brief (draft 2, for the working session)
-- dropdown-menu.tsx
 - lighthouse/src/App.tsx
 - lib.mjs
 - Research 12 · Dashboard references: heuristic evaluation and component inventory
 - Research 15 — Base maps for Lighthouse: Ola Maps and Google Maps
-- Triangulation story: three nodes, one fix
+- 09 Multi-product clarity and multi-brand systems
 - decisions-page.mjs
 - design-system/vercel.json
 - [0.0.1] - 2026-10-27
@@ -136,29 +135,42 @@
 - Changelog · AID design system site
 - design-system/README.md
 - aid-iot/assets/logo/README.md
+- Components.tsx
+- DesignSystem.tsx
+- 04 LLM-friendly design systems, machine-readable formats and agent skills
+- 01 Brand system anatomy, discovery inputs and multi-brand architecture
+- 06 Brand application layer: collateral, templates, AI generation
+- icons.tsx
+- StyleStudy.tsx
+- Illustrations.tsx
+- Samsara (09)
+- Lighthouse map · Ola Maps and Google Maps (spec draft for the session)
+- Dashboard
+- Three-layer QA: deterministic lint, visual regression, LLM judge
+- brand.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `App()` - 45 edges
-2. `Components()` - 44 edges
-3. `10 Modern brands and rebrands (2024-2026)` - 44 edges
-4. `09 Multi-product clarity and multi-brand systems` - 39 edges
-5. `Dashboard()` - 34 edges
-6. `DesignSystem()` - 34 edges
-7. `07 IoT competitors and design-led exemplars` - 34 edges
-8. `JourneySheet()` - 31 edges
-9. `08 Defence competitors and brand exemplars (AID Defence)` - 29 edges
-10. `Icon()` - 27 edges
+1. `Components()` - 44 edges
+2. `10 Modern brands and rebrands (2024-2026)` - 44 edges
+3. `09 Multi-product clarity and multi-brand systems` - 39 edges
+4. `DesignSystem()` - 34 edges
+5. `07 IoT competitors and design-led exemplars` - 34 edges
+6. `08 Defence competitors and brand exemplars (AID Defence)` - 29 edges
+7. `03 Design-token architecture, tooling and multi-brand theming` - 26 edges
+8. `04 LLM-friendly design systems, machine-readable formats and agent skills` - 25 edges
+9. `02 Open-source design systems: survey, scoring, end-to-end taxonomy` - 24 edges
+10. `05 Domain and landscape: AID IoT and AID Defense` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Added` --references--> `sourceSets()`  [INFERRED]
-  packages/brand-library/CHANGELOG.md → packages/brand-library/scripts/lib.mjs
-- `shadcn/ui: recommended` --references--> `ChartConfig`  [INFERRED]
-  docs/research/13-design-system-choice.md → packages/ui-react/src/components/ui/chart.tsx
 - `The design system` --references--> `StatusDot()`  [INFERRED]
   apps/lighthouse/HANDOFF.md → packages/ui-react/src/patterns.tsx
 - `The design system` --references--> `StateBadge()`  [INFERRED]
   apps/lighthouse/HANDOFF.md → packages/ui-react/src/patterns.tsx
 - `The design system` --references--> `StatusBar()`  [INFERRED]
+  apps/lighthouse/HANDOFF.md → packages/ui-react/src/patterns.tsx
+- `The design system` --references--> `StatCard()`  [INFERRED]
+  apps/lighthouse/HANDOFF.md → packages/ui-react/src/patterns.tsx
+- `The design system` --references--> `Freshness()`  [INFERRED]
   apps/lighthouse/HANDOFF.md → packages/ui-react/src/patterns.tsx
 
 ## Import Cycles
@@ -172,31 +184,31 @@
 - **AID composed design system (own tokens, Base UI, shadcn registry, borrowed patterns)** — docs_research_02_open_source_design_systems_composition_recommendation, docs_research_02_open_source_design_systems_base_ui, docs_research_02_open_source_design_systems_shadcn_ui, docs_research_02_open_source_design_systems_borrow_patterns_table, docs_research_03_token_architecture_multibrand_three_tier_tokens [INFERRED 0.85]
 - **AID Defence discretion-led front door (briefing, tiered disclosure, assurance, what-we-don't-publish)** — docs_research_08_defence_competitors_and_exemplars_request_briefing_cta, docs_research_08_defence_competitors_and_exemplars_three_tier_disclosure, docs_research_08_defence_competitors_and_exemplars_assurance_page, docs_research_08_defence_competitors_and_exemplars_what_we_dont_publish_line [INFERRED 0.85]
 
-## Communities (124 total, 49 thin omitted)
+## Communities (137 total, 50 thin omitted)
 
 ### Community 0 - "Design system base choice"
-Cohesion: 0.08
-Nodes (51): 02 Open-source design systems: survey, scoring, end-to-end taxonomy, Token theme axes: brand x mode x density x platform, Ant Design (algorithmic theming, fallback for IoT admin), Astro UXDS (Space Force mission-console system), Base UI (MUI headless primitives), Patterns to borrow per source system, Recommended composition: AID-owned tokens + Base UI + shadcn-pattern registry, Hardened Defense distribution (self-hosted, no CDN, SBOM, offline docs) (+43 more)
+Cohesion: 0.09
+Nodes (50): 02 Open-source design systems: survey, scoring, end-to-end taxonomy, Token theme axes: brand x mode x density x platform, Ant Design (algorithmic theming, fallback for IoT admin), Astro UXDS (Space Force mission-console system), Base UI (MUI headless primitives), Patterns to borrow per source system, Recommended composition: AID-owned tokens + Base UI + shadcn-pattern registry, Hardened Defense distribution (self-hosted, no CDN, SBOM, offline docs) (+42 more)
 
 ### Community 1 - "scripts/build.mjs"
 Cohesion: 0.19
 Nodes (21): addFigma(), build(), COLLECTIONS, designFrontMatter(), figmaValue(), fromFile(), header(), meta() (+13 more)
 
-### Community 2 - "Brand system anatomy"
-Cohesion: 0.05
-Nodes (89): 01 Brand system anatomy, discovery inputs and multi-brand architecture, AID triangle mark and wordmark, Airbus consolidation of EADS divisions under one masterbrand, Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...), Bosch move from 3,600-page PDF to Frontify portal, Brand architecture models (branded house, endorsed, hybrid, house of brands), Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text), Proposed brand-as-code repository shape (+81 more)
+### Community 2 - "05 Domain and landscape: AID IoT and AID Defense"
+Cohesion: 0.17
+Nodes (23): 05 Domain and landscape: AID IoT and AID Defense, Accord Software and Systems as closest NAVIC hardware comparator, Sector clichés to avoid (IoT and defence), Credibility gap: unnamed customers, uncertified MIL-STD claims, Current aid-iot.com content audit (claims, nav, store SKUs), Defence procurement context (DAP, iDEX, credibility signals), Defence product inventory (counter-UAS, NavIC CMS, TrackNet, AID-Fuel...), Endorsed-brand architecture recommendation with separate store (+15 more)
 
-### Community 3 - "09 Multi-product clarity and multi-brand systems"
-Cohesion: 0.05
-Nodes (50): 08 Defence competitors and brand exemplars (AID Defence), Whitespace for AID Defence, Anduril (08), BEL, Castelion, CoreEL Technologies, Counter-drone is the crowded category, D-Fend Solutions (+42 more)
+### Community 3 - "08 Defence competitors and brand exemplars (AID Defence)"
+Cohesion: 0.11
+Nodes (22): 08 Defence competitors and brand exemplars (AID Defence), Whitespace for AID Defence, Anduril (08), BEL, Castelion, CoreEL Technologies, Counter-drone is the crowded category, D-Fend Solutions (+14 more)
 
 ### Community 4 - "design-system/src/App.tsx"
-Cohesion: 0.07
-Nodes (65): ALL, App(), BrandContext, NAV, route(), DoDont(), H3(), Note() (+57 more)
+Cohesion: 0.09
+Nodes (40): ALL, App(), BrandContext, NAV, route(), DoDont(), H3(), Note() (+32 more)
 
 ### Community 5 - "Modern brands, logo and fonts"
-Cohesion: 0.11
-Nodes (24): Category cliches (AI in first line, triplet slogans, stat walls, dark HUD hero), 10 Modern brands and rebrands (2024-2026), Fonts that read as AI defaults (Inter, Geist, Space Grotesk, Poppins, etc.), Do/don't list against AI slop, Anek Latin + Devanagari (test first), Atkinson Hyperlegible Next (test first), Decathlon 2024 rebrand, Fifteen principles for AID (+16 more)
+Cohesion: 0.09
+Nodes (33): Nothing (07 profile), 10 Modern brands and rebrands (2024-2026), Fonts that read as AI defaults (Inter, Geist, Space Grotesk, Poppins, etc.), Anek Latin + Devanagari (test first), Anthropic / Claude identity, Atkinson Hyperlegible Next (test first), Bosch armature mark, Current AID mark (three pill strokes, three dots, three colours) (+25 more)
 
 ### Community 6 - "IoT vs Defence side-by-side dimensions table"
 Cohesion: 0.40
@@ -207,8 +219,8 @@ Cohesion: 0.67
 Nodes (3): Decision: Lighthouse = software side of NAVIC CMS, Lighthouse (software side of NAVIC CMS), NAVIC CMS (convoy management system)
 
 ### Community 8 - "IoT competitors"
-Cohesion: 0.10
-Nodes (24): 07 IoT competitors and design-led exemplars, Ather Energy, Augury, Blues, Digi International, Disruptive Technologies, Ecozen, Figma board: 12 URLs to capture (+16 more)
+Cohesion: 0.09
+Nodes (26): 07 IoT competitors and design-led exemplars, Ather Energy, Augury, Blues, Category cliches (AI in first line, triplet slogans, stat walls, dark HUD hero), Digi International, Disruptive Technologies, Ecozen (+18 more)
 
 ### Community 10 - "logo/logo-kit.js"
 Cohesion: 0.12
@@ -299,8 +311,8 @@ Cohesion: 0.50
 Nodes (3): AGENTS.md · Inordinate Industrial Innovation Pvt Ltd (legal parent, DRAFT), Read first, Rules
 
 ### Community 55 - "render.py"
-Cohesion: 0.08
-Nodes (14): f(), cr(), lum(), oklch_to_srgb(), cr(), gamut(), lum(), to_srgb() (+6 more)
+Cohesion: 0.05
+Nodes (18): col_of(), health(), f(), look(), rng(), cr(), lum(), oklch_to_srgb() (+10 more)
 
 ### Community 57 - "Fonts"
 Cohesion: 0.40
@@ -354,17 +366,17 @@ Nodes (8): Add a shadcn component, @aid/ui-react, Use it, What is in it, formatA
 Cohesion: 0.06
 Nodes (40): dependencies, class-variance-authority@0.7.1, cn@0.5.2, radix-ui@1.8.1, recharts@3.8.0, @tabler/icons-react@3.35.0, tw-animate-css@1.4.0, description (+32 more)
 
-### Community 87 - "build_tracker_detailed.py"
-Cohesion: 0.13
-Nodes (4): col_of(), health(), look(), rng()
+### Community 87 - "Dashboard.tsx"
+Cohesion: 0.04
+Nodes (7): KIND_ICON, LEVEL, LINK, SCHED_STATE, speedConfig, STATE, TRACK_TONE
 
 ### Community 88 - "sample.ts"
-Cohesion: 0.11
-Nodes (22): attention, dev(), initialAlerts, initialVehicles, journeys, NOW, pointAt(), speedHistory (+14 more)
+Cohesion: 0.10
+Nodes (23): attention, dev(), initialAlerts, initialVehicles, journeys, NOW, pointAt(), speedHistory (+15 more)
 
 ### Community 90 - "App.tsx"
-Cohesion: 0.11
-Nodes (18): Input(), Separator(), SidebarContext, SidebarContextProps, SidebarFooter(), SidebarGroup(), SidebarInput(), SidebarMenuButton() (+10 more)
+Cohesion: 0.07
+Nodes (26): Separator(), Sheet(), SheetContent(), SheetDescription(), SheetHeader(), SheetOverlay(), SheetPortal(), SheetTitle() (+18 more)
 
 ### Community 91 - "design-system/package.json"
 Cohesion: 0.07
@@ -387,8 +399,8 @@ Cohesion: 0.40
 Nodes (4): AGENTS.md · @aid/ui-react (v0.2.0), Commands, Read first, Rules
 
 ### Community 96 - "Lighthouse dashboard · UX audit (current staging build, v3.1.0)"
-Cohesion: 0.10
-Nodes (16): How the concept answers it, Lighthouse dashboard · UX audit (current staging build, v3.1.0), Measured (pixels, CSS px at 2×), Next steps, Personas, Priority issues, Verdict, What is worth keeping (+8 more)
+Cohesion: 0.22
+Nodes (8): How the concept answers it, Lighthouse dashboard · UX audit (current staging build, v3.1.0), Measured (pixels, CSS px at 2×), Next steps, Personas, Priority issues, Verdict, What is worth keeping
 
 ### Community 97 - "vercel.json"
 Cohesion: 0.29
@@ -410,9 +422,9 @@ Nodes (3): [0.1.0] · 2026-11-27 (concept), Added, Changelog · Lighthouse app
 Cohesion: 0.29
 Nodes (6): [0.1.0] · 2026-11-27 (unreleased; the brand owner cuts releases), [0.2.0] · 2026-11-27 (unreleased), Added, Changed, Changelog · @aid/ui-react, Removed
 
-### Community 103 - "Dashboard.tsx"
-Cohesion: 0.06
-Nodes (90): Components(), The design system, hhmm(), istHour(), AlertsCard(), Dashboard(), dayNote(), interval() (+82 more)
+### Community 103 - "ref_react"
+Cohesion: 0.15
+Nodes (7): ScrollArea(), ScrollBar(), ToggleGroupContext, Toggle(), toggleVariants, class-variance-authority, radix-ui
 
 ### Community 104 - "check.mjs"
 Cohesion: 0.12
@@ -430,13 +442,9 @@ Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, l
 Cohesion: 0.18
 Nodes (10): 1. What the dashboard is for, 2. Who uses it, and what each needs from the dashboard, 3. The questions, ranked, 4. Every element of the current dashboard, questioned, 5. What the data can tell us (and how to show it), 6. Information hierarchy (the new layout), 7. Deliberately left out of the dashboard, 8. Visual principles for this release (+2 more)
 
-### Community 108 - "dropdown-menu.tsx"
-Cohesion: 0.12
-Nodes (6): DropdownMenu(), DropdownMenuContent(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuSeparator(), DropdownMenuTrigger()
-
 ### Community 109 - "lighthouse/src/App.tsx"
-Cohesion: 0.16
-Nodes (22): ALL, App(), NAV, Place, placeFromHash(), useLive(), Doc(), Avatar() (+14 more)
+Cohesion: 0.05
+Nodes (7): ALL, App(), NAV, Place, placeFromHash(), useLive(), Doc()
 
 ### Community 110 - "lib.mjs"
 Cohesion: 0.23
@@ -450,9 +458,9 @@ Nodes (6): 1. References evaluated, 2. What the good ones have in common (rules 
 Cohesion: 0.09
 Nodes (22): 1. SDKs, React, keys, pricing, India notes, 2. Base-map styling, 3. Routes and polylines, 4. Markers and vehicle pointers, 5. Other overlays, 6. Recommendation, Abstraction, Calm operations map checklist (+14 more)
 
-### Community 113 - "Triangulation story: three nodes, one fix"
-Cohesion: 0.18
-Nodes (11): Nothing (07 profile), Anthropic / Claude identity, Bosch armature mark, Current AID mark (three pill strokes, three dots, three colours), Logo direction A: keep and give it a story, Logo direction B: evolve into continuous monoline (recommended), Logo direction C: wordmark-led replacement, Meta AI ring (+3 more)
+### Community 113 - "09 Multi-product clarity and multi-brand systems"
+Cohesion: 0.12
+Nodes (22): 09 Multi-product clarity and multi-brand systems, Adevinta Spark, Alphabet, Anduril (09), Apple, Arm naming architecture, Booking Holdings, Cortex collides with Arm Cortex trademark (+14 more)
 
 ### Community 114 - "decisions-page.mjs"
 Cohesion: 0.18
@@ -474,30 +482,82 @@ Nodes (6): Concept vs production, Data contracts, Data flow, Developer handoff �
 Cohesion: 0.40
 Nodes (4): AGENTS.md · AID design system site (v0.1.0), Commands (repo root), Map, Rules
 
+### Community 124 - "Components.tsx"
+Cohesion: 0.14
+Nodes (24): Components(), Alert(), AlertDescription(), AlertTitle(), alertVariants, Button(), buttonVariants, CardAction() (+16 more)
+
+### Community 125 - "DesignSystem.tsx"
+Cohesion: 0.22
+Nodes (22): The design system, DesignSystem(), ROLES, AidLockup(), AidMark(), Icon(), IconName, Freshness() (+14 more)
+
+### Community 126 - "04 LLM-friendly design systems, machine-readable formats and agent skills"
+Cohesion: 0.19
+Nodes (22): GitHub Primer (official MCP, tokens), 04 LLM-friendly design systems, machine-readable formats and agent skills, Agent Skills open standard (SKILL.md, progressive disclosure), Always-on instruction files (AGENTS.md, CLAUDE.md, cursor rules, copilot), Proposed aid-brand repo structure, aid-brand router skill forked from brand-guidelines, aid-themes skill forked from theme-factory, Anthropic skills (brand-guidelines, theme-factory, skill-creator, pptx) (+14 more)
+
+### Community 127 - "01 Brand system anatomy, discovery inputs and multi-brand architecture"
+Cohesion: 0.18
+Nodes (21): 01 Brand system anatomy, discovery inputs and multi-brand architecture, AID triangle mark and wordmark, Airbus consolidation of EADS divisions under one masterbrand, Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...), Bosch move from 3,600-page PDF to Frontify portal, Brand architecture models (branded house, endorsed, hybrid, house of brands), Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text), Proposed brand-as-code repository shape (+13 more)
+
+### Community 128 - "06 Brand application layer: collateral, templates, AI generation"
+Cohesion: 0.21
+Nodes (19): 06 Brand application layer: collateral, templates, AI generation, AI image-generation guidelines (style refs, sidecar prompt logs), aid-make CLI and brand/ repo for collateral, Brand toolkit structure: foundations, components, templates, DAM, governance, Collateral generation tool landscape (Paged.js, Prince, Typst, Satori, python-pptx), Hardware datasheet structure and spec, Defence imagery rules (no real equipment, export-control tagging), Digital and social asset sizes (verify before freezing) (+11 more)
+
+### Community 129 - "icons.tsx"
+Cohesion: 0.12
+Nodes (14): aidGlyphs, BeltPager, Convoy, Geofence, Glyph, Halt, icons, Lora (+6 more)
+
+### Community 130 - "StyleStudy.tsx"
+Cohesion: 0.12
+Nodes (11): C, IllustrationName, illustrationNames, line, SCENES, A, B, C (+3 more)
+
+### Community 131 - "Illustrations.tsx"
+Cohesion: 0.26
+Nodes (11): dots(), Illustrations(), SCENES, USE, Badge(), badgeVariants, Card(), CardContent() (+3 more)
+
+### Community 132 - "Samsara (09)"
+Cohesion: 0.24
+Nodes (6): Atlassian Collections, Datadog, Proposed AID IoT architecture (platform, 5 families, outcomes, industries, Build with AID), Samsara (09), Signal (working name for AID IoT platform; needs TM search), Stripe
+
+### Community 133 - "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)"
+Cohesion: 0.22
+Nodes (8): 1. The principle: one map design, two renderers, 2. What we customise on the base map (both providers), 3. What we draw (identical on both), 4. What differs underneath (developers), 5. Risks to settle, 6. In this concept, Lighthouse map · Ola Maps and Google Maps (spec draft for the session), Next steps
+
+### Community 134 - "Dashboard"
+Cohesion: 0.39
+Nodes (8): hhmm(), istHour(), Dashboard(), dayNote(), interval(), JourneySheet(), minutes(), stateOf()
+
+### Community 135 - "Three-layer QA: deterministic lint, visual regression, LLM judge"
+Cohesion: 0.50
+Nodes (5): Defence release checklist (export-control review), Defence brand restraint and proof, AID LLM-judge brand review rubric (token fidelity, sub-brand, composition, voice, claims, a11y), Three-layer QA: deterministic lint, visual regression, LLM judge, Claims register tracing spec claims to test reports
+
+### Community 136 - "brand.tsx"
+Cohesion: 0.60
+Nodes (3): MARK_COLOURS, MARK_GEOMETRY, MarkPaint
+
 ## Ambiguous Edges - Review These
 - `Branded house with two descriptor sub-brands (AID IoT, AID Defense)` → `Endorsed-brand architecture recommendation with separate store`  [AMBIGUOUS]
   docs/research/01-brand-system-anatomy.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
 - **41 isolated node(s):** `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check`, `Protected namespaces: status, focus, symbology, classification`, `Admired: Apple, Siemens, Samsung; disliked: AI slop, noise, jargon, too many colours` (+36 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 681 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **49 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 784 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `maplibre-gl` connect `lighthouse/package.json` to `sample.ts`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **What connects `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check` to the rest of the system?**
   _41 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Design system base choice` be split into smaller, more focused modules?**
-  _Cohesion score 0.08392156862745098 - nodes in this community are weakly interconnected._
-- **Why does `ChartConfig` connect `chart.tsx` to `Dashboard.tsx`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
-- **Should `Brand system anatomy` be split into smaller, more focused modules?**
-  _Cohesion score 0.05030643513789581 - nodes in this community are weakly interconnected._
-- **Should `09 Multi-product clarity and multi-brand systems` be split into smaller, more focused modules?**
-  _Cohesion score 0.05441400304414003 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08571428571428572 - nodes in this community are weakly interconnected._
+- **Should `08 Defence competitors and brand exemplars (AID Defence)` be split into smaller, more focused modules?**
+  _Cohesion score 0.11174242424242424 - nodes in this community are weakly interconnected._
+- **Should `design-system/src/App.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.08902691511387163 - nodes in this community are weakly interconnected._
+- **Should `Modern brands, logo and fonts` be split into smaller, more focused modules?**
+  _Cohesion score 0.09146341463414634 - nodes in this community are weakly interconnected._
+- **Should `IoT competitors` be split into smaller, more focused modules?**
+  _Cohesion score 0.08907563025210084 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

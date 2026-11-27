@@ -96,7 +96,7 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
             <CardTitle role="heading" aria-level={2}>Live map</CardTitle>
             <CardDescription>Active journeys. Select one for details. Base map: {provider === 'ola' ? 'Ola Maps' : 'Google Maps'} in production; this preview uses a bundled offline map with the same overlays.</CardDescription>
             <CardAction className="flex items-center gap-2">
-              <ToggleGroup type="single" size="sm" variant="outline" value={provider} onValueChange={(v) => v && setProvider(v as 'ola' | 'google')} aria-label="Base map provider">
+              <ToggleGroup className="hidden sm:flex" type="single" size="sm" variant="outline" value={provider} onValueChange={(v) => v && setProvider(v as 'ola' | 'google')} aria-label="Base map provider">
                 <ToggleGroupItem value="ola">Ola Maps</ToggleGroupItem><ToggleGroupItem value="google">Google Maps</ToggleGroupItem>
               </ToggleGroup>
               <Button variant="outline" size="sm" asChild><a href="#/map" aria-label="Open the full map"><Icon name="fullscreen" /></a></Button>
@@ -114,6 +114,26 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
           <CardDescription>Worst first. Dots are checkpoints; the disc is the lead vehicle. Spread is the distance from first to last vehicle.</CardDescription>
         </CardHeader>
         <CardContent className="px-0">
+          {/* Phones: one card per journey instead of a wide table. */}
+          <ul className="flex flex-col divide-y md:hidden">
+            {worst.map((j) => {
+              const vs = vehicles.filter((v) => v.journeyId === j.id); const lead = Math.max(...vs.map((v) => v.progress)); const s = stateOf(j);
+              const delay = minutes((j.etaHour ?? j.arriveHour) - j.arriveHour);
+              return (
+                <li key={j.id}>
+                  <button type="button" onClick={() => select(j.id)} className="flex w-full flex-col gap-3 px-6 py-4 text-left outline-none focus-visible:bg-accent">
+                    <span className="flex items-start justify-between gap-3">
+                      <span><span className="block font-medium">{j.from} → {j.to}</span><span className="block text-xs text-muted-foreground"><span className="font-data">{j.id}</span> · {vs.length} vehicles</span></span>
+                      <StateBadge tone={STATE[s].tone} icon={STATE[s].icon}>{STATE[s].word}</StateBadge>
+                    </span>
+                    <MilestoneTrack stops={j.checkpoints.map((c) => ({ label: c.name, at: c.at, kind: c.kind }))} progress={lead} tone={TRACK_TONE[s]} />
+                    <span className="flex justify-between text-xs text-muted-foreground"><span>Arrival <span className="font-data text-foreground">{hhmm(j.etaHour ?? j.arriveHour)}</span>{delay > 2 ? `, ${delay} min late` : ', on time'}</span><Icon name="next" /></span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden md:block">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -153,6 +173,7 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
               })}
             </TableBody>
           </Table>
+          </div>
         </CardContent>
       </Card>
 
@@ -165,10 +186,24 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
             <CardAction><Button variant="outline" size="sm" asChild><a href="#/schedule">Week view</a></Button></CardAction>
           </CardHeader>
           <CardContent>
+            {/* Phones: a list; a 24-hour axis does not fit. */}
+            <ul className="flex flex-col divide-y sm:hidden">
+              {[...journeys].sort((a, b) => a.departHour - b.departHour).map((j) => {
+                const st = SCHED_STATE[stateOf(j)]; const tone = ({ active: 'ok', late: 'warn', halted: 'danger', planned: 'idle', done: 'idle' } as const)[st];
+                return (
+                  <li key={j.id}><button type="button" onClick={() => select(j.id)} className="flex w-full items-center justify-between gap-3 py-3 text-left">
+                    <span><span className="block text-sm font-medium">{j.from} → {j.to}</span><span className="block font-data text-xs text-muted-foreground">{hhmm(j.departHour)}–{hhmm(j.etaHour ?? j.arriveHour)}</span></span>
+                    <StateBadge tone={tone}>{({ active: 'On plan', late: 'Late', halted: 'Halted', planned: 'Planned', done: 'Completed' } as const)[st]}</StateBadge>
+                  </button></li>
+                );
+              })}
+            </ul>
+            <div className="hidden sm:block">
             <ScheduleTimeline now={nowH} from={Math.floor(nowH) - 10} to={Math.floor(nowH) + 14} selected={selected} onSelect={select}
               rows={[...journeys].sort((a, b) => a.departHour - b.departHour).map((j) => ({ id: j.id, label: `${j.from} → ${j.to}`, sublabel: j.id, start: j.departHour, end: j.etaHour ?? j.arriveHour,
                 state: SCHED_STATE[stateOf(j)] }))} />
-            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            </div>
+            <ul className="mt-4 hidden flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground sm:flex">
               <li className="inline-flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-sm border border-ok/40 bg-ok-soft" />On plan</li>
               <li className="inline-flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-sm border border-warn/50 bg-warn-soft" />Late</li>
               <li className="inline-flex items-center gap-1.5"><span className="h-2.5 w-5 rounded-sm border border-danger/40 bg-danger-soft" />Halted</li>
@@ -260,7 +295,7 @@ function AlertsCard({ alerts, sound, setSound, onAcknowledge, onUndo, onSelect, 
         <CardDescription>Acknowledge tells the team you have it.</CardDescription>
         <CardAction>
           <label className="flex min-h-8 cursor-pointer items-center gap-2 text-sm text-muted-foreground">
-            <Icon name={sound ? 'alarmOn' : 'alarmOff'} />Sound<Switch className="h-6 w-10 [&_[data-slot=switch-thumb]]:size-5" checked={sound} onCheckedChange={setSound} aria-label="Alarm sound" />
+            <Icon name={sound ? 'alarmOn' : 'alarmOff'} /><span className="sr-only sm:not-sr-only">Sound</span><Switch className="h-6 w-10 [&_[data-slot=switch-thumb]]:size-5" checked={sound} onCheckedChange={setSound} aria-label="Alarm sound" />
           </label>
         </CardAction>
       </CardHeader>
@@ -328,10 +363,10 @@ function JourneySheet({ journey: j, vehicles, open, onOpenChange, alerts, onClos
               <TabsContent value="vehicles">
                 <ul className="flex flex-col divide-y rounded-lg border">
                   {vs.map((v) => (
-                    <li key={v.id} className="flex items-center gap-3 p-3">
-                      <Illustration name={v.kind === 'tanker' ? 'tanker' : 'truck'} className="h-7 w-11 shrink-0" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium">{v.callSign} <span className="text-xs font-normal text-muted-foreground">· {v.kind}</span></p>
+                    <li key={v.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3">
+                      <Illustration name={v.kind === 'tanker' ? 'tanker' : 'truck'} className="hidden h-7 w-11 shrink-0 sm:block" />
+                      <div className="min-w-[9rem] flex-1">
+                        <p className="text-sm font-medium whitespace-nowrap">{v.callSign} <span className="text-xs font-normal text-muted-foreground">· {v.kind}</span></p>
                         <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
                           <span className="font-data">{v.speedKmh} km/h</span>
                           <span className="inline-flex items-center gap-1"><Icon name={LINK[v.link].icon} className="size-3.5" />{LINK[v.link].word}</span>
@@ -342,7 +377,7 @@ function JourneySheet({ journey: j, vehicles, open, onOpenChange, alerts, onClos
                         <span className="flex justify-between text-xs"><span className="text-muted-foreground">Fuel</span><span className={`font-data ${(v.fuelPct ?? 100) < 25 ? 'font-semibold text-danger-foreground' : ''}`}>{v.fuelPct}%</span></span>
                         <Progress value={v.fuelPct} aria-label={`Fuel ${v.callSign}`} className="h-1.5" />
                       </div>
-                      <Freshness seconds={v.ageS} interval={interval(v)} className="w-28 justify-end" />
+                      <Freshness seconds={v.ageS} interval={interval(v)} className="w-full sm:w-28 sm:justify-end" />
                     </li>
                   ))}
                 </ul>

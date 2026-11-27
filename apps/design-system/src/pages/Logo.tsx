@@ -115,9 +115,9 @@ export function Logo({ brand }: { brand: AidBrand }) {
       </Section>
 
       <Section id="in-use" title="In use" why={`Where the ${name(brand)} logo appears, and in which version. One logo per surface; the most important placement wins.`}>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2">
           <Mock label="Website header: horizontal lockup, 28–32 px high, left aligned">
-            <div className="flex items-center gap-6 border-b px-5 py-4"><AidLockup brand={brand} height={28} /><span className="ml-auto hidden gap-4 text-sm text-muted-foreground sm:flex"><span>Products</span><span>Solutions</span><span>Company</span></span><span className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">{brand === 'aid-defence' ? 'Request a briefing' : 'Tell us the problem'}</span></div>
+            <div className="flex items-center gap-6 border-b px-5 py-4"><AidLockup brand={brand} height={28} /><span className="ml-auto hidden gap-4 text-sm text-muted-foreground 2xl:flex"><span>Products</span><span>Solutions</span><span>Company</span></span><span className="ml-auto rounded-md bg-primary px-3 py-1.5 text-sm whitespace-nowrap text-primary-foreground">{brand === 'aid-defence' ? 'Request a briefing' : 'Tell us the problem'}</span></div>
             <div className="h-24 bg-background" />
           </Mock>
           <Mock label="Product sidebar: mark in a 32 px tile, product name beside it. The logo sits once, quietly, at the top.">

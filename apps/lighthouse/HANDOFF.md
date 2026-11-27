@@ -44,7 +44,9 @@ import { Card, CardHeader, CardTitle, CardContent, StateBadge, MilestoneTrack } 
    the map has a text equivalent (the journeys table).
 6. **Offline:** no runtime CDN; fonts bundled; map tiles self-hosted (production: MapLibre + PMTiles + Survey of India
    boundaries). The concept's basemap is cut from Natural Earth (public domain) and bundled.
-7. **Missing component?** Add it to `@aid/ui-react` on shadcn's rules (`data-slot`, `cn`, `cva`, theme variables), not
+7. **Responsive at every width** (360 to 1920 px+): no horizontal page scroll; wide tables and timelines switch to
+   cards or lists on phones; the sidebar collapses to icons below 1280 px. Test 360, 390, 768, 1024, 1280, 1440, 1920.
+8. **Missing component?** Add it to `@aid/ui-react` on shadcn's rules (`data-slot`, `cn`, `cva`, theme variables), not
    to the app.
 
 ## Data contracts

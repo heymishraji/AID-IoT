@@ -131,7 +131,7 @@ export function MilestoneTrack({ stops, progress, tone = 'brand', labels = 'ends
   const next = stops.find((s) => s.at > p);
   const passed = stops.filter((s) => s.at <= p).length;
   // Hide the next-checkpoint label when it would collide with an end label.
-  const nearEnd = (s: Milestone) => labels === 'ends' && s !== stops[0] && s !== stops[stops.length - 1] && (s.at < 0.14 || s.at > 0.86);
+  const nearEnd = (s: Milestone) => labels === 'ends' && s !== stops[0] && s !== stops[stops.length - 1] && (s.at < 0.2 || s.at > 0.8);
   return (
     <div data-slot="milestone-track" className={cn('relative w-full', labels !== 'none' ? 'pb-5' : '', className)}>
       <span className="sr-only">{`${passed} of ${stops.length} checkpoints passed${next ? `, next ${next.label}` : ', arrived'}.`}</span>
