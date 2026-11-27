@@ -4,69 +4,69 @@
     "color": {
       "primary": {
         "base": {
-          "$value": "{palette.placeholder-deep-blue.700}",
-          "$description": "Primary brand colour on light surfaces (actions, links)."
+          "$value": "{palette.glacier.700}",
+          "$description": "Glacier 700: actions and links on light surfaces."
         },
         "hover": {
-          "$value": "{palette.placeholder-deep-blue.800}"
+          "$value": "{palette.glacier.800}"
         },
         "subtle": {
-          "$value": "{palette.placeholder-deep-blue.100}",
-          "$description": "Tinted brand surface."
+          "$value": "{palette.glacier.100}",
+          "$description": "Tinted glacier surface (selected rows, brand band)."
         },
         "on": {
-          "$value": "{color.neutral.0}",
+          "$value": "{palette.graphite.0}",
           "$description": "Text/icon on primary.base."
         }
       },
       "primary-dark": {
         "base": {
-          "$value": "{palette.placeholder-deep-blue.300}",
-          "$description": "Primary brand colour on dark surfaces."
+          "$value": "{palette.glacier.300}",
+          "$description": "Glacier 300: actions and links on dark surfaces."
         },
         "hover": {
-          "$value": "{palette.placeholder-deep-blue.100}"
+          "$value": "{palette.glacier.200}"
         },
         "subtle": {
-          "$value": "{palette.placeholder-deep-blue.900}"
+          "$value": "{palette.glacier.900}"
         },
         "on": {
-          "$value": "{color.neutral.1000}"
+          "$value": "{palette.graphite.1000}"
         }
       },
       "accent": {
         "base": {
-          "$value": "{palette.placeholder-sand.700}",
-          "$description": "Secondary brand colour: highlights and illustration, used sparingly."
+          "$value": "{palette.glacier.800}",
+          "$description": "Deep glacier: rare emphasis, illustration. Never status."
         },
         "on": {
-          "$value": "{color.neutral.0}"
+          "$value": "{palette.graphite.0}"
         },
         "dark": {
-          "$value": "{palette.placeholder-sand.300}"
+          "$value": "{palette.glacier.200}"
         },
         "on-dark": {
-          "$value": "{color.neutral.1000}"
+          "$value": "{palette.graphite.1000}"
         }
       },
       "data-viz": {
         "1": {
-          "$value": "{palette.placeholder-deep-blue.500}"
+          "$value": "{palette.glacier.500}"
         },
         "2": {
-          "$value": "{palette.placeholder-sand.500}"
+          "$value": "{palette.graphite.500}"
         },
         "3": {
-          "$value": "{palette.placeholder-deep-blue.300}"
+          "$value": "{palette.glacier.300}"
         },
         "4": {
-          "$value": "{palette.placeholder-sand.300}"
+          "$value": "{palette.glacier.800}"
         },
         "5": {
-          "$value": "{palette.placeholder-deep-blue.700}"
+          "$value": "{palette.graphite.300}"
         },
         "6": {
-          "$value": "{palette.placeholder-sand.700}"
+          "$value": "{palette.glacier.200}"
         }
       }
     },
@@ -75,6 +75,61 @@
         "$type": "fontFamily",
         "$value": "{font.family.sans}",
         "$description": "Optional per-brand accent face (display only). Defaults to the shared family."
+      }
+    },
+    "neutral": {
+      "$description": "Brand neutral scale: the greys every light and dark surface, border and text role uses. Defaults to the core neutrals; a brand may tint them (AID Defence: graphite). Night mode ignores it.",
+      "0": {
+        "$type": "color",
+        "$value": "{palette.graphite.0}"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "{palette.graphite.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{palette.graphite.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{palette.graphite.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{palette.graphite.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{palette.graphite.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{palette.graphite.500}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{palette.graphite.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{palette.graphite.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{palette.graphite.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{palette.graphite.900}"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{palette.graphite.950}"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "{palette.graphite.1000}"
       }
     }
   }

@@ -2,7 +2,10 @@
   "id": "aid-defence",
   "name": "AID Defence",
   "role": "brand",
-  "status": "draft",
-  "modules": ["symbology", "classification"],
-  "description": "Specialised defence products (NAVIC CMS, Lighthouse, ADS). Voice: mature, clear, discreet. No visual decisions yet; all values are placeholders."
+  "status": "palette-decided",
+  "modules": [
+    "symbology",
+    "classification"
+  ],
+  "description": "Specialised defence products (NAVIC CMS, Lighthouse). Voice: mature, clear, discreet. Palette decided 2026-11-27: Graphite & Glacier (graphite neutrals, glacier actions). Logo still the current mark."
 }

@@ -3,16 +3,16 @@
   "color": {
     "text": {
       "primary": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "secondary": {
-        "$value": "{color.neutral.700}"
+        "$value": "{brand.neutral.700}"
       },
       "muted": {
-        "$value": "{color.neutral.600}"
+        "$value": "{brand.neutral.600}"
       },
       "inverse": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "link": {
         "$value": "{brand.color.primary.base}"
@@ -21,11 +21,11 @@
         "$value": "{brand.color.primary.on}"
       },
       "placeholder": {
-        "$value": "{color.neutral.600}",
+        "$value": "{brand.neutral.600}",
         "$description": "Placeholder text in empty fields (≥4.5:1 on fields)."
       },
       "disabled": {
-        "$value": "{color.neutral.500}",
+        "$value": "{brand.neutral.500}",
         "$description": "Disabled control label or value. Exempt from contrast rules; keep it legible."
       },
       "link-hover": {
@@ -35,25 +35,25 @@
     },
     "surface": {
       "canvas": {
-        "$value": "{color.neutral.50}"
+        "$value": "{brand.neutral.50}"
       },
       "default": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "raised": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "sunken": {
-        "$value": "{color.neutral.100}"
+        "$value": "{brand.neutral.100}"
       },
       "inverse": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "brand": {
         "$value": "{brand.color.primary.subtle}"
       },
       "disabled": {
-        "$value": "{color.neutral.100}",
+        "$value": "{brand.neutral.100}",
         "$description": "Disabled control fill."
       },
       "selected": {
@@ -63,16 +63,16 @@
     },
     "border": {
       "subtle": {
-        "$value": "{color.neutral.100}"
+        "$value": "{brand.neutral.100}"
       },
       "default": {
-        "$value": "{color.neutral.200}"
+        "$value": "{brand.neutral.200}"
       },
       "strong": {
-        "$value": "{color.neutral.500}"
+        "$value": "{brand.neutral.500}"
       },
       "disabled": {
-        "$value": "{color.neutral.200}",
+        "$value": "{brand.neutral.200}",
         "$description": "Disabled control boundary."
       },
       "selected": {
@@ -94,16 +94,16 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.neutral.0}"
+          "$value": "{brand.neutral.0}"
         },
         "bg-hover": {
-          "$value": "{color.neutral.100}"
+          "$value": "{brand.neutral.100}"
         },
         "fg": {
-          "$value": "{color.neutral.900}"
+          "$value": "{brand.neutral.900}"
         },
         "border": {
-          "$value": "{color.neutral.500}"
+          "$value": "{brand.neutral.500}"
         }
       },
       "accent": {
@@ -183,7 +183,7 @@
         }
       },
       "neutral": {
-        "$value": "{color.neutral.400}"
+        "$value": "{brand.neutral.400}"
       }
     }
   }

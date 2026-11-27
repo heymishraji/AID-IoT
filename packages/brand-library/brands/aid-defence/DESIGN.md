@@ -3,17 +3,17 @@
 # edit brands/<id>/tokens/*.tokens.json or core/tokens/ and rebuild. PLACEHOLDER values.
 version: alpha
 name: "AID Defence"
-description: "DRAFT. Specialised defence products (NAVIC CMS, Lighthouse, ADS). Voice: mature, clear, discreet. No visual decisions yet; all values are placeholders."
+description: "DRAFT. Specialised defence products (NAVIC CMS, Lighthouse). Voice: mature, clear, discreet. Palette decided 2026-11-27: Graphite & Glacier (graphite neutrals, glacier actions). Logo still the current mark."
 colors:
-  primary: "#233a63"
-  on-primary: "#ffffff"
-  primary-subtle: "#dfe6f2"
-  accent: "#7a6939"
-  canvas: "#f5f6f7"
-  surface: "#ffffff"
-  on-surface: "#1b1f23"
-  text-secondary: "#434950"
-  border: "#dcdfe3"
+  primary: "#1f5f6c"
+  on-primary: "#fdfdfd"
+  primary-subtle: "#daf4fa"
+  accent: "#0d4753"
+  canvas: "#f4f7fb"
+  surface: "#fdfdfd"
+  on-surface: "#202225"
+  text-secondary: "#484a4e"
+  border: "#dfe1e5"
   danger: "#a8261b"
 typography:
   display:

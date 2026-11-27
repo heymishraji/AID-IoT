@@ -79,6 +79,61 @@
         ],
         "$description": "Optional per-brand accent face (display only). Defaults to the shared family."
       }
+    },
+    "neutral": {
+      "$description": "Brand neutral scale: the greys every light and dark surface, border and text role uses. Defaults to the core neutrals; a brand may tint them. Night mode ignores it.",
+      "0": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "{color.neutral.50}"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.neutral.100}"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.neutral.200}"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.neutral.300}"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.neutral.400}"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.neutral.500}"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.neutral.600}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.neutral.700}"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.neutral.800}"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.neutral.900}"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.neutral.950}"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}"
+      }
     }
   }
 }
