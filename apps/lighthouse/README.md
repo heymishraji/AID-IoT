@@ -1,16 +1,20 @@
 # Lighthouse (AID Defence) · platform UI
 
-v1 concept of the operations dashboard on the AID design system, with sample data. Four parts, one app:
+Concept v0.2 of the Lighthouse dashboard on the AID design system (shadcn/ui themed with AID tokens), light mode,
+sample data. One app, with the review material beside the product:
 
 | Place | What |
 |---|---|
-| Operations (`#/`) | The redesigned dashboard: situation line, picture (map), alert queue, convoy lines, convoy detail |
-| UX audit (`#/audit`) | Impeccable critique of the current staging dashboard and how v1 answers each finding |
-| Design system (`#/system`) | Principles, live colour roles per mode, type, components and states, icons, symbols |
-| Developer handoff (`#/handoff`) | Data flow (devices → AWS IoT Core → SQS → Java → MongoDB → app), usage, contracts, rules |
+| Dashboard (`#/`) | Verdict line, four question cards, live map + alerts, active journeys, schedule, needs attention, journey panel |
+| UX brief (`#/brief`) | Why each element was kept, changed or removed, per persona (renders `docs/studies/lighthouse-dashboard/UX-BRIEF.md`) |
+| Reference research (`#/research`) | Heuristic evaluation of reference products and the component inventory (research 12) |
+| Audit of current app (`#/audit`) | Impeccable critique of the current staging dashboard (13/40) |
+| Illustration styles (`#/illustrations`) | Four candidate languages on the same scenes, and the working set |
+| Design system (`#/system`) | shadcn components, AID patterns, theme roles, icons |
+| Developer handoff (`#/handoff`) | `HANDOFF.md`: data flow, packages, rules, contracts |
 
-Stack: React 18 + TypeScript + Vite. Design system: `@aid/brand-library` (tokens, CSS) and `@aid/ui-react`.
-Icons: Tabler (MIT) + AID glyphs. Tactical symbols: milsymbol (MIT). No runtime CDN.
+Stack: React 18 + TypeScript + Vite + Tailwind v4. Design system: `@aid/brand-library` (tokens) and `@aid/ui-react`
+(shadcn/ui + AID patterns). Map: MapLibre GL with a bundled Natural Earth basemap. Icons: Tabler. No runtime CDN.
 
 ## Run
 From the repo root (npm workspaces):
@@ -30,5 +34,6 @@ npm run dev
 4. Every push to the connected branch redeploys; pull requests get preview links.
 
 ## What is concept, not product
-The map is an SVG of an invented sector (production: MapLibre GL + self-hosted tiles); data is a simulated live
-feed; places other than Operations are placeholders that list their planned contents.
+Data is a simulated live feed on real civilian roads; the basemap is a bundled Natural Earth extract (production:
+Ola Maps or Google Maps, chosen by the user, or self-hosted tiles offline); places other than the dashboard are
+placeholders.

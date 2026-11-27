@@ -1,103 +1,81 @@
 /**
- * Lighthouse data contracts (v0.1, proposal for the back-end team).
- * These are the shapes the UI reads. The Java back end owns them: mirror each as a DTO, store in MongoDB
- * (collection noted per type), and push changes to the UI over WebSocket or SSE. Telemetry arrives from
- * devices through AWS IoT Core (MQTT) and is queued on SQS before the back end processes it.
- * All times are ISO 8601 UTC strings on the wire; the UI shows IST and Zulu. Distances in km, speeds in km/h.
+ * Lighthouse data contracts (v0.2, proposal for the back-end team).
+ * Shapes the UI reads. The Java back end owns them: mirror each as a DTO, store in MongoDB (collection noted), and
+ * push changes to the UI over WebSocket or SSE. Device telemetry arrives through AWS IoT Core (MQTT) and Amazon SQS.
+ * Wire format: ISO 8601 UTC times, WGS84 [longitude, latitude], km, km/h, litres, percent.
  */
 
 export type Iso = string;
+export type LngLat = [number, number];
 
-/** Severity: the protected six-level status model shared by every AID product. */
-export type Level = 'off' | 'standby' | 'normal' | 'caution' | 'serious' | 'critical';
+/** How a device's last message arrived. */
+export type Link = 'cellular' | 'lora' | 'satcom' | 'none';
 
-/** How a device's last report reached us. */
-export type Bearer = 'cellular' | 'lora' | 'satcom' | 'none';
-
-/** Collection `devices`. One physical unit. Position fix, link and power are separate facts. */
+/** Collection `devices`. Position fix, link and power are separate facts. */
 export interface Device {
-  id: string;                        // e.g. "NVT-0417"
-  kind: 'vehicleTracker' | 'obd' | 'pttHandheld' | 'beltPager' | 'satcomUnit';
-  vehicleId?: string;                // fitted to a vehicle, or
-  personId?: string;                 // carried by a person (belt pager, PTT)
-  firmware: string;
-  reportIntervalS: number;           // expected interval; freshness is judged against it
-  lastSeen: Iso;                     // last message of any kind (presence)
-  lastFix?: Iso;                     // last valid NavIC/GNSS position
-  bearer: Bearer;                    // how the last message arrived
+  id: string;                         // "NVT-0412"
+  kind: 'tracker' | 'obd' | 'ptt' | 'pager' | 'satcom';
+  vehicleId?: string;
+  reportIntervalS: number;            // expected interval; freshness is judged against it
+  lastSeenS: number;                  // seconds since the last message (computed at send time)
+  link: Link;
   batteryPct?: number;
-  signal?: 0 | 1 | 2 | 3 | 4;
 }
 
-/** Collection `vehicles`. */
+/** Collection `vehicles` (latest derived state written by the back end). */
 export interface Vehicle {
   id: string;
-  callSign: string;                  // "C17-03": what operators say on the radio
-  registration: string;
-  sidc: string;                      // tactical symbol code (MIL-STD-2525 / APP-6)
-  convoyId?: string;
-  deviceIds: string[];
-  // Latest derived state (written by the back end from telemetry):
-  routeKm: number;                   // distance along the planned route
+  callSign: string;                   // "Alpha 3": what operators say on the radio
+  kind: 'truck' | 'tanker' | 'utility' | 'recovery';
+  journeyId?: string;
+  progress: number;                   // 0–1 along the journey's route
   speedKmh: number;
-  headingDeg: number;
-  fuelPct?: number;
-  ageS: number;                      // seconds since last fix, computed server-side at send time
-  bearer: Bearer;
-  halted?: { sinceMin: number; planned: boolean };
+  fuelPct?: number;                   // from OBD; absent when no OBD unit
+  ageS: number;                       // seconds since the last position
+  link: Link;
+  devices: Device[];
+  haltedMin?: number;                 // stationary for this long, away from a planned halt
 }
 
-/** A planned stop or checkpoint on a route. */
-export interface Halt {
-  id: string;
-  name: string;                      // "CP-3 Tawi bridge"
-  km: number;
-  kind: 'checkpoint' | 'halt' | 'handover';
-  plannedMin?: number;
-}
+export interface Checkpoint { name: string; at: number; kind: 'start' | 'checkpoint' | 'halt' | 'end' }
 
-/** Collection `routes`. The planned route; geometry is a GeoJSON LineString in production. */
-export interface Route {
-  id: string;
-  name: string;
+/** Collection `journeys` (a planned movement of vehicles along a route). */
+export interface Journey {
+  id: string;                         // "J-1024"
   from: string;
   to: string;
+  path: LngLat[];                     // GeoJSON LineString coordinates in production
   lengthKm: number;
-  corridorM: number;                 // allowed deviation either side of the route
-  halts: Halt[];
-  /** Concept only: points in map units (production: GeoJSON coordinates, EPSG:4326). */
-  path: [number, number][];
-}
-
-/** Collection `convoys` (today's "journey"). */
-export interface Convoy {
-  id: string;
-  callSign: string;                  // "C-17"
-  status: 'planned' | 'moving' | 'halted' | 'arrived';
-  level: Level;                      // worst open condition
-  routeId: string;
-  vehicleIds: string[];
+  checkpoints: Checkpoint[];
+  status: 'planned' | 'moving' | 'halted' | 'completed';
+  departHour: number;                 // today, decimal hours IST (concept); ISO times in production
+  arriveHour: number;                 // planned arrival
+  etaHour?: number;                   // current estimate
   commander: string;
-  departure: Iso;
-  eta?: Iso;
-  delayMin?: number;
-  maxGapKm: number;                  // limit for spacing between consecutive vehicles
+  vehicleIds: string[];
+  maxSpreadKm: number;                // allowed distance between first and last vehicle
 }
 
-/** Collection `alerts`. Raised by back-end rules. Acknowledge and clear are separate, both audited. */
+/** Collection `alerts`. Raised by back-end rules. Acknowledge and clear are separate; both are audited. */
 export interface Alert {
   id: string;
-  level: Level;
-  kind: 'unplannedHalt' | 'positionLost' | 'gap' | 'staleFix' | 'overspeed' | 'corridor' | 'geofence' | 'sos' | 'lowBattery';
-  convoyId: string;
+  level: 'critical' | 'warning' | 'info';
+  kind: 'unplannedHalt' | 'noSignal' | 'late' | 'spread' | 'overspeed' | 'offRoute' | 'lowFuel' | 'lowBattery' | 'engineFault' | 'sos';
+  journeyId?: string;
   vehicleId?: string;
-  title: string;                     // plain sentence: what happened
-  where?: string;                    // "km 77, 3 km north of CP-4"
-  raisedAt: Iso;
-  count: number;                     // repeats escalate one alert instead of adding rows
-  acknowledged?: { by: string; at: Iso; note?: string };
-  clearedAt?: Iso;
+  title: string;
+  where?: string;
+  minutesAgo: number;
+  repeats: number;
+  acknowledgedBy?: string;
 }
 
-/** Link health for the status bar. */
-export interface LinkSummary { bearer: Exclude<Bearer, 'none'>; up: number; total: number }
+/** A thing to fix that is not urgent: maintenance and device health. */
+export interface Attention {
+  id: string;
+  icon: 'fuel' | 'battery' | 'engine' | 'broadcastOff' | 'sim';
+  tone: 'warn' | 'danger';
+  title: string;
+  detail: string;
+  journeyId?: string;
+}

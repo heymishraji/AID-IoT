@@ -47,9 +47,9 @@ td.rej{color:var(--muted)}
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>16</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>19</b></div>
       <div class="count lead"><span class="label">Waiting on leadership</span><b>8</b></div>
-      <div class="count done"><span class="label">Decided</span><b>47</b></div>
+      <div class="count done"><span class="label">Decided</span><b>53</b></div>
     </div>
   </header>
 
@@ -166,11 +166,38 @@ td.rej{color:var(--muted)}
       </article>
       <article class="card">
         <span class="area">Lighthouse</span>
-        <h3>Approve the v1 dashboard direction: map-led picture, alert queue with acknowledge, convoy lines (route strip + order of march) as the roster, chrome shell, rail grouped by job?</h3>
+        <h3>Approve the v0.2 dashboard (verdict line, four question cards, live map + alerts, active journeys with milestone tracks, schedule timeline, needs attention, journey side panel)?</h3>
         <dl>
-          <dt>Recommendation</dt><dd>Approve, then build Convoys and Alerts places next</dd>
+          <dt>Recommendation</dt><dd>Review together in the working session</dd>
           <dt>Decides</dt><dd>Brand owner, then CEO</dd>
-          <dt>Evidence</dt><dd><code>apps/lighthouse (Operations), docs/studies/lighthouse-dashboard/AUDIT.md</code></dd>
+          <dt>Evidence</dt><dd><code>docs/studies/lighthouse-dashboard/UX-BRIEF.md, apps/lighthouse</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Illustration</span>
+        <h3>Which illustration language: A line + tint, B signal schematic, C technical isometric, D soft duotone?</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>A for objects + B for states and connections (one language, two registers)</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>docs/research/14-illustration-styles.md, app › Illustration styles</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Maps</span>
+        <h3>Ola Maps and Google Maps as user-selectable base maps: which overlay elements and styling to standardise across both</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>See research 15; one overlay design rendered by each provider</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>docs/research/15-map-providers.md</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Lighthouse</span>
+        <h3>Target browsers on deployed workstations (Tailwind v4 needs Chrome 111+, Safari 16.4+, Firefox 128+)</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Confirm before release; the only finding that could rule out the stack</dd>
+          <dt>Decides</dt><dd>Customer</dd>
+          <dt>Evidence</dt><dd><code>docs/research/13-design-system-choice.md</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -284,6 +311,12 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-27</td><td>Concept map uses MapLibre with a basemap cut from Natural Earth (public domain), bundled, without national borders</td><td>works offline and inside the review artifact; no third-party tiles</td><td class="rej">drawing India's boundary from Natural Earth rejected (Survey of India compliance)</td></tr>
+        <tr><td class="date">2026-11-27</td><td>&quot;Journey&quot; stays the operator's term (it is the current app's); the dashboard leads with active journeys, not device counters</td><td>the people at the screen think in movements; &quot;Ping&quot; and fixed speed thresholds removed</td><td class="rej">keeping the old card set rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>shadcn components use Tabler icons (one icon set); touch screens get 44 px targets through a pointer: coarse rule while mouse users keep shadcn sizes</td><td>keeps shadcn source unedited and upgradable</td><td class="rej">editing every component's sizes rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Product UI is built on shadcn/ui (Radix primitives, Tailwind v4), themed from the brand library through a CSS-variable bridge (packages/ui-react/src/styles/theme.css); missing components are AID patterns on shadcn's rules</td><td>the system AI coding tools know best, source we own, deepest theming, works offline</td><td class="rej">HeroUI, Mantine (React 19 only), Tremor (stale), MUI/Ant (fight Tailwind) and our own v0.1 component CSS rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Supersedes the v0.1 concept: the dashboard is rebuilt from a UX brief that questions every element of the current app against five personas (duty officer, movement planner, senior officer, administrator, convoy commander)</td><td>the owner found v0.1 generic and not grounded in the product's job</td><td class="rej">iterating on v0.1 rejected</td></tr>
+        <tr><td class="date">2026-11-27</td><td>Lighthouse release 1 is light mode only; dark and night stay in the tokens for later</td><td>the owner judged the v0.1 concept's dark chrome and mode switch as noise</td><td class="rej">shipping three modes from the start rejected</td></tr>
         <tr><td class="date">2026-11-27</td><td>UX audit of the current Lighthouse dashboard (Impeccable critique, design review + pixel measurement): 13/40, three P0s (map not an operational picture, no night mode or classification, invisible system status)</td><td>the owner asked for an audit before the redesign</td><td class="rej">detector-only audit not possible from screenshots</td></tr>
         <tr><td class="date">2026-11-27</td><td>Repo becomes an npm workspaces monorepo: packages/brand-library, packages/ui-react (new), apps/lighthouse (new, deployed on Vercel with Root Directory apps/lighthouse)</td><td>the owner wants a living link that doubles as the developer handoff</td><td class="rej">a separate repo per app rejected for now because the design system and the app change together</td></tr>
         <tr><td class="date">2026-11-27</td><td>Icon library: Tabler Icons (MIT, 5,509 outline icons, tree-shaken React package) as the single interface set, used by meaning through one Icon component; AID glyphs for our hardware on Tabler's grid; milsymbol (MIT) for every tactical unit</td><td>widest IoT and defence coverage, works offline</td><td class="rej">Lucide (2,437, no tank, SOS or GPS), Phosphor (1,512, no satellite, radar or server), Material Symbols (Google look) and Remix (non-free licence since 2026) rejected</td></tr>

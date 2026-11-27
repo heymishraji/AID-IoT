@@ -1,36 +1,31 @@
 # @aid/ui-react
 
-React + TypeScript components for AID product UI, styled entirely by the AID brand library. Version 0.1.0 (first
-cut, built with the Lighthouse v1 concept). Internal.
+AID product UI for React + TypeScript, version 0.2.0. Base: **shadcn/ui** (Radix primitives, Tailwind v4), the design
+system AI coding tools know best, themed from the AID brand library. Internal.
 
 ## Use it
-```tsx
-// Load the design system once, in this order:
-import '@aid/brand-library/core/fonts/fonts.css';                 // self-hosted Archivo + Atkinson Hyperlegible Next
-import '@aid/brand-library/dist/aid-defence/css/tokens.css';      // one brand, every mode and density
-import '@aid/brand-library/core/components/components.css';
-import '@aid/brand-library/core/components/app.css';
-import { ThemeProvider } from '@aid/ui-react';
-
-<ThemeProvider brand="aid-defence" defaultMode="dark" storageKey="lighthouse-theme"><App /></ThemeProvider>
+```css
+/* app CSS */
+@import "tailwindcss";
+@import "@aid/ui-react/theme.css";          /* shadcn variables ← AID tokens, state colours, font-data utility */
+@source "../../../packages/ui-react/src";   /* let Tailwind see the package's classes */
 ```
-Another brand: `brand="aid-iot"` and `dist/aid-iot/css/tokens.css`. Nothing else changes.
+```tsx
+// main.tsx: tokens first (one brand), then the CSS above
+import '@aid/brand-library/core/fonts/fonts.css';
+import '@aid/brand-library/dist/aid-defence/css/tokens.css';
+import './index.css';
+```
+Set `<html data-brand="aid-defence" data-mode="light">`. Another brand: its `tokens.css` and `data-brand`.
 
 ## What is in it
-| Export | For |
-|---|---|
-| `ThemeProvider`, `useTheme`, `readToken` | Brand, mode (`auto`, `light`, `dark`, `night`) and density on `<html>`; read token values for canvas code |
-| `Icon`, `icons`, `IconName`, `aidGlyphs` | The icon vocabulary by meaning: Tabler Icons (MIT) plus AID glyphs for our hardware |
-| `AppShell`, `Rail`, `RailGroup`, `RailLink`, `AppBar`, `AppBarItem` | The application frame |
-| `Panel`, `KeyValue`, `Kpi`, `Progress`, `Legend`, `EmptyState`, `Skeleton`, `Data` | Content and data display |
-| `Button`, `IconButton`, `Switch`, `ToggleGroup`, `Tabs` | Controls (keyboard patterns included) |
-| `StatusPill`, `Badge`, `FreshnessText`, `Banner`, `ClassificationBar`, `AlertItem` | State and feedback |
-| `UnitSymbol`, `symbolSvg`, `symbolDataUri` | Tactical symbols (milsymbol), coloured by the current mode |
-| `formatAge`, `freshnessOf`, `formatClock`, `formatQty` | One way to write ages, times and quantities |
+| Export | From | For |
+|---|---|---|
+| Sidebar, Card, Button, Badge, Avatar, Separator, Tooltip, Dropdown menu, Tabs, Table, Sheet, Progress, Chart, Alert, Empty, Skeleton, Scroll area, Switch, Toggle group, Kbd, Input | shadcn/ui | Standard UI |
+| `StatCard`, `StatusBar`, `StatusDot`, `StateBadge`, `Freshness`, `MilestoneTrack`, `Timeline`, `ScheduleTimeline` | AID patterns | Operations UI pieces shadcn lacks (see research 12 in the AID workspace) |
+| `Icon`, `icons`, `aidGlyphs` | Tabler Icons + AID glyphs | Icons by meaning |
+| `formatAge`, `freshnessOf`, `formatClock`, `formatQty` | AID | One way to write ages, times and quantities |
 
-## Dependencies
-Peer: `react` 18 or 19, `@tabler/icons-react` 3, `milsymbol` 3. Styling: `@aid/brand-library` (CSS, not a JS import).
-
-## Not yet
-Menus, dialogs, comboboxes and date pickers (planned on React Aria Components), data grid (TanStack Table), charts
-(uPlot / ECharts), map (MapLibre). See the Lighthouse app's Developer handoff page.
+## Add a shadcn component
+Run the shadcn CLI in a scratch project, copy the file into `src/components/ui/`, change `@/components/ui/x` imports
+to `./x` and lucide icons to their Tabler equivalents, and export it from `src/index.ts`.

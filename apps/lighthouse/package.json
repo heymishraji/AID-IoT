@@ -1,6 +1,6 @@
 {
   "name": "@aid/lighthouse",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Lighthouse platform UI (AID Defence): v1 concept of the operations dashboard, the UX audit and the design-system reference. Deployed on Vercel.",
   "type": "module",
@@ -15,14 +15,18 @@
     "@aid/brand-library": "*",
     "@aid/ui-react": "*",
     "@tabler/icons-react": "3.35.0",
-    "milsymbol": "3.0.2",
+    "maplibre-gl": "5.6.2",
+    "marked": "^15.0.12",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "recharts": "3.8.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
     "@vitejs/plugin-react": "4.3.4",
+    "tailwindcss": "4.3.5",
     "typescript": "5.6.3",
     "vite": "5.4.11"
   }

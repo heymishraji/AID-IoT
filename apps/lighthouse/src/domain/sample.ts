@@ -1,97 +1,117 @@
 import { useEffect, useState } from 'react';
-import type { Alert, Convoy, LinkSummary, Route, Vehicle } from './types';
+import type { Alert, Attention, Device, Journey, Link, LngLat, Vehicle } from './types';
 
 /**
- * SAMPLE DATA for the concept. A fictional sector with invented places, call signs and registrations; no real
- * locations, units or deployments. Times are relative to now so the screen always looks live.
+ * SAMPLE DATA for the concept: invented journeys, call signs and devices on real civilian roads between public cities.
+ * No real units, bases or movements. Times are relative to the viewer's clock so the screen always looks live.
  */
 
-export const routes: Route[] = [
-  { id: 'R-A', name: 'Route Amber', from: 'Base Kilo', to: 'FOB Delta', lengthKm: 212, corridorM: 300,
-    path: [[80, 548], [170, 512], [250, 478], [326, 410], [418, 368], [498, 334], [560, 276], [640, 236], [722, 204], [802, 152], [904, 92]],
-    halts: [{ id: 'A1', name: 'CP-1 Ridge gate', km: 38, kind: 'checkpoint' }, { id: 'A2', name: 'H-2 Fuel halt', km: 96, kind: 'halt', plannedMin: 20 },
-      { id: 'A3', name: 'CP-3 River bridge', km: 151, kind: 'checkpoint' }, { id: 'A4', name: 'CP-4 Pass road', km: 186, kind: 'checkpoint' }] },
-  { id: 'R-B', name: 'Route Birch', from: 'Depot North', to: 'Range Echo', lengthKm: 148, corridorM: 250,
-    path: [[118, 112], [206, 152], [298, 186], [376, 248], [452, 300], [538, 352], [618, 428], [700, 478], [762, 524]],
-    halts: [{ id: 'B1', name: 'CP-1 Mill junction', km: 34, kind: 'checkpoint' }, { id: 'B2', name: 'H-2 Rest area', km: 82, kind: 'halt', plannedMin: 30 },
-      { id: 'B3', name: 'CP-3 Range gate', km: 124, kind: 'checkpoint' }] },
-  { id: 'R-C', name: 'Route Cedar', from: 'Railhead Sierra', to: 'Post Lima', lengthKm: 96, corridorM: 250,
-    path: [[952, 582], [884, 544], [818, 520], [758, 470], [700, 444], [642, 420], [588, 404], [536, 410]],
-    halts: [{ id: 'C1', name: 'CP-1 Level crossing', km: 28, kind: 'checkpoint' }, { id: 'C2', name: 'CP-2 Canal road', km: 58, kind: 'checkpoint' },
-      { id: 'C3', name: 'H-3 Handover', km: 86, kind: 'handover', plannedMin: 15 }] },
-  { id: 'R-D', name: 'Route Delta', from: 'Base Kilo', to: 'Range Echo', lengthKm: 131, corridorM: 300, path: [], halts: [] },
+/** Current time in India as decimal hours (e.g. 14.5 = 14:30 IST). */
+export function istHour(d = new Date()) {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d);
+  return Number(p.find((x) => x.type === 'hour')!.value) + Number(p.find((x) => x.type === 'minute')!.value) / 60;
+}
+const NOW = istHour();
+/** A time relative to now, in hours (may run past midnight; displays wrap to 24 h). */
+const at = (deltaH: number) => NOW + deltaH;
+
+export const journeys: Journey[] = [
+  { id: 'J-1026', from: 'Delhi', to: 'Agra', lengthKm: 233, status: 'halted', commander: 'Capt. R. Sethi', maxSpreadKm: 2,
+    path: [[77.30, 28.55], [77.32, 28.41], [77.33, 28.14], [77.44, 27.79], [77.67, 27.49], [78.01, 27.18]],
+    checkpoints: [{ name: 'Delhi', at: 0, kind: 'start' }, { name: 'Palwal', at: 0.27, kind: 'checkpoint' }, { name: 'Kosi Kalan', at: 0.5, kind: 'halt' }, { name: 'Mathura', at: 0.7, kind: 'checkpoint' }, { name: 'Agra', at: 1, kind: 'end' }],
+    departHour: at(-3.2), arriveHour: at(2.1), etaHour: at(2.6), vehicleIds: ['Charlie 1', 'Charlie 2', 'Charlie 3', 'Charlie 4'] },
+  { id: 'J-1024', from: 'Delhi', to: 'Jaipur', lengthKm: 268, status: 'moving', commander: 'Maj. A. Rathore', maxSpreadKm: 2,
+    path: [[77.13, 28.59], [77.03, 28.46], [76.94, 28.36], [76.62, 28.19], [76.28, 27.89], [76.20, 27.70], [75.96, 27.39], [75.79, 26.92]],
+    checkpoints: [{ name: 'Delhi', at: 0, kind: 'start' }, { name: 'Manesar', at: 0.16, kind: 'checkpoint' }, { name: 'Behror', at: 0.5, kind: 'halt' }, { name: 'Shahpura', at: 0.82, kind: 'checkpoint' }, { name: 'Jaipur', at: 1, kind: 'end' }],
+    departHour: at(-3.6), arriveHour: at(1.4), etaHour: at(1.77), vehicleIds: ['Alpha 1', 'Alpha 2', 'Alpha 3', 'Alpha 4', 'Alpha 5'] },
+  { id: 'J-1025', from: 'Ambala', to: 'Delhi', lengthKm: 201, status: 'moving', commander: 'Capt. N. Iyer', maxSpreadKm: 2,
+    path: [[76.78, 30.38], [76.88, 29.97], [76.99, 29.69], [76.97, 29.39], [77.02, 28.99], [77.16, 28.70]],
+    checkpoints: [{ name: 'Ambala', at: 0, kind: 'start' }, { name: 'Karnal', at: 0.38, kind: 'checkpoint' }, { name: 'Panipat', at: 0.55, kind: 'halt' }, { name: 'Sonipat', at: 0.8, kind: 'checkpoint' }, { name: 'Delhi', at: 1, kind: 'end' }],
+    departHour: at(-1.3), arriveHour: at(2.9), etaHour: at(2.85), vehicleIds: ['Bravo 1', 'Bravo 2', 'Bravo 3', 'Bravo 4'] },
+  { id: 'J-1023', from: 'Alwar', to: 'Delhi', lengthKm: 164, status: 'completed', commander: 'Lt. S. Rao', maxSpreadKm: 2,
+    path: [[76.60, 27.55], [76.62, 27.80], [76.80, 28.10], [77.03, 28.46], [77.13, 28.59]],
+    checkpoints: [{ name: 'Alwar', at: 0, kind: 'start' }, { name: 'Delhi', at: 1, kind: 'end' }],
+    departHour: at(-8.5), arriveHour: at(-4.6), etaHour: at(-4.7), vehicleIds: [] },
+  { id: 'J-1027', from: 'Hisar', to: 'Delhi', lengthKm: 172, status: 'planned', commander: 'Lt. K. Bhat', maxSpreadKm: 2,
+    path: [[75.72, 29.15], [76.14, 28.79], [76.61, 28.89], [77.02, 28.75], [77.13, 28.65]],
+    checkpoints: [{ name: 'Hisar', at: 0, kind: 'start' }, { name: 'Delhi', at: 1, kind: 'end' }],
+    departHour: at(1.2), arriveHour: at(5.2), vehicleIds: [] },
+  { id: 'J-1028', from: 'Jaipur', to: 'Ajmer', lengthKm: 135, status: 'planned', commander: 'Capt. M. Das', maxSpreadKm: 2,
+    path: [[75.79, 26.92], [75.30, 26.70], [74.64, 26.45]],
+    checkpoints: [{ name: 'Jaipur', at: 0, kind: 'start' }, { name: 'Ajmer', at: 1, kind: 'end' }],
+    departHour: at(3.4), arriveHour: at(6.3), vehicleIds: [] },
 ];
 
-const V = (callSign: string, convoyId: string, routeKm: number, speedKmh: number, ageS: number, bearer: Vehicle['bearer'], extra: Partial<Vehicle> = {}): Vehicle => ({
-  id: callSign, callSign, convoyId, routeKm, speedKmh, ageS, bearer, headingDeg: 45, fuelPct: 48 + ((Number(callSign.slice(-2)) * 17 + Number(callSign.slice(1, 3))) % 44),
-  registration: `${callSign.slice(1, 3)}B ${4100 + Number(callSign.slice(-2)) * 37}`,
-  sidc: 'SFGPEVUL------', deviceIds: [`NVT-${callSign.replace(/\D/g, '')}`, `OBD-${callSign.replace(/\D/g, '')}`], ...extra,
+const dev = (vid: string, n: number, link: Link, lastSeenS: number, batteryPct?: number): Device[] => [
+  { id: `NVT-${n}`, kind: 'tracker', vehicleId: vid, reportIntervalS: link === 'satcom' ? 60 : 10, lastSeenS, link, batteryPct },
+  { id: `OBD-${n}`, kind: 'obd', vehicleId: vid, reportIntervalS: 30, lastSeenS: Math.min(lastSeenS, 25), link },
+];
+const V = (callSign: string, journeyId: string, progress: number, speedKmh: number, ageS: number, link: Link, fuelPct: number, extra: Partial<Vehicle> = {}, n = 400): Vehicle => ({
+  id: callSign, callSign, kind: 'truck', journeyId, progress, speedKmh, ageS, link, fuelPct, devices: dev(callSign, n, link, ageS, 80), ...extra,
 });
 
 export const initialVehicles: Vehicle[] = [
-  V('C17-01', 'C-17', 132.4, 38, 3, 'cellular'), V('C17-02', 'C-17', 131.7, 38, 5, 'cellular'), V('C17-03', 'C-17', 131.0, 37, 4, 'lora'),
-  V('C17-04', 'C-17', 126.2, 36, 190, 'satcom', { fuelPct: 31 }), V('C17-05', 'C-17', 125.5, 36, 6, 'lora'),
-  V('C21-01', 'C-21', 41.8, 42, 2, 'cellular'), V('C21-02', 'C-21', 41.2, 42, 7, 'cellular'), V('C21-03', 'C-21', 40.6, 43, 3, 'lora'), V('C21-04', 'C-21', 40.0, 42, 9, 'lora'),
-  V('C24-01', 'C-24', 79.6, 0, 4, 'cellular', { halted: { sinceMin: 11, planned: false } }), V('C24-02', 'C-24', 77.0, 0, 540, 'none', { halted: { sinceMin: 14, planned: false } }),
-  V('C24-03', 'C-24', 79.1, 0, 8, 'cellular', { halted: { sinceMin: 11, planned: false } }), V('C24-04', 'C-24', 78.6, 0, 5, 'lora', { halted: { sinceMin: 11, planned: false } }),
-];
-
-/** Expected report interval by bearer (seconds): freshness is judged against it. */
-export const intervalOf = (b: Vehicle['bearer']) => ({ cellular: 10, lora: 15, satcom: 60, none: 10 }[b]);
-
-const at = (minutesFromNow: number) => new Date(Date.now() + minutesFromNow * 60_000).toISOString();
-
-export const convoys: Convoy[] = [
-  { id: 'C-24', callSign: 'C-24', status: 'halted', level: 'serious', routeId: 'R-C', vehicleIds: ['C24-01', 'C24-02', 'C24-03', 'C24-04'], commander: 'Capt. R. Sethi', departure: at(-150), eta: at(48), delayMin: 22, maxGapKm: 2 },
-  { id: 'C-17', callSign: 'C-17', status: 'moving', level: 'caution', routeId: 'R-A', vehicleIds: ['C17-01', 'C17-02', 'C17-03', 'C17-04', 'C17-05'], commander: 'Maj. A. Rathore', departure: at(-208), eta: at(126), delayMin: 6, maxGapKm: 2 },
-  { id: 'C-21', callSign: 'C-21', status: 'moving', level: 'normal', routeId: 'R-B', vehicleIds: ['C21-01', 'C21-02', 'C21-03', 'C21-04'], commander: 'Capt. N. Iyer', departure: at(-58), eta: at(150), delayMin: 0, maxGapKm: 2 },
-  { id: 'C-30', callSign: 'C-30', status: 'planned', level: 'standby', routeId: 'R-D', vehicleIds: [], commander: 'Lt. K. Bhat', departure: at(72), maxGapKm: 2 },
+  V('Alpha 1', 'J-1024', 0.574, 46, 3, 'cellular', 64, {}, 401), V('Alpha 2', 'J-1024', 0.571, 46, 5, 'cellular', 58, {}, 402),
+  V('Alpha 3', 'J-1024', 0.568, 45, 4, 'lora', 61, { kind: 'tanker' }, 403), V('Alpha 4', 'J-1024', 0.553, 44, 190, 'satcom', 18, {}, 404),
+  V('Alpha 5', 'J-1024', 0.550, 44, 6, 'lora', 52, { kind: 'recovery' }, 405),
+  V('Bravo 1', 'J-1025', 0.321, 52, 2, 'cellular', 77, {}, 411), V('Bravo 2', 'J-1025', 0.318, 52, 7, 'cellular', 73, {}, 412),
+  V('Bravo 3', 'J-1025', 0.315, 51, 3, 'lora', 70, { kind: 'utility' }, 413), V('Bravo 4', 'J-1025', 0.312, 51, 9, 'lora', 69, {}, 414),
+  V('Charlie 1', 'J-1026', 0.452, 0, 4, 'cellular', 55, { haltedMin: 14 }, 421), V('Charlie 2', 'J-1026', 0.441, 0, 540, 'none', 49, { haltedMin: 14, devices: dev('Charlie 2', 422, 'none', 540, 11) }, 422),
+  V('Charlie 3', 'J-1026', 0.450, 0, 8, 'cellular', 53, { haltedMin: 14, kind: 'tanker' }, 423), V('Charlie 4', 'J-1026', 0.448, 0, 5, 'lora', 57, { haltedMin: 14 }, 424),
 ];
 
 export const initialAlerts: Alert[] = [
-  { id: 'AL-1042', level: 'serious', kind: 'positionLost', convoyId: 'C-24', vehicleId: 'C24-02', title: 'C24-02 stopped off plan and has not reported for 9 min', where: 'km 77 on Route Cedar, 19 km after CP-2', raisedAt: at(-9), count: 3 },
-  { id: 'AL-1041', level: 'caution', kind: 'gap', convoyId: 'C-17', vehicleId: 'C17-04', title: 'Gap of 4.8 km between C17-03 and C17-04 (limit 2 km)', where: 'km 126 to 131 on Route Amber', raisedAt: at(-4), count: 1 },
-  { id: 'AL-1040', level: 'caution', kind: 'staleFix', convoyId: 'C-17', vehicleId: 'C17-04', title: 'C17-04 on satellite link; last position 3 min old', where: 'km 126 on Route Amber', raisedAt: at(-3), count: 1 },
-  { id: 'AL-1036', level: 'caution', kind: 'overspeed', convoyId: 'C-21', vehicleId: 'C21-03', title: 'C21-03 at 64 km/h in a 50 km/h section', where: 'km 31 near CP-1', raisedAt: at(-21), count: 1, acknowledged: { by: 'Nk. P. Rao', at: at(-19), note: 'Spoke to driver on PTT' } },
+  { id: 'AL-1042', level: 'critical', kind: 'noSignal', journeyId: 'J-1026', vehicleId: 'Charlie 2', title: 'Charlie 2 has stopped sending its position', where: 'Delhi → Agra · last seen near Kosi Kalan', minutesAgo: 9, repeats: 3 },
+  { id: 'AL-1043', level: 'warning', kind: 'unplannedHalt', journeyId: 'J-1026', title: 'Unplanned halt for 14 min', where: 'Delhi → Agra · 4 km before Kosi Kalan halt', minutesAgo: 14, repeats: 1 },
+  { id: 'AL-1041', level: 'warning', kind: 'late', journeyId: 'J-1024', title: 'Running 22 min behind plan', where: 'Delhi → Jaipur · after Behror', minutesAgo: 6, repeats: 1 },
+  { id: 'AL-1036', level: 'info', kind: 'overspeed', journeyId: 'J-1025', vehicleId: 'Bravo 3', title: 'Bravo 3 at 64 km/h in a 50 km/h section', where: 'Ambala → Delhi · near Karnal', minutesAgo: 21, repeats: 1, acknowledgedBy: 'Nk. P. Rao' },
 ];
 
-export const links: LinkSummary[] = [
-  { bearer: 'cellular', up: 6, total: 13 }, { bearer: 'lora', up: 5, total: 13 }, { bearer: 'satcom', up: 1, total: 4 },
+export const attention: Attention[] = [
+  { id: 'AT-1', icon: 'fuel', tone: 'danger', title: 'Alpha 4 · fuel 18%', detail: 'About 95 km of fuel; 120 km to Jaipur. Refuel at Shahpura (70 km)', journeyId: 'J-1024' },
+  { id: 'AT-2', icon: 'battery', tone: 'danger', title: 'Tracker NVT-422 · battery 11%', detail: 'Charlie 2 · likely why it stopped reporting', journeyId: 'J-1026' },
+  { id: 'AT-3', icon: 'engine', tone: 'warn', title: 'Bravo 2 · engine temperature high', detail: 'OBD fault P0217 · 3 times in the last hour', journeyId: 'J-1025' },
+  { id: 'AT-4', icon: 'sim', tone: 'warn', title: 'Alpha 4 · cellular lost, on satellite', detail: 'Position every 60 s instead of 10 s', journeyId: 'J-1024' },
 ];
 
-/** Lead-vehicle speed over the last 30 minutes (km/h), one sample a minute. */
+/** Lead-vehicle speed for the last 60 minutes, one point a minute (km/h). */
 export const speedHistory: Record<string, number[]> = {
-  'C-17': [34, 36, 38, 41, 44, 46, 45, 43, 39, 36, 35, 38, 40, 42, 44, 47, 52, 58, 61, 57, 49, 43, 40, 38, 37, 38, 39, 38, 38, 38],
-  'C-21': [0, 0, 12, 24, 31, 36, 40, 42, 44, 45, 43, 41, 42, 44, 46, 48, 51, 55, 64, 58, 50, 46, 44, 43, 42, 42, 43, 42, 42, 42],
-  'C-24': [38, 40, 41, 42, 40, 39, 41, 43, 44, 42, 40, 38, 34, 22, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  'J-1024': [42, 44, 46, 48, 47, 45, 43, 41, 44, 48, 52, 55, 58, 61, 57, 52, 48, 46, 45, 44, 0, 0, 0, 0, 0, 0, 0, 12, 28, 36, 41, 44, 46, 47, 46, 45, 44, 45, 46, 47, 46, 45, 46, 48, 47, 46, 45, 46, 47, 46, 45, 44, 45, 46, 46, 45, 46, 46, 46, 46],
+  'J-1025': Array.from({ length: 60 }, (_, i) => (i < 4 ? i * 10 : 48 + Math.round(6 * Math.sin(i / 4)) + (i === 38 ? 14 : 0))),
+  'J-1026': Array.from({ length: 60 }, (_, i) => (i < 44 ? 40 + Math.round(5 * Math.sin(i / 3)) : i < 46 ? 20 : 0)),
 };
 
-/**
- * A live feed for the concept: every second, ages grow; healthy devices "report" on their interval (age back to 0);
- * moving vehicles advance along the route. Stale and lost devices stay silent, so their age keeps climbing.
- */
-export function useLiveVehicles() {
+/** Point along a path at fraction t (planar interpolation, fine at this scale). */
+export function pointAt(path: LngLat[], t: number): LngLat {
+  const seg = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1]));
+  const total = seg.reduce((a, b) => a + b, 0);
+  let d = Math.max(0, Math.min(1, t)) * total;
+  for (let i = 0; i < seg.length; i++) {
+    if (d <= seg[i]) { const k = d / seg[i]; return [path[i][0] + (path[i + 1][0] - path[i][0]) * k, path[i][1] + (path[i + 1][1] - path[i][1]) * k]; }
+    d -= seg[i];
+  }
+  return path[path.length - 1];
+}
+
+/** Live feed for the concept: ages grow, healthy devices report on time, moving vehicles advance. */
+export function useLive() {
   const [vehicles, setVehicles] = useState(initialVehicles);
+  const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const t = setInterval(() => {
+      setNow(new Date());
       setVehicles((vs) => vs.map((v) => {
-        const silent = v.bearer === 'none' || v.callSign === 'C17-04';
-        const interval = intervalOf(v.bearer);
+        const silent = v.link === 'none' || v.callSign === 'Alpha 4';
+        const interval = v.link === 'satcom' ? 60 : v.link === 'lora' ? 15 : 10;
         const age = v.ageS + 1;
-        const reports = !silent && age >= interval;
-        return { ...v, ageS: reports ? 0 : age, routeKm: v.routeKm + (v.speedKmh / 3600) };
+        const j = journeys.find((x) => x.id === v.journeyId);
+        const step = j ? v.speedKmh / 3600 / j.lengthKm : 0;
+        return { ...v, ageS: !silent && age >= interval ? 0 : age, progress: Math.min(1, v.progress + step) };
       }));
     }, 1000);
     return () => clearInterval(t);
   }, []);
-  // Seconds since the newest report from any device.
-  const lastUpdate = Math.min(...vehicles.map((v) => v.ageS));
-  return { vehicles, lastUpdate };
+  return { vehicles, now, lastUpdateS: Math.min(...vehicles.map((v) => v.ageS)) };
 }
 
-/** Wall clock that ticks every second. */
-export function useNow() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
-  return now;
-}
+export const hhmm = (h: number) => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };

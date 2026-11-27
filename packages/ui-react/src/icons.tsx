@@ -85,14 +85,13 @@ export type IconName = keyof typeof icons;
 export const aidGlyphs: IconName[] = ['vehicleTracker', 'beltPager', 'pttHandheld', 'satcomUnit', 'obd', 'navic', 'lora', 'loraOff', 'convoys', 'geofence', 'halt'];
 
 /**
- * One icon. Decorative by default (aria-hidden); give it `label` when it is the only thing that carries the meaning.
- * Sizes: sm 16 (inline with caption text), md 20 (controls, default), lg 24 (alone).
+ * One icon, by meaning. Decorative by default (aria-hidden); give it `label` when it alone carries the meaning.
+ * Size with Tailwind (`className="size-4"`); default 16 px like shadcn's icons, stroke 1.75.
  */
-export function Icon({ name, size = 'md', label, className }: { name: IconName; size?: 'sm' | 'md' | 'lg'; label?: string; className?: string }) {
+export function Icon({ name, label, className }: { name: IconName; label?: string; className?: string }) {
   const C = icons[name] as Glyph;
-  const px = { sm: 16, md: 20, lg: 24 }[size];
-  const cls = ['aid-icon', size !== 'md' && `aid-icon--${size}`, className].filter(Boolean).join(' ');
+  const cls = className ?? 'size-4';
   return label
-    ? <C size={px} stroke={1.75} className={cls} role="img" aria-label={label} />
-    : <C size={px} stroke={1.75} className={cls} aria-hidden="true" focusable="false" />;
+    ? <C stroke={1.75} className={`shrink-0 ${cls}`} role="img" aria-label={label} />
+    : <C stroke={1.75} className={`shrink-0 ${cls}`} aria-hidden="true" focusable="false" />;
 }

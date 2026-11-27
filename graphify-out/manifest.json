@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795772762.4984262,
-    "seen": 1795772831.8258882,
-    "ast_hash": "b2cd233c5935cf8716711485106492cd",
+    "mtime": 1795794446.2312632,
+    "seen": 1795794496.7038603,
+    "ast_hash": "381ecb7b6ee49cab5b04de9076280939",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795772762.6262524,
-    "seen": 1795772831.8259044,
-    "ast_hash": "b0853cafe266e21c03666af1752412ea",
+    "mtime": 1795794446.3502674,
+    "seen": 1795794496.7038832,
+    "ast_hash": "d87a44ce3cbefa6c75044b24f128b464",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -1248,81 +1248,39 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/package.json": {
-    "mtime": 1795771700.6928458,
-    "seen": 1795772831.825789,
-    "ast_hash": "0ddb1ab887229e4b3b321c84cd7af055",
+    "mtime": 1795794478.2756474,
+    "seen": 1795794496.7036831,
+    "ast_hash": "0787fa938af39ac800f2cf0356f18fea",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/App.tsx": {
-    "mtime": 1795772455.7440429,
-    "seen": 1795772831.8257966,
-    "ast_hash": "a2aa9c00ce7a6a273cc80bfdfdb51671",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/domain/geo.ts": {
-    "mtime": 1795771999.114207,
-    "seen": 1795772831.8257995,
-    "ast_hash": "3a1afeaed30381d0a4a5de66fdc99aa3",
+    "mtime": 1795794201.9982529,
+    "seen": 1795794496.703691,
+    "ast_hash": "42da14cab8722f06160a743a073c5867",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/sample.ts": {
-    "mtime": 1795772455.743029,
-    "seen": 1795772831.8258011,
-    "ast_hash": "c4b69acba2cfe7cf8ed4a64173466a26",
+    "mtime": 1795794346.9254606,
+    "seen": 1795794496.7037008,
+    "ast_hash": "ff3d6102831679ad82e721798bc8b67d",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/types.ts": {
-    "mtime": 1795771918.6902025,
-    "seen": 1795772831.8258028,
-    "ast_hash": "b7e9f35bd2ead2904c936e35bc780dea",
+    "mtime": 1795793880.5262337,
+    "seen": 1795794496.7037027,
+    "ast_hash": "8dad9781bd59a05e309f693e5ec2fa48",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/main.tsx": {
-    "mtime": 1795772339.5682406,
-    "seen": 1795772831.8258042,
-    "ast_hash": "096cc0eb6954081f34dc14d2f634aa9a",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/Audit.tsx": {
-    "mtime": 1795772171.3822174,
-    "seen": 1795772831.825806,
-    "ast_hash": "606131813fda92532bf2f745e04c862e",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/ConvoyLine.tsx": {
-    "mtime": 1795772486.1149633,
-    "seen": 1795772831.8258073,
-    "ast_hash": "4371c65f1e8d7965157d4c2d5152a10f",
+    "mtime": 1795793867.57281,
+    "seen": 1795794496.7037084,
+    "ast_hash": "08b53f62ffd966659acd33c7d5bd4156",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/DesignSystem.tsx": {
-    "mtime": 1795772604.7505963,
-    "seen": 1795772831.8258083,
-    "ast_hash": "953a340765202b73d11e37f4912a6125",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/Handoff.tsx": {
-    "mtime": 1795772245.2342217,
-    "seen": 1795772831.8258095,
-    "ast_hash": "cbfe535b1b7175b0ecb6f536bc48e39b",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/NotInConcept.tsx": {
-    "mtime": 1795772142.4262156,
-    "seen": 1795772831.8258104,
-    "ast_hash": "91e503587cf9c6d6b52fe08a751304f4",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/Operations.tsx": {
-    "mtime": 1795772455.7445483,
-    "seen": 1795772831.8258111,
-    "ast_hash": "7219eb7540646a1f61a32ccddab3d03d",
-    "semantic_hash": ""
-  },
-  "apps/lighthouse/src/screens/OpsMap.tsx": {
-    "mtime": 1795772536.7930176,
-    "seen": 1795772831.8258123,
-    "ast_hash": "84a2094151ff263dda73f801e79b3be0",
+    "mtime": 1795794232.6582546,
+    "seen": 1795794496.7037122,
+    "ast_hash": "60676a9d5479a4e4a15dde9c226bdbb8",
     "semantic_hash": ""
   },
   "apps/lighthouse/tsconfig.json": {
@@ -1338,9 +1296,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/vite.config.ts": {
-    "mtime": 1795772339.5714047,
-    "seen": 1795772831.8258145,
-    "ast_hash": "57bfbd39809ba655d1b970b4f01d756f",
+    "mtime": 1795793867.588688,
+    "seen": 1795794496.7037263,
+    "ast_hash": "f0ee70eeffea10eab69766cc83efadd4",
     "semantic_hash": ""
   },
   "docs/projects/lighthouse/build_tracker.py": {
@@ -1356,15 +1314,9 @@
     "semantic_hash": ""
   },
   "packages/ui-react/package.json": {
-    "mtime": 1795771700.691545,
-    "seen": 1795772831.8258517,
-    "ast_hash": "ce61607f23f84a6020d42c5ca48bcd2a",
-    "semantic_hash": ""
-  },
-  "packages/ui-react/src/components.tsx": {
-    "mtime": 1795772455.7443297,
-    "seen": 1795772831.8258526,
-    "ast_hash": "205c151cdfb2404e7b8de52c0080dd27",
+    "mtime": 1795793733.6737032,
+    "seen": 1795794496.703778,
+    "ast_hash": "027306e53e2bcf7bd2b4f652d5158608",
     "semantic_hash": ""
   },
   "packages/ui-react/src/format.ts": {
@@ -1374,39 +1326,27 @@
     "semantic_hash": ""
   },
   "packages/ui-react/src/icons.tsx": {
-    "mtime": 1795771857.9099367,
-    "seen": 1795772831.8258548,
-    "ast_hash": "c19f75eccc8337bd701bf6395cb93e69",
+    "mtime": 1795793733.637106,
+    "seen": 1795794496.7038102,
+    "ast_hash": "44385ac03fbf2016fb3d38a6f105bf52",
     "semantic_hash": ""
   },
   "packages/ui-react/src/index.ts": {
-    "mtime": 1795771837.2741976,
-    "seen": 1795772831.8258557,
-    "ast_hash": "9cc2df5fe4b23d9487efd265e9b6d0d3",
-    "semantic_hash": ""
-  },
-  "packages/ui-react/src/symbol.tsx": {
-    "mtime": 1795772536.792744,
-    "seen": 1795772831.8258567,
-    "ast_hash": "acedb5655808e4e4ae43c6c77d6d247e",
-    "semantic_hash": ""
-  },
-  "packages/ui-react/src/theme.tsx": {
-    "mtime": 1795772536.7923899,
-    "seen": 1795772831.8258576,
-    "ast_hash": "b09d93073d88ddf382bac823944cc22d",
+    "mtime": 1795793733.642225,
+    "seen": 1795794496.7038116,
+    "ast_hash": "0d1e0e9098291446ced5e01ad4c18aff",
     "semantic_hash": ""
   },
   "packages/ui-react/tsconfig.json": {
-    "mtime": 1795771849.8036442,
-    "seen": 1795772831.8258588,
-    "ast_hash": "f640487077eb1b24c39fd7e0cd05cdbc",
+    "mtime": 1795793797.9206512,
+    "seen": 1795794496.7038145,
+    "ast_hash": "4dfbfea8c7dd550fc249ffe10796d7ab",
     "semantic_hash": ""
   },
   "apps/lighthouse/AGENTS.md": {
-    "mtime": 1795772679.349839,
-    "seen": 1795772831.8258681,
-    "ast_hash": "7857fb12107f4af9f8f485c98a889de8",
+    "mtime": 1795794478.2505596,
+    "seen": 1795794496.7038267,
+    "ast_hash": "62a1e0ffd2bd3a9aef7f7976a0f881d2",
     "semantic_hash": ""
   },
   "apps/lighthouse/CHANGELOG.md": {
@@ -1416,15 +1356,15 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/README.md": {
-    "mtime": 1795772679.3513026,
-    "seen": 1795772831.8258703,
-    "ast_hash": "0834bd2b965adf5aa5731a3d9c594706",
+    "mtime": 1795794478.2503035,
+    "seen": 1795794496.703832,
+    "ast_hash": "c47781692eb55701ce4ffae73fa8ccbb",
     "semantic_hash": ""
   },
   "apps/lighthouse/index.html": {
-    "mtime": 1795772339.5701013,
-    "seen": 1795772831.8258715,
-    "ast_hash": "d528caef6b5f3c939db3fcfaa355ced0",
+    "mtime": 1795793867.5751314,
+    "seen": 1795794496.7038333,
+    "ast_hash": "8cdb47c0d25162d8b96b926093dd9c19",
     "semantic_hash": ""
   },
   "docs/projects/lighthouse/README.md": {
@@ -1446,27 +1386,249 @@
     "semantic_hash": ""
   },
   "packages/ui-react/AGENTS.md": {
-    "mtime": 1795772679.3448508,
-    "seen": 1795772831.8259654,
-    "ast_hash": "bcac89989f3334c981f79fcbe05a8256",
+    "mtime": 1795794463.2622683,
+    "seen": 1795794496.7039678,
+    "ast_hash": "62a2d039392c4a5fb2dfba9e1b6f4dd4",
     "semantic_hash": ""
   },
   "packages/ui-react/CHANGELOG.md": {
-    "mtime": 1795772679.3480475,
-    "seen": 1795772831.8259664,
-    "ast_hash": "d04874f2b3e1843b7417e2f148bc6623",
+    "mtime": 1795794463.2657716,
+    "seen": 1795794496.7039697,
+    "ast_hash": "ada221af32a5e08da60626e4bd57a1de",
     "semantic_hash": ""
   },
   "packages/ui-react/README.md": {
-    "mtime": 1795772679.3464677,
-    "seen": 1795772831.8259676,
-    "ast_hash": "d8ca323d76428dd6cea73c473a53ccd0",
+    "mtime": 1795794463.2657716,
+    "seen": 1795794496.7039719,
+    "ast_hash": "8916e71b3088637f00a5f6b8575722ae",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/domain/basemap.json": {
+    "mtime": 1795793866.5035682,
+    "seen": 1795794496.7036953,
+    "ast_hash": "cc57723461ff2cae6ad96d8acb6179f6",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/domain/places.json": {
+    "mtime": 1795793866.5049827,
+    "seen": 1795794496.7036977,
+    "ast_hash": "ec0edbb8acbacd7ba430ed120cb5380e",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/illustrations/Illustration.tsx": {
+    "mtime": 1795794427.5132189,
+    "seen": 1795794496.7037044,
+    "ast_hash": "11d658a5f55f574d0653f92155289a20",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/illustrations/StyleStudy.tsx": {
+    "mtime": 1795794427.5140245,
+    "seen": 1795794496.703706,
+    "ast_hash": "96c1ebc7ed740d64a61caf42b67cc2d4",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/screens/Dashboard.tsx": {
+    "mtime": 1795794346.9259827,
+    "seen": 1795794496.7037103,
+    "ast_hash": "04b7adde16b3d5e934d800d31d8d2fd1",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/screens/Doc.tsx": {
+    "mtime": 1795794204.194253,
+    "seen": 1795794496.703714,
+    "ast_hash": "7da5a2b3e1abaa5e2f0a975a72455386",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/screens/Illustrations.tsx": {
+    "mtime": 1795794171.786251,
+    "seen": 1795794496.7037153,
+    "ast_hash": "b26ad8b165369835201e56f41b8edaad",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/src/screens/MapView.tsx": {
+    "mtime": 1795794346.9273827,
+    "seen": 1795794496.7037168,
+    "ast_hash": "48492010506d332a380fbb7c306b98eb",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/alert.tsx": {
+    "mtime": 1795793695.9854672,
+    "seen": 1795794496.7037792,
+    "ast_hash": "39c96ceaa05bfaa2c280f6d8b0b5f8d4",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/avatar.tsx": {
+    "mtime": 1795793695.985636,
+    "seen": 1795794496.7037814,
+    "ast_hash": "380adc9cd425852f082457e51314188a",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/badge.tsx": {
+    "mtime": 1795793695.9857252,
+    "seen": 1795794496.7037828,
+    "ast_hash": "edf13033be5a78d996f896996ebf190d",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/button.tsx": {
+    "mtime": 1795793695.9858086,
+    "seen": 1795794496.7037847,
+    "ast_hash": "e984fbd05689eba2e9f298f7a02ccd61",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/card.tsx": {
+    "mtime": 1795793695.9858882,
+    "seen": 1795794496.7037857,
+    "ast_hash": "afe2656e3f5551908b47b1afe9d28d5f",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/chart.tsx": {
+    "mtime": 1795793695.9860122,
+    "seen": 1795794496.7037873,
+    "ast_hash": "a1bf74161150b54a18049a87186fc386",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/dropdown-menu.tsx": {
+    "mtime": 1795793695.9864922,
+    "seen": 1795794496.7037885,
+    "ast_hash": "f48d352a988e914f5fdc15e03062ccdc",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/empty.tsx": {
+    "mtime": 1795793695.9866765,
+    "seen": 1795794496.7037897,
+    "ast_hash": "bebb2bdef969db3b31df0215e4344136",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/input.tsx": {
+    "mtime": 1795793695.9867496,
+    "seen": 1795794496.703791,
+    "ast_hash": "3221e3db208db69405f94de8054bf918",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/kbd.tsx": {
+    "mtime": 1795793695.9868233,
+    "seen": 1795794496.7037916,
+    "ast_hash": "b99cd098a9be58504ef797fe6acfc0c5",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/progress.tsx": {
+    "mtime": 1795793695.9868937,
+    "seen": 1795794496.7037926,
+    "ast_hash": "35aa3819343f900ec061998305e9663e",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/scroll-area.tsx": {
+    "mtime": 1795793695.986968,
+    "seen": 1795794496.703794,
+    "ast_hash": "80ef8894aa61524cfb37d69436d13130",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/separator.tsx": {
+    "mtime": 1795793695.987176,
+    "seen": 1795794496.7037952,
+    "ast_hash": "ede191524badc192572118ffb504c6e8",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/sheet.tsx": {
+    "mtime": 1795793695.987406,
+    "seen": 1795794496.7037964,
+    "ast_hash": "7ccf9408b77c268bb3acc7c528cf8acc",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/sidebar.tsx": {
+    "mtime": 1795793695.9877963,
+    "seen": 1795794496.7037978,
+    "ast_hash": "028882a8398c71e0d539b74dcbcce312",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/skeleton.tsx": {
+    "mtime": 1795793695.9880648,
+    "seen": 1795794496.7037988,
+    "ast_hash": "adbae9fea61e85b366fc445d283761d8",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/switch.tsx": {
+    "mtime": 1795793695.9881587,
+    "seen": 1795794496.7038,
+    "ast_hash": "540f3042d446f574c6508281a3590c6e",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/table.tsx": {
+    "mtime": 1795793695.988241,
+    "seen": 1795794496.7038012,
+    "ast_hash": "10f1f4e3610f356d80fac18a4c96bb29",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/tabs.tsx": {
+    "mtime": 1795793695.98833,
+    "seen": 1795794496.7038019,
+    "ast_hash": "704e7a2e596394b6776431f15a5fff9b",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/toggle-group.tsx": {
+    "mtime": 1795793695.9884443,
+    "seen": 1795794496.703803,
+    "ast_hash": "eecfef5a118337a0d5d7b1fc0a8d8fd7",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/toggle.tsx": {
+    "mtime": 1795793695.9885163,
+    "seen": 1795794496.7038045,
+    "ast_hash": "66c8c3f825380c4dc73450dc3154e047",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/components/ui/tooltip.tsx": {
+    "mtime": 1795793695.9885943,
+    "seen": 1795794496.7038057,
+    "ast_hash": "91abbb81f9b058e4b644b7eea91cb636",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/hooks/use-mobile.ts": {
+    "mtime": 1795793695.9835012,
+    "seen": 1795794496.703809,
+    "ast_hash": "209b5193af16624cdd89d3591480dd48",
+    "semantic_hash": ""
+  },
+  "packages/ui-react/src/patterns.tsx": {
+    "mtime": 1795794346.9262607,
+    "seen": 1795794496.7038126,
+    "ast_hash": "e66c66bf0d144a8aacf74c119f2df354",
+    "semantic_hash": ""
+  },
+  "apps/lighthouse/HANDOFF.md": {
+    "mtime": 1795794248.0902555,
+    "seen": 1795794496.7038298,
+    "ast_hash": "1c9d93df0587385aebbce71ce23fdc7d",
+    "semantic_hash": ""
+  },
+  "docs/research/12-dashboard-references.md": {
+    "mtime": 1795793658.1110077,
+    "seen": 1795794496.7039013,
+    "ast_hash": "36100a6897e6f7c295a96c474f81d5bf",
+    "semantic_hash": ""
+  },
+  "docs/research/13-design-system-choice.md": {
+    "mtime": 1795793585.3239357,
+    "seen": 1795794496.7039022,
+    "ast_hash": "b7f147fbf4609b2bb3a6460481970c37",
+    "semantic_hash": ""
+  },
+  "docs/research/14-illustration-styles.md": {
+    "mtime": 1795794106.473549,
+    "seen": 1795794496.7039034,
+    "ast_hash": "98211c680e17f95f71acea1ebfbb499b",
+    "semantic_hash": ""
+  },
+  "docs/studies/lighthouse-dashboard/UX-BRIEF.md": {
+    "mtime": 1795793516.8462121,
+    "seen": 1795794496.7039104,
+    "ast_hash": "0a8a905e9b703212e51f3158b2cd0d2e",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795771713.7501903,
-    "seen": 1795772831.8261185,
-    "ast_hash": "78755b2875eed655ee2902949950561d",
+    "mtime": 1795793867.498233,
+    "seen": 1795794496.7041914,
+    "ast_hash": "965ee16bf271b0ec981ec1b42f5a6962",
     "semantic_hash": ""
   },
   "packages/brand-library/package-lock.json": {
