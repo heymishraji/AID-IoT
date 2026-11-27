@@ -178,6 +178,30 @@
       "neutral": {
         "$value": "{color.night.300}"
       }
+    },
+    "chrome": {
+      "$description": "Application chrome: the shell around the work (side rail, app header, status bar). A second neutral layer, darker than content in light and dark modes so the work area reads as the page. Text on it uses chrome.text; the current place uses chrome.accent.",
+      "bg": {
+        "$value": "{color.night.0}"
+      },
+      "raised": {
+        "$value": "{color.night.50}"
+      },
+      "selected": {
+        "$value": "{color.night.100}"
+      },
+      "text": {
+        "$value": "{color.night.900}"
+      },
+      "text-muted": {
+        "$value": "{color.night.700}"
+      },
+      "border": {
+        "$value": "{color.night.200}"
+      },
+      "accent": {
+        "$value": "{color.night.900}"
+      }
     }
   }
 }

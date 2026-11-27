@@ -51,3 +51,30 @@ Load order: `core/fonts/fonts.css` → `dist/<brand>/css/tokens.css` → `core/c
 - **Do** use tabs for panels of one page, toggles for view options, nav for places. **Don't** use tabs as site
   navigation.
 - **Don't** nest `.aid-card` in `.aid-card`, and don't add a coloured stripe down one side of a rounded box.
+
+## Application components (`app.css`)
+
+For product UI (Lighthouse, Signal, admin). Load after `components.css`. React wrappers with types and behaviour:
+`@aid/ui-react` (AID workspace: `packages/ui-react/`).
+
+| Class | Use it for | Markup |
+|---|---|---|
+| `.aid-app` | The shell: classification bars top and bottom, rail, app bar, main | `<div class="aid-app"><div class="aid-classification">…</div><nav class="aid-rail">…</nav><header class="aid-appbar">…</header><main class="aid-app__main">…</main><div class="aid-classification">…</div></div>` |
+| `.aid-rail`, `__group`, `__label`, `__link`, `[data-collapsed]` | Places, grouped by job, on the chrome surface. Icons only up to 1200 px wide | `<a class="aid-rail__link" aria-current="page"><svg class="aid-icon">…</svg><span>Picture</span></a>` |
+| `.aid-appbar`, `__title`, `__status`, `__item` | Where you are, live system state (clock, data age, links), your controls | see the Lighthouse app |
+| `.aid-icon`, `--sm`, `--lg` | An icon at 16 / 20 / 24 px in the text colour | Tabler or AID glyph SVG |
+| `.aid-icon-button` | An icon-only action, 44 px, always with `aria-label` | `<button class="aid-icon-button" aria-label="Zoom in">…</button>` |
+| `.aid-switch` + `__track` | An on/off setting that applies at once | `<button role="switch" aria-checked="true" class="aid-switch"><span class="aid-switch__track"></span>Show call signs</button>` |
+| `.aid-badge[data-tone]` | A count; `danger` only for things needing action now | `<span class="aid-badge" data-tone="danger">3</span>` |
+| `.aid-banner[data-tone]` | A system-wide state: alarms muted, link lost, read-only | `<div class="aid-banner" data-tone="warning" role="status">…</div>` |
+| `.aid-panel`, `__header`, `__title`, `__meta`, `__actions`, `__body` | One work area of a screen. Regions, not cards; never nested | `<section class="aid-panel">…</section>` |
+| `.aid-kv` | Facts about one thing | `<dl class="aid-kv"><div><dt>Speed</dt><dd>38 km/h</dd></div></dl>` |
+| `.aid-progress[data-tone]` | How far along (route, fuel) | `<div class="aid-progress" role="progressbar" aria-valuenow="62"><span style="--value:62%"></span></div>` |
+| `.aid-freshness[data-state]` | Age of a reading: `fresh` (quiet), `stale`, `lost` (words and shape) | `<span class="aid-freshness" data-state="stale">Old position, 3 min</span>` |
+| `.aid-alert-item` | One alert: severity word, what, where, when, one action | see the Lighthouse app |
+| `.aid-empty`, `.aid-skeleton`, `.aid-legend`, `.aid-link-button` | Empty states with a next step; loading placeholders; map and chart keys; a button that reads as a link | |
+
+Do and don't:
+- **Do** say a reading's age in words when it is old or lost. **Don't** show a stale value as if it were live.
+- **Do** keep a badge neutral unless the count needs action now. **Don't** make "0 alarms" red.
+- **Do** use the chrome roles for the frame only. **Don't** put work content on the chrome surface.

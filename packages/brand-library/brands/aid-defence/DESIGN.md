@@ -83,8 +83,9 @@ components:
 
 # AID Defence · DESIGN (DRAFT)
 
-> **DRAFT. No visual decisions have been made.** The YAML block above is generated from `tokens/` by
-> `npm run build` and holds placeholder values only. Prose below records what is confirmed and what is open.
+> **DRAFT.** Palette decided 2026-11-27: **Graphite & Glacier** (for the Lighthouse platform first). Logo, imagery
+> and the rest stay open. The YAML block above is generated from `tokens/` by `npm run build`; the header line that
+> still says PLACEHOLDER is generic to the build. Prose below records what is confirmed and what is open.
 > Format: Google Labs DESIGN.md (YAML tokens + prose, canonical section order, extra sections allowed).
 
 ## Overview
@@ -94,7 +95,14 @@ discreet: it shows a glimpse of the problem and the approach, then invites a pri
 include senior, non-technical officers. A separate identity: people outside defence need never meet it.
 
 ## Colors
-Placeholder only: a deepened blue and a sand accent, labelled `placeholder-*` in `tokens/palette.tokens.json`.
+**Graphite & Glacier** (decided 2026-11-27). Generated in OKLCH (`tokens/palette.tokens.json`):
+- **Graphite** (hue 260, near-neutral) is this brand's neutral scale, through the `brand.neutral` role: every light
+  and dark surface, border and text. It reads as calm, cool steel rather than the category's flat grey.
+- **Glacier** (hue 215, chroma 0.07) is the one brand colour: actions, links, the current selection, the route a
+  convoy has held. Light mode uses glacier 700 (#1f5f6c, 7.4:1 on white); dark uses glacier 300.
+- Glacier never means safe or dangerous. Meaning comes from the protected status colours, always with a word.
+- Application chrome (side rail, app bar) uses the `color.chrome.*` roles: graphite 950 in light mode, so the work
+  area reads as the page and the frame recedes.
 - Use semantic roles, never palette steps.
 - Protected and identical everywhere: `status.*` (six levels: off, standby, normal, caution, serious, critical),
   `focus.*`, and this brand's opt-in modules `symbology.*` and `classification.*`. Never restyle them.
@@ -133,8 +141,17 @@ Open. Night mode should rely on borders, not shadows.
 Shared core radii: `radius.control`, `radius.container`, `radius.pill`.
 
 ## Components
-Core reference components, plus the classification banner (`.aid-classification[data-level]`) and status pill
-(`.aid-status[data-status]`). Lighthouse needs tactical symbology: token placeholders exist; symbol set open.
+Core reference components (`core/components/components.css`) and application components (`app.css`: shell, rail,
+app bar, panel, alert item, freshness, banner, switch, badge, progress, empty state). Classification banner
+(`.aid-classification[data-level]`) and status pill (`.aid-status[data-status]`).
+- **Tactical symbols:** units and vehicles render with milsymbol (MIL-STD-2525 / APP-6) from their symbol code,
+  coloured from the protected symbology tokens. Interface icons (Tabler) never stand in for them. The standard and
+  any Indian conventions are open (customer).
+- **Product UI (Lighthouse):** exceptions first; every reading shows its age (fresh is quiet, old and lost say so in
+  words); position, link and power are separate facts; acknowledge and clear are separate and attributed.
+- **Signature move: the convoy line.** A convoy's route unrolled into a straight strip (progress, halts, where the
+  convoy is), and under it the order of march at the convoy's own scale, so gaps, halts and silent vehicles show at
+  a glance. It is the convoy roster in Lighthouse; reference implementation in the Lighthouse app.
 
 ## Do's and Don'ts
 - Do explain technical products so a senior non-technical officer understands them in one read.

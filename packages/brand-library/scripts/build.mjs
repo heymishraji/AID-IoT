@@ -175,6 +175,24 @@ function meta(brand, tokens) {
   };
 }
 
+// Typed tokens for TypeScript and canvas libraries (charts, maps, symbols) that cannot read CSS variables.
+// js/tokens.js: `cssVar` (name → var(--aid-…)) and `values` (mode → name → resolved value). js/tokens.d.ts: TokenName.
+function writeTypedTokens(brand, out) {
+  const values = Object.fromEntries(MODES.map((m) => [m, Object.fromEntries(
+    Object.entries(JSON.parse(fs.readFileSync(path.join(out, `json/${m}.json`), 'utf8'))).map(([k, v]) => [k.replace(/^aid-/, ''), v]))]));
+  const names = Object.keys(values.light).sort();
+  writeFile(path.join(out, 'js/tokens.js'), `// AID brand library v${version} · brand: ${brand.id} · generated, do not edit.\n`
+    + `export const brand = ${JSON.stringify(brand.id)};\n`
+    + `export const cssVar = ${JSON.stringify(Object.fromEntries(names.map((n) => [n, `var(--aid-${n})`])), null, 1)};\n`
+    + `export const values = ${JSON.stringify(values, null, 1)};\n`);
+  writeFile(path.join(out, 'js/tokens.d.ts'), `// AID brand library v${version} · brand: ${brand.id} · generated, do not edit.\n`
+    + `export type TokenName =\n${names.map((n) => `  | '${n}'`).join('\n')};\n`
+    + `export type Mode = ${MODES.map((m) => `'${m}'`).join(' | ')};\n`
+    + `export declare const brand: '${brand.id}';\n`
+    + 'export declare const cssVar: Record<TokenName, string>;\n'
+    + 'export declare const values: Record<Mode, Record<TokenName, string | number>>;\n');
+}
+
 export async function build() {
   const brands = listBrands();
   fs.rmSync(path.join(ROOT, 'dist'), { recursive: true, force: true });
@@ -221,6 +239,7 @@ export async function build() {
     }, null, 2) + '\n');
     writeFile(path.join(out, 'meta.json'), JSON.stringify(meta(brand, light), null, 2) + '\n');
     writeDesignMd(brand, light);
+    writeTypedTokens(brand, out);
     console.log(`✔ ${brand.id.padEnd(16)} ${MODES.length} modes × ${DENSITIES.length} densities · ${light.length} tokens → dist/${brand.id}/`);
   }
   writeAggregates();

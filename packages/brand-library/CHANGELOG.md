@@ -5,6 +5,17 @@ versions follow [SemVer](https://semver.org/) as defined in `docs/LIBRARY.md` §
 
 ## [Unreleased]
 ### Added
+- **AID Defence palette: Graphite & Glacier** (owner decision 2026-11-27), replacing the placeholder blue and sand.
+  OKLCH-generated `palette.glacier` and `palette.graphite`; brand roles mapped as in the identity-round-1 study.
+- **`brand.neutral` role**: light and dark modes now read neutrals through the brand, defaulting to core neutrals.
+  AID Defence tints them graphite. Night mode stays brand-immune. Closes the "brand-tinted neutrals" open item.
+- **Application chrome tokens** `color.chrome.bg|raised|selected|text|text-muted|border|accent` in every mode, with
+  contrast pairs and night-suitability rules in `npm run check` (531 pairs, all passing).
+- **`core/components/app.css`**: application components for product UI: app shell, rail (collapsible), app bar,
+  icon, icon button, switch, badge, banner, panel, key-value list, progress, freshness, alert item, empty state,
+  skeleton, legend, link button. Tokens only; same state rules as components.css.
+- **Typed token export** `dist/<brand>/js/tokens.js` + `tokens.d.ts`: `cssVar` (name → var(--aid-…)), `values`
+  (mode → name → value) and the `TokenName` type, for TypeScript and canvas libraries (maps, charts, symbols).
 - Night mode for the protected namespaces: `core/tokens/protected/night/` gives status, focus, classification and
   symbology their own night values (fills under 0.05 luminance, red-shifted status and focus ring, black focus halo).
   `core/tokens/protected/dark/focus` gives dark mode a lighter ring (#0b5fff was 2.56:1 on dark raised surfaces).

@@ -239,6 +239,10 @@ const CONTRAST_PAIRS = [
   ['color-action-secondary-fg', 'color-action-secondary-bg-hover', 4.5],
   ['color-action-accent-fg', 'color-action-accent-bg', 4.5],
   ...['info', 'success', 'warning', 'danger'].map((f) => [`color-feedback-${f}-fg`, `color-feedback-${f}-bg`, 4.5]),
+  // Application chrome (side rail, app header, status bar).
+  ...['bg', 'raised', 'selected'].map((s) => ['color-chrome-text', `color-chrome-${s}`, 4.5]),
+  ...['bg', 'raised'].map((s) => ['color-chrome-text-muted', `color-chrome-${s}`, 4.5]),
+  ...['bg', 'raised', 'selected'].map((s) => ['color-chrome-accent', `color-chrome-${s}`, 3]),
   // Non-text: control boundaries and the focus ring (WCAG 1.4.11, 2.4.13).
   ...['canvas', 'default', 'raised'].flatMap((s) => [['color-border-strong', `color-surface-${s}`, 3], ['color-action-secondary-border', `color-surface-${s}`, 3]]),
   ...['canvas', 'default', 'raised'].map((s) => ['focus-ring-color', `color-surface-${s}`, 3]),
@@ -296,11 +300,11 @@ await test('night mode suits dark adaptation (dim, red-shifted, own protected va
       const h = hex(value);
       const short = name.replace(/^aid-/, '');
       const protectedName = /^(status|focus|classification|symbology)-/.test(short);
-      const semantic = /^color-(text|surface|border|action|feedback|data)-/.test(short);
+      const semantic = /^color-(text|surface|border|action|feedback|data|chrome)-/.test(short);
       if (!h || !(protectedName || semantic)) continue;
       checked++;
       const L = luminance(h);
-      const isFill = /(?<!on)-fill$|-bg$|-halo$/.test(short) && protectedName || short.startsWith('color-surface-') && short !== 'color-surface-inverse';
+      const isFill = /(?<!on)-fill$|-bg$|-halo$/.test(short) && protectedName || short.startsWith('color-surface-') && short !== 'color-surface-inverse' || /^color-chrome-(bg|raised|selected)$/.test(short);
       if (isFill && L > NIGHT_MAX_FILL) problems.push(`${b.id}/night: ${short} ${h} luminance ${L.toFixed(3)} (max ${NIGHT_MAX_FILL})`);
       if (L > ceiling) problems.push(`${b.id}/night: ${short} ${h} is brighter than the brightest night text`);
       if (/^(status|focus-ring-color)/.test(short)) {

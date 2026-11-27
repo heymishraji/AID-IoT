@@ -4,9 +4,15 @@
   "description": "AID workspace: self-contained packages in packages/, research and decisions in docs/.",
   "type": "module",
   "scripts": {
-    "build": "npm --prefix packages/brand-library run build",
-    "check": "npm --prefix packages/brand-library run check",
+    "build": "npm run build -w @aid/brand-library && npm run build -w @aid/ui-react && npm run build -w @aid/lighthouse",
+    "check": "npm run check -w @aid/brand-library && npm run typecheck -w @aid/ui-react && npm run typecheck -w @aid/lighthouse",
     "export": "npm --prefix packages/brand-library run export --",
-    "decisions": "node scripts/decisions-page.mjs"
-  }
+    "decisions": "node scripts/decisions-page.mjs",
+    "dev": "npm run build -w @aid/brand-library && npm run dev -w @aid/lighthouse"
+  },
+  "workspaces": [
+    "packages/brand-library",
+    "packages/ui-react",
+    "apps/lighthouse"
+  ]
 }

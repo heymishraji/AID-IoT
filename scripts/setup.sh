@@ -11,14 +11,11 @@ if ! command -v graphify >/dev/null 2>&1; then
   uv tool install --quiet graphifyy
 fi
 
-# Each package installs its own dependencies (packages are self-contained) and builds dist/, which is
-# gitignored but linked from docs/studies/identity-round-1/ui-previews.
+# npm workspaces (root package.json): one install for every package and app, then build the brand library's
+# dist/ (gitignored; the apps and docs/studies/identity-round-1/ui-previews read it).
 if command -v npm >/dev/null 2>&1; then
-  for p in packages/*/ apps/*/; do
-    [ -f "$p/package.json" ] || continue
-    [ -d "$p/node_modules" ] || npm install --silent --prefix "$p"
-    [ -d "$p/dist" ] || npm run --silent build --prefix "$p"
-  done
+  [ -d node_modules/@aid/brand-library ] || npm install --silent
+  [ -d packages/brand-library/dist ] || npm run --silent build -w @aid/brand-library
 fi
 
 # ffmpeg for video work. The cloud image lacks it; installed in the background so sessions start quickly.
