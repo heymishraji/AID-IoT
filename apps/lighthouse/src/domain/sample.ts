@@ -15,6 +15,11 @@ const NOW = istHour();
 /** A time relative to now, in hours (may run past midnight; displays wrap to 24 h). */
 const at = (deltaH: number) => NOW + deltaH;
 
+/** The signed-in officer's regiment: devices, journeys and alerts are scoped to it (sample name). */
+export const REGIMENT = 'Alpha Transport Regiment (sample)';
+/** Completed journeys in the last 7 days, for the summary. */
+export const completedWeek = { total: 12, onTime: 11 };
+
 export const journeys: Journey[] = [
   { id: 'J-1026', from: 'Delhi', to: 'Agra', lengthKm: 233, status: 'halted', commander: 'Capt. R. Sethi', maxSpreadKm: 2,
     path: [[77.30, 28.55], [77.32, 28.41], [77.33, 28.14], [77.44, 27.79], [77.67, 27.49], [78.01, 27.18]],

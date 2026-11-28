@@ -1,6 +1,6 @@
 {
   "1": "scripts/build.mjs",
-  "2": "05 Domain and landscape: AID IoT and AID Defense",
+  "2": "04 LLM-friendly design systems, machine-readable formats and agent skills",
   "3": "08 Defence competitors and brand exemplars (AID Defence)",
   "4": "design-system/src/App.tsx",
   "6": "IoT vs Defence side-by-side dimensions table",
@@ -119,15 +119,11 @@
   "123": "aid-iot/assets/logo/README.md",
   "124": "Components.tsx",
   "125": "DesignSystem.tsx",
-  "126": "04 LLM-friendly design systems, machine-readable formats and agent skills",
-  "127": "01 Brand system anatomy, discovery inputs and multi-brand architecture",
-  "128": "06 Brand application layer: collateral, templates, AI generation",
   "129": "icons.tsx",
   "130": "StyleStudy.tsx",
   "131": "Illustrations.tsx",
-  "132": "Samsara (09)",
+  "132": "Consistent product-page spine",
   "133": "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)",
   "134": "Dashboard",
-  "135": "Three-layer QA: deterministic lint, visual regression, LLM judge",
   "136": "brand.tsx"
 }

@@ -4,11 +4,11 @@ import {
   Alert, AlertDescription, AlertTitle, Button, Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
   ChartContainer, ChartTooltip, ChartTooltipContent, Empty, ToggleGroup, ToggleGroupItem, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
   Freshness, Icon, MilestoneTrack, Progress, ScheduleTimeline, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle,
-  SheetFooter, StatCard, StateBadge, StatusBar, Switch, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsContent,
+  SheetFooter, StatCard, StateBadge, StatusBar, Table, Toggle, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsContent,
   TabsList, TabsTrigger, Timeline, type ChartConfig, type IconName, type Tone,
 } from '@aid/ui-react';
 import type { Alert as AlertT, Journey, Vehicle } from '../domain/types';
-import { attention, hhmm, istHour, journeys, speedHistory } from '../domain/sample';
+import { REGIMENT, attention, completedWeek, hhmm, istHour, journeys, speedHistory } from '../domain/sample';
 import { MapView, type JourneyState } from './MapView';
 import { Illustration } from '@aid/ui-react';
 
@@ -59,18 +59,13 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
   const nowH = istHour(now);
   const date = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long' }).format(now);
 
-  // Verdict first: one sentence a senior officer can read in two seconds.
-  const problem = worst.find((j) => stateOf(j) !== 'moving');
-  const verdict = problem
-    ? `${active.length} journeys out. ${stateOf(problem) === 'halted' ? `${problem.from} → ${problem.to} has stopped and needs attention.` : `${problem.from} → ${problem.to} is running late.`}`
-    : `${active.length} journeys out, all on plan.`;
 
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-4 md:p-6">
       <section className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-muted-foreground">{date} · India Standard Time · <Freshness seconds={lastUpdateS} /></p>
-          <h1 className="text-2xl font-semibold tracking-tight text-balance">{verdict}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Operations overview</h1>
+          <p className="text-sm text-muted-foreground">{REGIMENT} · {date} · <Freshness seconds={lastUpdateS} /></p>
         </div>
         <Button><Icon name="add" />New journey</Button>
       </section>
@@ -80,10 +75,10 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
         <StatCard title="On the road" icon="route" value={active.length} unit={`journeys · ${journeys.filter((j) => j.status === 'planned').length} more planned today`} href="#/journeys" linkLabel="View">
           <StatusBar segments={[{ value: onTime.length, tone: 'ok', label: 'on plan' }, { value: active.filter((j) => stateOf(j) === 'late').length, tone: 'warn', label: 'late' }, { value: active.filter((j) => stateOf(j) === 'halted').length, tone: 'danger', label: 'halted' }]} />
         </StatCard>
-        <StatCard title="Completed today" icon="check" value={journeys.filter((j) => j.status === 'completed').length} unit="journeys"
-          context={`All arrived on time · ${journeys.filter((j) => j.status === 'completed').map((j) => `${j.from} → ${j.to} at ${hhmm(j.etaHour ?? j.arriveHour)}`).join(', ')}`} />
-        <StatCard title="Devices reporting" icon="vehicleTracker" value={`${dev.ok}/${devices.length}`} unit="trackers and OBD units" href="#/devices" linkLabel="View">
-          <StatusBar segments={[{ value: dev.ok, tone: 'ok', label: 'reporting' }, { value: dev.warn, tone: 'warn', label: 'delayed' }, { value: dev.danger, tone: 'danger', label: 'no data' }]} />
+        <StatCard title="Completed" icon="check" value={journeys.filter((j) => j.status === 'completed').length} unit="today" href="#/journeys" linkLabel="History"
+          context={`Last 7 days: ${completedWeek.total} journeys, ${completedWeek.onTime} on time`} />
+        <StatCard title="Regiment devices" icon="vehicleTracker" value={`${dev.ok}/${devices.length}`} unit="active" href="#/devices" linkLabel="View">
+          <StatusBar segments={[{ value: dev.ok, tone: 'ok', label: 'active' }, { value: dev.warn, tone: 'warn', label: 'delayed' }, { value: dev.danger, tone: 'danger', label: 'inactive' }]} />
         </StatCard>
         <StatCard title="Open alerts" icon="alerts" value={waiting.length} unit="to acknowledge" tone={waiting.some((a) => a.level === 'critical') ? 'danger' : undefined} href="#/alerts" linkLabel="View"
           context={waiting.length ? `${waiting.filter((a) => a.level === 'critical').length} critical · oldest waiting ${Math.max(...waiting.map((a) => a.minutesAgo))} min` : 'Nothing waiting'} />
@@ -111,7 +106,7 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
       <Card className="gap-0 py-0">
         <CardHeader className="border-b py-4">
           <CardTitle role="heading" aria-level={2}>Active journeys</CardTitle>
-          <CardDescription>Worst first. Dots are checkpoints; the disc is the lead vehicle. Spread is the distance from first to last vehicle.</CardDescription>
+          <CardDescription>Worst first. Select a journey for vehicles, events and speed.</CardDescription>
         </CardHeader>
         <CardContent className="px-0">
           {/* Phones: one card per journey instead of a wide table. */}
@@ -138,36 +133,34 @@ export function Dashboard({ vehicles, alerts, onAcknowledge, onUndo, now, lastUp
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="pl-6">Journey</TableHead><TableHead>Status</TableHead><TableHead className="min-w-64">Progress</TableHead>
-                <TableHead>Arrival</TableHead><TableHead>Vehicles</TableHead><TableHead className="pr-6">Data</TableHead>
+                <TableHead className="pr-6">Arrival</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {worst.map((j) => {
                 const vs = vehicles.filter((v) => v.journeyId === j.id);
                 const lead = Math.max(...vs.map((v) => v.progress)); const tail = Math.min(...vs.map((v) => v.progress));
-                const spread = (lead - tail) * j.lengthKm;
                 const s = stateOf(j);
                 const delay = minutes((j.etaHour ?? j.arriveHour) - j.arriveHour);
-                const oldest = vs.reduce((a, v) => (v.ageS / interval(v) > a.ageS / interval(a) ? v : a), vs[0]);
+                const next = j.checkpoints.find((c) => c.at > lead);
+                void tail;
                 return (
                   <TableRow key={j.id} data-state={selected === j.id ? 'selected' : undefined} className="cursor-pointer" onClick={() => select(j.id)}>
                     <TableCell className="pl-6">
                       <button type="button" className="rounded-sm text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" onClick={(e) => { e.stopPropagation(); select(j.id); }}>
                         <span className="block font-medium">{j.from} → {j.to}</span>
-                        <span className="block text-xs text-muted-foreground"><span className="font-data">{j.id}</span> · {j.commander}</span>
+                        <span className="block font-data text-xs text-muted-foreground">{j.id}</span>
                       </button>
                     </TableCell>
                     <TableCell><StateBadge tone={STATE[s].tone} icon={STATE[s].icon}>{s === 'halted' ? `Halted ${vs[0]?.haltedMin ?? ''} min` : STATE[s].word}</StateBadge></TableCell>
-                    <TableCell><MilestoneTrack stops={j.checkpoints.map((c) => ({ label: c.name, at: c.at, kind: c.kind }))} progress={lead} tone={TRACK_TONE[s]} /></TableCell>
                     <TableCell>
+                      <MilestoneTrack stops={j.checkpoints.map((c) => ({ label: c.name, at: c.at, kind: c.kind }))} progress={lead} tone={TRACK_TONE[s]} labels="none" />
+                      <span className="block text-xs text-muted-foreground">{Math.round(lead * 100)}%{next ? ` · next ${next.name}` : ''}</span>
+                    </TableCell>
+                    <TableCell className="pr-6">
                       <span className="block font-data">{hhmm(j.etaHour ?? j.arriveHour)}<span className="font-sans text-xs text-muted-foreground">{dayNote(j.etaHour ?? j.arriveHour)}</span></span>
                       <span className={`block text-xs ${delay > 15 ? 'font-medium text-warn-foreground' : 'text-muted-foreground'}`}>{delay > 2 ? `${delay} min late` : 'On time'}</span>
                     </TableCell>
-                    <TableCell>
-                      <span className="block">{vs.length} vehicles</span>
-                      <span className={`block text-xs ${spread > j.maxSpreadKm ? 'font-medium text-warn-foreground' : 'text-muted-foreground'}`}>Spread <span className="font-data">{spread.toFixed(1)} km</span>{spread > j.maxSpreadKm && ' · over limit'}</span>
-                    </TableCell>
-                    <TableCell className="pr-6"><Freshness seconds={oldest.ageS} interval={interval(oldest)} />{oldest.ageS > interval(oldest) * 2 && <span className="block text-xs text-muted-foreground">{oldest.callSign}</span>}</TableCell>
                   </TableRow>
                 );
               })}
@@ -294,9 +287,10 @@ function AlertsCard({ alerts, sound, setSound, onAcknowledge, onUndo, onSelect, 
         <CardTitle role="heading" aria-level={2}>Alerts</CardTitle>
         <CardDescription>Acknowledge tells the team you have it.</CardDescription>
         <CardAction>
-          <label className="flex min-h-8 cursor-pointer items-center gap-2 text-sm text-muted-foreground">
-            <Icon name={sound ? 'alarmOn' : 'alarmOff'} /><span className="sr-only sm:not-sr-only">Sound</span><Switch className="h-6 w-10 [&_[data-slot=switch-thumb]]:size-5" checked={sound} onCheckedChange={setSound} aria-label="Alarm sound" />
-          </label>
+          <Toggle pressed={sound} onPressedChange={setSound} variant="outline" size="sm" aria-label={sound ? 'Alarm sound on' : 'Alarm sound off'} title={sound ? 'Alarm sound on' : 'Alarm sound off'}
+            className="rounded-full data-[state=on]:border-primary/30 data-[state=on]:bg-brand-soft data-[state=on]:text-primary">
+            <Icon name={sound ? 'alarmOn' : 'alarmOff'} />
+          </Toggle>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-3" ref={listRef}>
