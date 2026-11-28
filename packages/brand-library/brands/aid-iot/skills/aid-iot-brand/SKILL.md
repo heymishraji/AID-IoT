@@ -974,12 +974,12 @@ never auto-fix. Run the brand library's `npm run check` for tokens, contrast and
 
 ### 23.1 Evidence (in the AID workspace repo, not shipped with this package)
 Research reports in the AID workspace: `docs/research/07-iot-competitors-and-exemplars.md` (36-brand scan);
-in the AID workspace `docs/research/11-mobbin-reference-study.md` (58 Mobbin references, page patterns, spacing);
-in the AID workspace `docs/research/12-competitor-heuristic-audit.md` (15 brands, Nielsen + brand lenses, 34 rules);
-in the AID workspace `docs/research/13-creative-elements-and-gradients.md` (66 elements, Stripe gradient study);
-in the AID workspace `docs/research/14-ai-slop-illustration-imagery-icons.md` (90+ tells, field drawings, Tabler);
-in the AID workspace `docs/research/15-motion-3d-performance.md` (libraries measured, 3D spec, budgets);
-in the AID workspace `docs/research/16-design-systems-stack-architecture.md` (tokens, shadcn bridge, sitemap).
+in the AID workspace `docs/research/16-mobbin-reference-study.md` (58 Mobbin references, page patterns, spacing);
+in the AID workspace `docs/research/17-competitor-heuristic-audit.md` (15 brands, Nielsen + brand lenses, 34 rules);
+in the AID workspace `docs/research/18-creative-elements-and-gradients.md` (66 elements, Stripe gradient study);
+in the AID workspace `docs/research/19-ai-slop-illustration-imagery-icons.md` (90+ tells, field drawings, Tabler);
+in the AID workspace `docs/research/20-motion-3d-performance.md` (libraries measured, 3D spec, budgets);
+in the AID workspace `docs/research/21-design-systems-stack-architecture.md` (tokens, shadcn bridge, sitemap).
 Decisions log in the AID workspace: `docs/DECISIONS.md`.
 
 ### 23.2 Open items (owner or leadership)
@@ -994,4 +994,4 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
 
 ### 23.3 Changelog
 - v0.1 · 2026-11-28 · First full skill: replaces the stub. Built from owner decisions (Copper, light only, original
-  mark optically corrected, Next.js + shadcn, one icon system) and research 11–16.
+  mark optically corrected, Next.js + shadcn, one icon system) and research 16–21.

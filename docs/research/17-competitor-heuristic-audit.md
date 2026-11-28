@@ -757,7 +757,7 @@ Reading it:
 - **Conversational software demo** (Ather voice dialogue). Motion that shows a *sequence* (message arrives →
   action) earns its place; motion that decorates (Fleetx's animated hero truck) does not.
 - **Motion budget lesson**: Motive uses 12 `<video>` elements on its homepage; LocoNav uses 7 and exposes the
-  fallback text. If video is used, it needs posters, captions and a still for reduced motion (report 15 covers the
+  fallback text. If video is used, it needs posters, captions and a still for reduced motion (report 20 covers the
   build side).
 
 ---
@@ -1009,7 +1009,7 @@ Source: Intangles 1.5 MB vs Tive 98 KB, Zoho 17 KB (§3).
 **R33. Every motion must explain a sequence, and has a designed still state.**
 Why: owner wants motion-led storytelling; buyers need meaning; WCAG 2.2 needs reduced motion. · Do: animate the
 path sensor → alert → action; provide the final frame as the reduced-motion state. · Don't: decorative trucks,
-glow sweeps, counters. · Source: Ather dialogue (good), Fleetx hero (bad); report 15.
+glow sweeps, counters. · Source: Ather dialogue (good), Fleetx hero (bad); report 20.
 
 **R34. Dashboards open on exceptions, in plain words, with the next action.**
 Why: "clarity, not noise". · Do: "3 vehicles idled over 30 min today · Call driver" above the map; full map one

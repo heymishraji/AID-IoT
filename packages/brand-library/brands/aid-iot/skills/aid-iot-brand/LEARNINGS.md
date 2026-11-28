@@ -20,7 +20,7 @@ Process: `SKILL.md` §22.2.
 
 ### L-2026-11-28-1 · Resolve conflicts between research reports
 - Status: merged in v0.1
-- Source: research 11–16
+- Source: research 16–21
 - What happened: reports disagreed on radius (Mobbin 12/20 px and pill buttons; design-system report 4/8/12),
   eyebrows (allowed vs hard ban), count-up stats (count once vs never), and top navigation order.
 - Proposed rule: radius 2/4/8/12, no pill primary buttons; no eyebrows except a live data line above a hero

@@ -40,13 +40,13 @@ td.rej{color:var(--muted)}
 </style>
 <main>
   <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="label">AID brand system · last decision 2026-11-04</span>
+    <span class="label">AID brand system · last decision 2026-11-28</span>
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>11</b></div>
-      <div class="count lead"><span class="label">Waiting on leadership</span><b>7</b></div>
-      <div class="count done"><span class="label">Decided</span><b>32</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>9</b></div>
+      <div class="count lead"><span class="label">Waiting on leadership</span><b>6</b></div>
+      <div class="count done"><span class="label">Decided</span><b>48</b></div>
     </div>
   </header>
 
@@ -60,42 +60,6 @@ td.rej{color:var(--muted)}
           <dt>Recommendation</dt><dd>Keep Lighthouse, add a descriptor such as &quot;Lighthouse Command&quot;</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
           <dt>Evidence</dt><dd><code>research/08, research/09</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Identity</span>
-        <h3>Modernised mark: Beacon (AID IoT) + Facet (AID Defence), or the runner-up Refined?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Beacon + Facet (27/28 each on the research checklist)</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma page 02 and 05, docs/studies/logo-modernisation/ (RESEARCH.md, README.md)</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Identity</span>
-        <h3>AID IoT colour route: Copper, Indigo or Jamun?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Copper (conductor story; keep status chips off copper fills)</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma identity round 1 page 03, docs/studies/identity-round-1/colour-routes.json</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Identity</span>
-        <h3>AID Defence colour route: Slate &amp; Brass, Graphite &amp; Glacier or Basalt &amp; Bone?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Slate &amp; Brass (calm authority, escapes the grey sameness)</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma identity round 1 page 03</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Identity</span>
-        <h3>Imagery direction: which of the 12 AI images set each brand's direction?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Keep all but regenerate iot-3 with the sensor in front</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>Figma identity round 1 page 04, assets/imagery/generated/</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -123,6 +87,24 @@ td.rej{color:var(--muted)}
           <dt>Recommendation</dt><dd>Tune them in their own pass, keeping meaning and contrast</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
           <dt>Evidence</dt><dd><code>UI previews</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Identity</span>
+        <h3>AID IoT logo colours (#FF9A04 orange, #37A955 green, #4586F3 blue) stay in the mark while the UI brand colour is Copper: where may the three logo colours appear outside the mark?</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Only in the mark and rare brand moments (one per page at most), never as UI colours</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>brand skill §Colour</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Skill</span>
+        <h3>Brand skill v0.1 choices: corners 2/4/8/12 px with no pill buttons; Tabler icons at 1.5 px for every brand; &quot;field drawings&quot; illustration (no characters); no eyebrow labels; navigation Solutions (as problems) → Industries → Products; logo colours only inside the mark</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Approve as written</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md, research 11–16, https://claude.ai/artifact/MgDamuSKBTYyTzFUBomgUP</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -176,15 +158,6 @@ td.rej{color:var(--muted)}
         </dl>
       </article>
       <article class="card">
-        <span class="area">Identity</span>
-        <h3>Do AID IoT and AID Defence share one mark in two treatments or have two marks?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>One mark, two treatments (open and soft for IoT, closed and sharp for Defence)</dd>
-          <dt>Decides</dt><dd>Leadership (Q8.4)</dd>
-          <dt>Evidence</dt><dd><code>research/10</code></dd>
-        </dl>
-      </article>
-      <article class="card">
         <span class="area">Structure</span>
         <h3>Any visible link between the two brands?</h3>
         <dl>
@@ -227,6 +200,22 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-28</td><td>Stats render their final value; no count-up animations</td><td>the audit found broken counters (&quot;0 +&quot;) on two competitor sites and count-ups fail reduced motion</td><td class="rej">counting once on first view rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Brand skill v0.1 written (SKILL.md + LEARNINGS.md + scripts/audit.mjs) and linked into .claude/skills; where reports disagreed the skill picked one rule (radius, eyebrows, count-ups, nav order) and logged it in LEARNINGS</td><td>one rule per question so agents do not stack contradictions</td><td class="rej">leaving conflicts open rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Research round for the brand skill run as six parallel agents (Mobbin study, competitor heuristic audit on Opus, creative elements and gradients, AI slop/illustration/imagery/icons, motion/3D/performance, design systems/stack/architecture) → reports 11–16</td><td>the owner asked for research before the skill and allowed multiple agents</td><td class="rej">one combined report rejected as too shallow</td></tr>
+        <tr><td class="date">2026-11-28</td><td>One mark skeleton, two treatments: Refined in the original colours for AID IoT, Facet for AID Defence</td><td>follows from the two mark picks above</td><td class="rej">two unrelated marks rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>The owner approves every UX/UI skill change and owns its versioning and learning cadence</td><td>owner decision</td><td class="rej"></td></tr>
+        <tr><td class="date">2026-11-28</td><td>Apple design and impeccable skills are run separately later, not folded into the brand skill</td><td>owner decision</td><td class="rej">merging rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Competitor audit covers direct and indirect competitors, websites and dashboards, Nielsen's 10 heuristics + brand lenses, severity 0–4; Mobbin used for element inspiration</td><td>owner answer G1–G4</td><td class="rej">direct-only rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>One icon system across AID IoT, AID Defence and Lighthouse</td><td>consistency across the house</td><td class="rej">per-brand icon sets rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Website stack is Next.js + shadcn/ui + Tailwind, restyled through brand tokens so it never looks like stock shadcn; the skill stays stack-adaptable and may suggest better stacks</td><td>the team already uses this stack</td><td class="rej">Astro-first rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Skill modes: plan (architecture, sections, copy, visual style), build (pages, components, copy), review (score and return fixes); hard rules block hand-off (tokens, contrast, voice check, no invented claims, mobile responsive at every breakpoint, performance budget, reduced motion); taste is scored and explained</td><td>owner wants automation with little human intervention</td><td class="rej">advisory-only rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>One AID IoT brand skill as a single large file (SKILL.md), the single source of truth for building and reviewing the website and product UI; a learnings log feeds it and is merged into the main file once approved; ships inside the brand library export</td><td>the owner wants one file people and agents keep appending to</td><td class="rej">a router with many sub-files rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Imagery: the 12 AI mood images and their style stand as the direction; the skill lists reference platforms for when generation is not possible</td><td>owner decision</td><td class="rej">re-exploring imagery rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>Light mode only for now, for every brand and output; dark and night stay in the token system but are not designed or shipped</td><td>owner decision to focus effort</td><td class="rej">supersedes &quot;every visual deliverable needs light and dark mode&quot; (Lighthouse night mode returns when Lighthouse UI work starts)</td></tr>
+        <tr><td class="date">2026-11-28</td><td>AID IoT UI colour route = Copper; AID Defence UI colour route = Graphite &amp; Glacier (the blue-tinted middle route)</td><td>owner's pick from identity round 1 UI previews</td><td class="rej">Indigo, Jamun, Slate &amp; Brass, Basalt &amp; Bone rejected</td></tr>
+        <tr><td class="date">2026-11-28</td><td>AID Defence mark = Facet (same skeleton, closed and sharp, &quot;armoured&quot;), optically corrected</td><td>sharp edges suit defence</td><td class="rej">Refined and Beacon rejected for Defence</td></tr>
+        <tr><td class="date">2026-11-28</td><td>AID IoT mark = the original drawing in its original three colours, optically corrected the way a logo designer would (the &quot;Refined&quot; construction: even links, one gap, optical corrections, 16 px small master); no recolouring</td><td>the owner wants continuity and recall, only better craft</td><td class="rej">Beacon (one colour + lit apex) rejected for AID IoT</td></tr>
         <tr><td class="date">2026-11-04</td><td>Brand fonts are kept in the library (core/fonts/files) and scripts/video-kit.sh puts them and GSAP beside a composition</td><td>a cloud test render failed because the render browser cannot reach CDNs, and the same render passed once everything was local</td><td class="rej">Docker rendering rejected because it adds a daemon to every session; passing the proxy to the browser left untested</td></tr>
         <tr><td class="date">2026-11-04</td><td>Repo made self-sufficient for cloud sessions: licensed skills copied into .claude/skills, working rules moved from local memory into CLAUDE.md, leadership questionnaire exported to docs/brand/</td><td>the owner will work from an iPad and may lose this laptop, and a cloud session reads only the repo</td><td class="rej">fetching skills from upstream at startup rejected because the hyperframes repo layout has already diverged from the installed copy; apple-design and brag left out for lack of a licence</td></tr>
         <tr><td class="date">2026-10-30</td><td>Figma file has a cover page (mark lattice pattern, title, one-line goal, status); set as thumbnail by being the first frame of the first page</td><td>the owner wanted the file's purpose and progress visible at a glance</td><td class="rej">API thumbnail setting unavailable</td></tr>

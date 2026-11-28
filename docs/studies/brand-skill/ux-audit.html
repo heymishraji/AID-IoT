@@ -1,0 +1,422 @@
+<title>AID IoT UX Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap">
+<style>
+/* Layout: one long reading column on warm paper, wide bands for tables and charts; AID IoT's own system, light only by brand rule. */
+:root {
+  color-scheme: light;
+  --paper: #FAF6F1; --card: #FDFDFD; --sunken: #F2EEE9; --line: #E4E1DC; --line-strong: #83807B;
+  --ink: #24211D; --ink-2: #4D4A46; --ink-3: #66635E;
+  --copper: #A74F21; --copper-deep: #6A2901; --copper-tint: #FEEAE0;
+  --r1: #FFD6A8; --r2: #FFA87B; --r3: #B1582B; --r4: #8D3700;
+  --ok: #1E6B45; --ok-bg: #E3F2EA; --no: #8E2A1E; --no-bg: #F8E4E0;
+  --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --data: "Atkinson Hyperlegible Next", "Archivo", system-ui, sans-serif;
+  --measure: 68ch;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+.prose { max-width: var(--measure); }
+h1, h2, h3 { text-wrap: balance; font-weight: 600; margin: 0; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 4rem); line-height: 1.04; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); line-height: 1.15; letter-spacing: -0.012em; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+p { margin: 0; text-wrap: pretty; }
+.lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem); line-height: 1.45; color: var(--ink-2); }
+.muted { color: var(--ink-3); }
+.data { font-family: var(--data); font-variant-numeric: tabular-nums; font-size: 0.96em; }
+a { color: var(--copper); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+
+header.hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2.5rem, 2rem + 3vw, 5rem); border-bottom: 1px solid var(--line); }
+header.hero::before { content: ""; position: absolute; right: -18%; top: -40%; width: 70%; height: 150%; pointer-events: none;
+  background: radial-gradient(60% 55% at 60% 45%, var(--r4) 0%, var(--r3) 28%, var(--r2) 52%, var(--r1) 72%, rgba(250,246,241,0) 100%); opacity: .55; }
+header.hero .wrap { position: relative; display: grid; gap: 1.5rem; }
+.title-two { color: var(--ink-2); display: block; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--ink-3); font-size: .9rem; }
+
+section { padding-block: clamp(3.5rem, 2.8rem + 3vw, 6rem); }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: .75rem; margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 3rem); }
+.chapter { font-family: var(--data); color: var(--copper-deep); font-size: .95rem; }
+
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.finding { background: var(--card); padding: 1.5rem; display: grid; gap: .5rem; align-content: start; position: relative; }
+.finding::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-left: 2px solid var(--copper); border-top: 2px solid var(--copper); }
+.finding p { color: var(--ink-2); font-size: .98rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem 2rem; margin-top: 2.5rem; }
+.stat b { display: block; font-family: var(--data); font-weight: 600; font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem); line-height: 1; letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--r4), var(--r3) 60%, #C96F3E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { display: block; margin-top: .5rem; color: var(--ink-2); font-size: .95rem; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); background: var(--sunken); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: center; font-family: var(--data); font-variant-numeric: tabular-nums; }
+.sev { display: inline-grid; place-items: center; min-width: 2rem; height: 1.75rem; border-radius: 2px; font-family: var(--data); }
+.s0, .s1 { background: var(--sunken); color: var(--ink-2); }
+.s2 { background: var(--r1); color: var(--copper-deep); }
+.s3 { background: var(--r4); color: #FDFDFD; font-weight: 600; }
+.sx { color: var(--ink-3); }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .9rem; font-size: .88rem; color: var(--ink-3); align-items: center; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: .35rem; }
+
+.bars { display: grid; gap: .55rem; }
+.bar { display: grid; grid-template-columns: minmax(84px, 120px) 1fr 3rem; gap: .75rem; align-items: center; font-size: .92rem; }
+.bar .track { height: 14px; background: var(--sunken); border-radius: 2px; position: relative; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--line-strong); }
+.bar.direct .fill { background: var(--copper); }
+.bar .v { font-family: var(--data); text-align: right; }
+.bar-group + .bar-group { margin-top: 1.5rem; }
+.bar-group h3 { font-size: .95rem; color: var(--ink-2); margin-bottom: .6rem; font-weight: 500; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem 3rem; }
+ol.points, ul.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
+ol.points { counter-reset: n; }
+ol.points li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 1fr; gap: .25rem; }
+ol.points li::before { content: counter(n); font-family: var(--data); color: var(--copper-deep); padding-top: .1rem; }
+ol.points b, ul.points b { font-weight: 600; }
+ul.points li { padding-left: 1.1rem; position: relative; }
+ul.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 1px; background: var(--copper); }
+.points span { color: var(--ink-2); }
+
+.tag { display: inline-block; font-size: .8rem; padding: .12rem .45rem; border-radius: 2px; font-weight: 500; white-space: nowrap; }
+.t-use { background: var(--ok-bg); color: var(--ok); }
+.t-adapt { background: var(--copper-tint); color: var(--copper-deep); }
+.t-avoid { background: var(--no-bg); color: var(--no); }
+
+.demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: grid; gap: .75rem; align-content: start; }
+.plate { height: 160px; border-radius: 12px; background:
+  radial-gradient(70% 90% at 20% 100%, var(--r4) 0%, var(--r3) 30%, var(--r2) 58%, var(--r1) 80%, var(--paper) 100%); position: relative; }
+.plate .ui { position: absolute; left: 18%; right: 10%; top: 26%; bottom: 0; background: var(--card); border: 1px solid var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; padding: .7rem .8rem; font-size: .78rem; display: grid; gap: .35rem; align-content: start; }
+.ui .row { display: flex; justify-content: space-between; color: var(--ink-2); }
+.ui .row b { font-family: var(--data); font-weight: 600; color: var(--ink); }
+.chip { display: inline-flex; gap: .35rem; align-items: baseline; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); font-size: .9rem; }
+.chip b { font-family: var(--data); color: var(--copper-deep); }
+.alert-sentence { font-size: 1rem; line-height: 2; }
+.alert-sentence .slot { border-bottom: 2px solid var(--copper); padding: 0 .2rem; font-weight: 500; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.flow div { background: var(--card); padding: 1.1rem 1.2rem; display: grid; gap: .3rem; align-content: start; }
+.flow .chapter { font-size: .85rem; }
+
+.callout { background: var(--copper-tint); border: 1px solid #F3D3C1; border-radius: 8px; padding: 1.25rem 1.4rem; color: var(--copper-deep); }
+.callout b { font-weight: 600; }
+.decide { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.decide div { background: var(--card); padding: 1rem 1.2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .4rem 1.5rem; }
+.decide div > :first-child { font-weight: 600; }
+.decide div > :last-child { color: var(--ink-2); }
+@media (max-width: 640px) { .decide div { grid-template-columns: 1fr; } .bar { grid-template-columns: 88px 1fr 2.6rem; } }
+footer { padding-block: 3rem 4rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="meta"><span>AID IoT brand skill · research round</span><span class="data">28 November 2026</span><span>For the product/design lead</span></p>
+    <h1>Nobody in Indian IoT explains the hardware. <span class="title-two">That is where AID IoT can win.</span></h1>
+    <p class="lead prose">A heuristic evaluation of 15 direct and indirect competitors, 58 Mobbin references and 66 creative interface elements, turned into rules for the AID IoT brand skill. This page is the analysis; the skill file is where the rules now live.</p>
+    <div class="stats">
+      <div class="stat"><b>15</b><span>brands audited (5 Indian direct, 10 indirect), each on home, product, industry and contact pages</span></div>
+      <div class="stat"><b>2.2 / 3.3</b><span>mean brand-lens score, Indian direct vs indirect set (1 to 5)</span></div>
+      <div class="stat"><b>58</b><span>Mobbin references saved to the collection "AID IoT — brand skill references"</span></div>
+      <div class="stat"><b>13</b><span>hard rules in the skill that block hand-off, checked by one script</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Six things the audit found</h2><p class="lead prose">The global leaders win on structure, not on visuals. The Indian set fails on basics. Both leave the same gap open.</p></div>
+    <div class="findings">
+      <div class="finding"><h3>Being correct is already a difference</h3><p>Every Indian direct competitor has at least one severity-3 problem: dead or misdirected links, duplicated sections, numbers that contradict each other, no clear next step.</p></div>
+      <div class="finding"><h3>Hardware is under-explained almost everywhere</h3><p>Only Geotab ("plugs into the OBD II port"), Tive (Range · Sensors · Best for) and Ather (each spec followed by what it means) explain the physical device well. AID makes its own hardware.</p></div>
+      <div class="finding"><h3>The shortest lead flows win</h3><p>Tive asks for two fields. Samsara asks one question first. Fleetx asks eight fields on one screen with no reply-time promise and no phone or WhatsApp.</p></div>
+      <div class="finding"><h3>Proof is loud but rarely checkable</h3><p>Stat walls everywhere, sources nowhere. Two sites render broken counters ("0 +", "1,1"). Certifications are claimed without the standard, the scope or the certificate.</p></div>
+      <div class="finding"><h3>Dashboards share one grammar</h3><p>Map plus sortable list, rules that raise exceptions, colour by rule, a health state per device. Geotab's "manage by exception" and its sample-data empty state are the best ideas found.</p></div>
+      <div class="finding"><h3>Fast is a premium signal</h3><p>Intangles serves 1.5 MB of HTML before anything else loads. Tive serves 98 KB and Zoho 17 KB. No competitor home page loads real-time 3D; the category's "3D" is video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Scores</p><h2>Where each brand stands</h2><p class="prose muted">Brand lenses scored 1 to 5 (5 = best in set): information architecture, explaining the product, proof, CTA and lead flow, visual, motion, mobile and performance, dashboard. Visual and motion scores are inferred from page HTML and earlier captures, not seen as pixels. Dashboard scores come from public documentation only.</p></div>
+    <div class="cols">
+      <div>
+        <div class="bar-group"><h3>Indian direct competitors</h3><div class="bars">
+          <div class="bar direct"><span>Fleetx</span><span class="track"><span class="fill" style="width:58%"></span></span><span class="v">2.9</span></div>
+          <div class="bar direct"><span>LocoNav</span><span class="track"><span class="fill" style="width:46%"></span></span><span class="v">2.3</span></div>
+          <div class="bar direct"><span>Intangles</span><span class="track"><span class="fill" style="width:46%"></span></span><span class="v">2.3</span></div>
+          <div class="bar direct"><span>Tagbox</span><span class="track"><span class="fill" style="width:34%"></span></span><span class="v">1.7</span></div>
+          <div class="bar direct"><span>iTriangle</span><span class="track"><span class="fill" style="width:32%"></span></span><span class="v">1.6</span></div>
+        </div></div>
+        <div class="bar-group"><h3>Indirect and adjacent</h3><div class="bars">
+          <div class="bar"><span>Tive</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="v">4.0</span></div>
+          <div class="bar"><span>Samsara</span><span class="track"><span class="fill" style="width:76%"></span></span><span class="v">3.8</span></div>
+          <div class="bar"><span>Ather</span><span class="track"><span class="fill" style="width:74%"></span></span><span class="v">3.7</span></div>
+          <div class="bar"><span>Verkada</span><span class="track"><span class="fill" style="width:70%"></span></span><span class="v">3.5</span></div>
+          <div class="bar"><span>Zoho</span><span class="track"><span class="fill" style="width:68%"></span></span><span class="v">3.4</span></div>
+          <div class="bar"><span>Motive</span><span class="track"><span class="fill" style="width:62%"></span></span><span class="v">3.1</span></div>
+          <div class="bar"><span>Geotab</span><span class="track"><span class="fill" style="width:62%"></span></span><span class="v">3.1</span></div>
+          <div class="bar"><span>Particle</span><span class="track"><span class="fill" style="width:60%"></span></span><span class="v">3.0</span></div>
+          <div class="bar"><span>Tulip</span><span class="track"><span class="fill" style="width:58%"></span></span><span class="v">2.9</span></div>
+          <div class="bar"><span>Litmus</span><span class="track"><span class="fill" style="width:58%"></span></span><span class="v">2.9</span></div>
+        </div></div>
+        <p class="muted" style="margin-top:1rem;font-size:.88rem">Bar length = mean lens score out of 5.</p>
+      </div>
+      <div style="display:grid;gap:1.25rem;align-content:start">
+        <h3>Best in set, by lens</h3>
+        <ul class="points">
+          <li><b>Navigation:</b> <span>Tive. Every menu part carries a one-line job.</span></li>
+          <li><b>Explaining the product:</b> <span>Ather (spec, then why it matters) and Geotab (install sentence).</span></li>
+          <li><b>Proof:</b> <span>Tulip. Arrow plus number plus named customer: "↓66% defects".</span></li>
+          <li><b>Lead flow:</b> <span>Verkada (30-day hardware trial, shipped free both ways), Tive (two fields), Zoho (demo account).</span></li>
+          <li><b>Mobile and speed:</b> <span>Tive and Zoho.</span></li>
+          <li><b>Dashboard:</b> <span>Geotab. Rules raise exceptions; sample data until your devices arrive.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:3rem 0 1rem">Nielsen's 10 heuristics: worst problem seen per brand (severity 0 to 4)</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Brand</th><th class="num">H1 status</th><th class="num">H2 language</th><th class="num">H3 control</th><th class="num">H4 consistency</th><th class="num">H5 errors</th><th class="num">H6 recognition</th><th class="num">H7 efficiency</th><th class="num">H8 minimal</th><th class="num">H10 help</th></tr></thead>
+        <tbody id="nielsen"></tbody>
+      </table>
+    </div>
+    <div class="legend"><span><i class="s1"></i>0–1 cosmetic</span><span><i class="s2" style="background:var(--r1)"></i>2 minor</span><span><i style="background:var(--r4)"></i>3 major: loses trust or blocks a task</span><span>H9 (error recovery) was not observable without submitting forms.</span></div>
+    <p class="prose" style="margin-top:1.5rem">Consistency (H4) is the weakest heuristic across the whole category, and the cause is usually content, not design: one number stated three ways, one button label going to two places, one product with three names. The skill answers it with content rules: one claims register, one destination per CTA label, one name per product.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Information structure</p><h2>The nuances that decide whether a buyer finds the way</h2></div>
+    <div class="cols">
+      <ol class="points">
+        <li><div><b>Three doors are table stakes; the first door sets the voice.</b> <span>Everyone offers product, need and industry. A problem-first brand leads with problems, keeps products one click away.</span></div></li>
+        <li><div><b>Name the parts of the offer as jobs.</b> <span>Device, platform, people: "the box we fit, the screen you watch, the team that helps".</span></div></li>
+        <li><div><b>Engineers' links live inside the buyer's menu.</b> <span>Supported hardware and API docs inside Products, not a top-level "Developers".</span></div></li>
+        <li><div><b>A "Featured" list of nouns catches searchers.</b> <span>Motive lists the ten words people search for: fuel sensor, dash cam.</span></div></li>
+        <li><div><b>The utility bar is the device's life after the sale.</b> <span>Log in, support ticket, device status, returns.</span></div></li>
+      </ol>
+      <ol class="points" start="6" style="counter-reset:n 5">
+        <li><div><b>One page skeleton per product type.</b> <span>Problem, how it works, what you get, which one, proof, FAQ, next step.</span></div></li>
+        <li><div><b>Anchor bars on long hardware pages.</b> <span>The table of contents procurement needs, and it must never point nowhere.</span></div></li>
+        <li><div><b>Calculators sit next to the product they justify,</b> <span>not buried in Resources.</span></div></li>
+        <li><div><b>Industry pages are product maps.</b> <span>Every pain in the hero needs a section below it.</span></div></li>
+        <li><div><b>Compliance deserves its own door in India.</b> <span>AIS-140 and GST e-invoicing are buying filters; nobody gives them a menu entry.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Explaining simply</p><h2>How the best make a unique product easy to grasp</h2><p class="prose muted">Twelve techniques from the audit and Mobbin, each written as the AID version the skill now asks for. Sample customers and figures below are illustrations, not claims.</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Technique</th><th>Best example</th><th>The AID IoT version</th></tr></thead>
+        <tbody>
+          <tr><td><b>Install sentence</b></td><td>Geotab: plugs into the OBD II port; the port stays usable for mechanics</td><td>"Clips onto the OBD port in two minutes. Your mechanic can still use the port."</td></tr>
+          <tr><td><b>Where it sits</b></td><td>Litmus: between machines and enterprise systems</td><td>IIoT Bridge: "Sits between your machines and your ERP."</td></tr>
+          <tr><td><b>Numbered mechanism</b></td><td>Tive: Monitor, Catch, Prove</td><td>Sense, Tell, Prove, or the real number of steps (never a forced three)</td></tr>
+          <tr><td><b>Show the output</b></td><td>Fleetx fuel alert cards</td><td>The exact WhatsApp message AID Fresh sends, then the manager's reply</td></tr>
+          <tr><td><b>Selector by need</b></td><td>Tive: Range · Sensors · Best for</td><td>"Best for: a reefer truck / a cold room / a pharmacy fridge"</td></tr>
+          <tr><td><b>Spec becomes consequence</b></td><td>Ather: torque figure, then "take off in a blink"</td><td>"IP67. Survives a monsoon and a pressure wash."</td></tr>
+          <tr><td><b>Take it apart</b></td><td>T1 Energy, Atlas, Mercury (Mobbin): exploded layers with an accordion</td><td>Exploded device left, layer list right; opening a layer tints it copper</td></tr>
+          <tr><td><b>Layer menu</b></td><td>Particle: the menu is the architecture</td><td>One "How AID fits together" diagram reused in menu, page and datasheet</td></tr>
+          <tr><td><b>Arrow-metric chip</b></td><td>Tulip: "↓66% product defects"</td><td>Direction, number, period, named customer, link to the story</td></tr>
+          <tr><td><b>Sample-data empty state</b></td><td>Geotab</td><td>New dashboards open on a labelled sample fleet or cold room</td></tr>
+          <tr><td><b>Demo account</b></td><td>Zoho</td><td>A public read-only AID demo, linked from every product page</td></tr>
+          <tr><td><b>Works with what you have</b></td><td>Verkada, Geotab</td><td>"Already have trackers? We can read most of them." (only if true)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Creative aspects</p><h2>What to borrow, shown in AID's own materials</h2><p class="prose muted">Small working sketches of four patterns the skill adopts. All values are samples.</p></div>
+    <div class="demo">
+      <div class="panel">
+        <div class="plate" role="img" aria-label="A copper gradient plate with a dashboard card resting on it">
+          <div class="ui"><div class="row"><span>Cold room 2</span><b>4.2 °C</b></div><div class="row"><span>Door</span><b>Closed</b></div><div class="row"><span>Updated</span><b>1 min ago</b></div></div>
+        </div>
+        <h3>Gradient as a plate, once per page</h3>
+        <p class="muted">Stripe and Linear keep gradients behind the product or as a thin edge. Copper family only, always resolving into paper, never behind body text, never a glow.</p>
+      </div>
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem"><span class="chip"><b>↓18%</b> diesel loss · 6 months · 42 trucks</span><span class="chip"><b>↓63%</b> excursions · one season</span></div>
+        <h3>Proof as arrow-metric chips</h3>
+        <p class="muted">Typographic, so it works on the site, in slides and in print. Every chip carries a period and a source in the claims register, or it is not shown.</p>
+      </div>
+      <div class="panel">
+        <p class="alert-sentence">If <span class="slot">Cold room 2</span> goes above <span class="slot data">8 °C</span> for <span class="slot data">10 min</span>, tell <span class="slot">Ravi</span> by <span class="slot">WhatsApp</span>.</p>
+        <h3>Alert rules read as a sentence</h3>
+        <p class="muted">From Toggl's rule builder on Mobbin. Plant heads set rules in words; engineers get an "Advanced" view.</p>
+      </div>
+      <div class="panel">
+        <p style="font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em">Milk spoils between the chiller and the shelf. <span style="color:var(--ink-2)">AID Fresh tells you the minute it starts.</span></p>
+        <h3>Two-tone, problem-first headline</h3>
+        <p class="muted">The problem in ink, the answer in secondary ink. One line carries both, with no eyebrow, no gradient text and no single coloured word.</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:3rem">
+      <ul class="points">
+        <li><b>Copper as material and line, not a flood.</b> <span>Macro shots of coil and trace, 1.5 px copper line drawings, copper on the one primary action.</span></li>
+        <li><b>Hairlines and corner ticks carry structure.</b> <span>Sana, Rivian and Daylight feel engineered through lines, not shadows.</span></li>
+        <li><b>An assurance strip under the hero.</b> <span>Humble's manufacturing page answers a plant head's fear of disruption in four short, true lines.</span></li>
+      </ul>
+      <ul class="points">
+        <li><b>A route drawing itself across India.</b> <span>A scroll-driven SVG map (GSAP DrawSVG + MotionPath, no map API) becomes AID's signature fleet and cold-chain story.</span></li>
+        <li><b>Helpful content as brand.</b> <span>Samsara's free flood-conditions map. An AID version: a monsoon cold-chain checklist.</span></li>
+        <li><b>Operational openness in the footer.</b> <span>Status page, support hours and platform SLA (only when true).</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Creative elements</p><h2>66 components from 21st.dev and its neighbours, sorted by what they explain</h2><p class="prose muted">Sources: 21st.dev, Magic UI, Aceternity, shadcn blocks, Origin UI, Kokonut UI, Motion Primitives, Cult UI, React Bits, Codrops. Test: it must carry information a still image cannot, and survive re-skinning to copper, warm neutrals, small corners and no glow.</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>What it communicates</th><th>Element</th><th>AID use</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Data flowing</td><td>Animated Beam (Magic UI, MIT)</td><td>Sensor → gateway → cloud → app, pulse at the real reporting cadence</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>How a device works</td><td>Sticky scroll reveal (Cult UI, MIT)</td><td>"How it works" on every product page</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>Layers of a platform</td><td>Exploded layer stack (Codrops, MIT)</td><td>Device, connectivity, platform, apps, integrations</td><td><span class="tag t-adapt">Adapt</span></td></tr>
+          <tr><td>Before and after</td><td>Image Comparison (Motion Primitives, MIT)</td><td>Paper logbook vs live dashboard</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>What changed</td><td>Boarding-pass roll with the old value struck through (Kokonut, MIT)</td><td>ETA 16:40, was 16:10; dock reassigned</td><td><span class="tag t-adapt">Adapt</span></td></tr>
+          <tr><td>Live reading</td><td>Sliding Number (Motion Primitives, MIT)</td><td>Hero reading; telemetry (only changed digits move)</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>Events arriving</td><td>Animated List (Magic UI, MIT)</td><td>Alert feed with real event copy, four visible at most</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>Route and geography</td><td>Scroll-driven SVG map route (Codrops 2026)</td><td>Plant to depot to city, events along the route</td><td><span class="tag t-adapt">Adapt</span></td></tr>
+          <tr><td>Reliability over time</td><td>Uptime Card (Kokonut, MIT)</td><td>Platform availability, device connectivity history</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>Intensity over time</td><td>Heatmap (Cult UI, MIT), stepped copper ramp</td><td>A season of cold-room temperatures</td><td><span class="tag t-use">Use</span></td></tr>
+          <tr><td>"We are global"</td><td>Globes, orbiting circles, icon clouds</td><td>None: vague, and AID's story is India-first and precise</td><td><span class="tag t-avoid">Avoid</span></td></tr>
+          <tr><td>Atmosphere</td><td>Aurora, meteors, beams, spotlight, glowing borders, bento grids</td><td>None: the effect is the whole component</td><td><span class="tag t-avoid">Avoid</span></td></tr>
+          <tr><td>Big numbers</td><td>Count-up tickers</td><td>None: they show "0 +" when scripts are slow; render the final number</td><td><span class="tag t-avoid">Avoid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose muted" style="margin-top:1rem">The full catalogue (licences, weights, adaptation notes) is in the skill, section 16.4. Aceternity allows use on our own site but not redistribution; React Bits is MIT with Commons Clause; 21st.dev items with no stated licence are ideas only.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">AI slop</p><h2>What "AI slop" means, and the AID position</h2>
+      <p class="lead prose">It is not one style. It is the set of defaults a model reaches for when a brief leaves a choice open. A scan of 1,590 Show HN sites found 22% showing four or more of 16 such patterns; uncustomised shadcn appeared on about one site in four.</p></div>
+    <div class="callout prose"><b>Working definition in the skill:</b> a tell is a choice that appears whatever the subject, could be swapped onto a competitor's page unchanged, and says nothing about AID's products, customers or sites. Removing it is not enough; replace it with a choice only AID would make.</div>
+    <div class="cols" style="margin-top:2rem">
+      <ul class="points">
+        <li><b>Layout:</b> <span>centred badge-headline-two-buttons hero, eyebrow above every heading, three equal icon cards, fake 01/02/03, the same section rhythm repeated.</span></li>
+        <li><b>Colour and type:</b> <span>purple gradients, gradient headline text, glows, glass, Inter or Space Grotesk, one coloured or italic word, ALL CAPS labels.</span></li>
+        <li><b>Components:</b> <span>default shadcn (zinc, 10 px corners, soft ring, shadowed cards), Lucide at 2 px, zap/rocket/sparkles icons, spinners, missing empty and error states.</span></li>
+      </ul>
+      <ul class="points">
+        <li><b>Imagery:</b> <span>glowing network meshes over cities, holograms, poreless faces, garbled text, teal-and-orange grade.</span></li>
+        <li><b>Motion:</b> <span>fade-up on every section, hover lift on every card, endless pulses and shimmer, parallax everywhere.</span></li>
+        <li><b>Copy:</b> <span>em dashes (about 10× the human rate), "not just X but Y", filler triads, "The result? …", seamless, unlock, elevate, leverage.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Motion, 3D and speed</p><h2>Motion-led, but light enough for a ₹12,000 phone on 4G</h2></div>
+    <div class="flow">
+      <div><span class="chapter">Sense</span><b>The subject appears</b><span class="muted">Device or reading enters, 500 ms, decelerating</span></div>
+      <div><span class="chapter">Connect</span><b>The link draws</b><span class="muted">Line or signal, 320 ms, after an 80 ms beat</span></div>
+      <div><span class="chapter">Decide</span><b>The outcome resolves</b><span class="muted">Alert, number or action, 200 ms</span></div>
+    </div>
+    <p class="prose muted" style="margin-top:.9rem">The logo's own order (sense, connect, decide) becomes the choreography for every story: one lead element per beat, never more than three beats in a viewport.</p>
+    <div class="cols" style="margin-top:2.5rem">
+      <ul class="points">
+        <li><b>Lightest tool first.</b> <span>CSS scroll-driven animation (now in all three main browsers), then Motion for components, then GSAP + ScrollTrigger (free, 44 KB) only for pinned stories.</span></li>
+        <li><b>Pre-rendered before real-time.</b> <span>Stills, short video or image sequences for linear stories; three.js only where the user turns or explodes the device. Spline (about 1 MB) and Babylon (about 1.6 MB) runtimes are ruled out.</span></li>
+        <li><b>Three states for everything that moves.</b> <span>Full, simplified, static. Unknown devices get simplified; Save-Data and reduced motion get the static, complete version.</span></li>
+      </ul>
+      <ul class="points">
+        <li><b>One 3D family.</b> <span>50 mm camera at 30° and 20°, one studio light set-up, shared materials with a single copper accent, exploded gaps of 0.25× device height, seven labels at most.</span></li>
+        <li><b>Budgets.</b> <span class="data">LCP ≤ 2.5 s · JS ≤ 170 KB · HTML ≤ 150 KB · model ≤ 400 KB on mobile</span></li>
+        <li><b>No smooth-scroll libraries, no scroll-jacking, no count-ups.</b> <span>Native scroll, every scroll position a valid frame, scrolling up rewinds.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">The skill</p><h2>Where all of this went</h2><p class="prose muted">One file, <span class="data">packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md</span>, loaded in this repo and shipped with every AID IoT export.</p></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Part</th><th>What it gives an agent or a person</th></tr></thead>
+        <tbody>
+          <tr><td><b>Modes</b></td><td>Plan (page plan before any build), build, review (scored report), learn (owner-approved rules merged back)</td></tr>
+          <tr><td><b>13 hard rules</b></td><td>Tokens only, AA contrast, every breakpoint from 320 to 1920 px, voice check, no invented claims, designed reduced motion, performance budget, light only, brand isolation, accessibility, logo, licences, anti-slop bans</td></tr>
+          <tr><td><b>Architecture</b></td><td>Navigation (Solutions written as problems, Industries, Products), URL scheme, internal linking, build order, ten page templates with section order, the "Tell us the problem" flow</td></tr>
+          <tr><td><b>Visual system</b></td><td>Copper roles and values with contrast, six gradient tokens and nine rules, fluid type scale, section rhythm, depth without glow, radius roles, logo rules</td></tr>
+          <tr><td><b>Making things</b></td><td>Tabler icons at 1.5 px shared by every brand, "field drawings" illustration spec, image prompt structure and reject list, 3D family spec, motion tokens and scroll-story rules, shadcn bridge and variants, creative-element catalogue</td></tr>
+          <tr><td><b>Checking things</b></td><td>Taste rubric T1–T10 with a pass line, report format, and <span class="data">audit.mjs</span>: copy, code and page checks at eight widths plus reduced motion, tested against a page with planted faults</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="chapter">Your call</p><h2>Choices the skill made that need your yes</h2><p class="prose muted">These follow the research but you did not decide them. Each is one line in the skill to change.</p></div>
+    <div class="decide">
+      <div><span>Corners: 2 / 4 / 8 / 12 px, no pill buttons</span><span>Engineered, precise hardware feel. Mobbin's softer 12–20 px media corners and pill buttons were the alternative.</span></div>
+      <div><span>Tabler as the one icon set for every brand</span><span>Widest coverage (sensor, radar, satellite, forklift, temperature), MIT, adjustable stroke. Lucide rejected as the shadcn default.</span></div>
+      <div><span>"Field drawings" as the illustration style</span><span>Service-manual line drawings, no characters. Every people-illustration library was rejected as the old SaaS look.</span></div>
+      <div><span>No eyebrow labels</span><span>Except one live-data line above a hero headline. The design-system research wanted eyebrows; the slop research bans them.</span></div>
+      <div><span>Navigation: Solutions (as problems) first</span><span>The audit's problem-first order, with Products one click away and a Featured list of search nouns.</span></div>
+      <div><span>Logo colours only inside the mark</span><span>They fail contrast as text (2.0–3.3:1). Rare brand moments may echo them softly inside the copper gradient.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <div class="sec-head"><h2>Next steps</h2></div>
+    <ol class="points">
+      <li><div><b>Say yes or change the six choices above.</b> <span>They sit in the skill now. Agents will copy whatever it says, so they should be right before any page is built.</span></div></li>
+      <li><div><b>Write Copper, the gradients, fluid type, section rhythm, motion and elevation into the library's tokens.</b> <span>Today the skill lists the values. Once they are tokens, one change propagates everywhere and the contrast check proves them.</span></div></li>
+      <li><div><b>Build the Home page with the skill, then run its own review on it.</b> <span>A rule is only proven when it produces a good page; Home sets the visual system for every template after it.</span></div></li>
+      <li><div><b>Fill the claims register with leadership.</b> <span>Proof, reply time and pilot terms are placeholders, and correct proof is the clearest gap the audit found.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Sources: AID workspace research reports 07 and 16–21, 28 November 2026. Scores are one evaluator's judgement; visual and motion lenses are inferred from page source, and dashboard lenses from public documentation. Example customers and numbers on this page are illustrations.</div></footer>
+
+<script>
+const rows = [
+  ["Fleetx",[2,2,2,3,2,2,1,2,2]],["LocoNav",[2,1,1,3,3,2,1,2,2]],["iTriangle",[1,3,1,3,3,3,1,3,1]],
+  ["Intangles",[2,2,1,3,2,2,1,3,2]],["Tagbox",[3,2,2,2,null,2,1,2,3]],["Samsara",[1,1,1,2,1,1,1,2,1]],
+  ["Motive",[1,2,2,2,1,1,1,1,1]],["Geotab",[1,1,1,2,2,1,1,2,1]],["Verkada",[1,1,1,2,1,2,1,2,1]],
+  ["Particle",[1,2,1,2,1,1,1,2,1]],["Tulip",[1,2,1,2,1,2,1,2,2]],["Litmus",[1,2,1,1,1,2,1,2,2]],
+  ["Tive",[3,1,1,2,1,2,1,1,1]],["Zoho",[1,2,1,2,2,1,1,2,1]],["Ather",[1,1,2,1,1,1,1,1,1]]
+];
+const direct = new Set(["Fleetx","LocoNav","iTriangle","Intangles","Tagbox"]);
+document.getElementById("nielsen").innerHTML = rows.map(([b, v]) =>
+  `<tr><td>${b}${direct.has(b) ? ' <span class="muted" style="font-size:.8rem">India</span>' : ''}</td>` +
+  v.map(n => n === null ? '<td class="num sx">–</td>' : `<td class="num"><span class="sev s${n}">${n}</span></td>`).join("") + "</tr>").join("");
+</script>
