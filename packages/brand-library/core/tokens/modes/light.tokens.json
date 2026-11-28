@@ -3,53 +3,81 @@
   "color": {
     "text": {
       "primary": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "secondary": {
-        "$value": "{color.neutral.700}"
+        "$value": "{brand.neutral.700}"
       },
       "muted": {
-        "$value": "{color.neutral.600}"
+        "$value": "{brand.neutral.600}"
       },
       "inverse": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "link": {
         "$value": "{brand.color.primary.base}"
       },
       "on-action": {
         "$value": "{brand.color.primary.on}"
+      },
+      "placeholder": {
+        "$value": "{brand.neutral.600}",
+        "$description": "Placeholder text in empty fields (≥4.5:1 on fields)."
+      },
+      "disabled": {
+        "$value": "{brand.neutral.500}",
+        "$description": "Disabled control label or value. Exempt from contrast rules; keep it legible."
+      },
+      "link-hover": {
+        "$value": "{brand.color.primary.hover}",
+        "$description": "Link on hover and focus."
       }
     },
     "surface": {
       "canvas": {
-        "$value": "{color.neutral.50}"
+        "$value": "{brand.neutral.50}"
       },
       "default": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "raised": {
-        "$value": "{color.neutral.0}"
+        "$value": "{brand.neutral.0}"
       },
       "sunken": {
-        "$value": "{color.neutral.100}"
+        "$value": "{brand.neutral.100}"
       },
       "inverse": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "brand": {
         "$value": "{brand.color.primary.subtle}"
+      },
+      "disabled": {
+        "$value": "{brand.neutral.100}",
+        "$description": "Disabled control fill."
+      },
+      "selected": {
+        "$value": "{brand.color.primary.subtle}",
+        "$description": "Selected tab, nav item, row or toggle."
       }
     },
     "border": {
       "subtle": {
-        "$value": "{color.neutral.100}"
+        "$value": "{brand.neutral.100}"
       },
       "default": {
-        "$value": "{color.neutral.200}"
+        "$value": "{brand.neutral.200}"
       },
       "strong": {
-        "$value": "{color.neutral.500}"
+        "$value": "{brand.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{brand.neutral.200}",
+        "$description": "Disabled control boundary."
+      },
+      "selected": {
+        "$value": "{brand.color.primary.base}",
+        "$description": "Indicator line for the selected tab or nav item (≥3:1)."
       }
     },
     "action": {
@@ -66,16 +94,16 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.neutral.0}"
+          "$value": "{brand.neutral.0}"
         },
         "bg-hover": {
-          "$value": "{color.neutral.100}"
+          "$value": "{brand.neutral.100}"
         },
         "fg": {
-          "$value": "{color.neutral.900}"
+          "$value": "{brand.neutral.900}"
         },
         "border": {
-          "$value": "{color.neutral.300}"
+          "$value": "{brand.neutral.500}"
         }
       },
       "accent": {
@@ -155,7 +183,31 @@
         }
       },
       "neutral": {
-        "$value": "{color.neutral.400}"
+        "$value": "{brand.neutral.400}"
+      }
+    },
+    "chrome": {
+      "$description": "Application chrome: the shell around the work (side rail, app header, status bar). A second neutral layer, darker than content in light and dark modes so the work area reads as the page. Text on it uses chrome.text; the current place uses chrome.accent.",
+      "bg": {
+        "$value": "{brand.neutral.950}"
+      },
+      "raised": {
+        "$value": "{brand.neutral.900}"
+      },
+      "selected": {
+        "$value": "{brand.neutral.800}"
+      },
+      "text": {
+        "$value": "{brand.neutral.50}"
+      },
+      "text-muted": {
+        "$value": "{brand.neutral.400}"
+      },
+      "border": {
+        "$value": "{brand.neutral.800}"
+      },
+      "accent": {
+        "$value": "{brand.color.primary-dark.base}"
       }
     }
   }

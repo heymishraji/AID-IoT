@@ -31,7 +31,9 @@ Single entry point for people and agents. Paths are relative to this package fol
 | Token sources: shared core | `core/tokens/` (primitives, semantic, modes, density, protected) |
 | Token sources: one brand | `brands/<id>/tokens/` (palette + brand roles) |
 | Which token to use for what | `$description` fields in the token JSON; `docs/LIBRARY.md` § Tokens |
-| Reference component CSS | `core/components/components.css` |
+| Reference component CSS | `core/components/components.css` (page parts) and `core/components/app.css` (product UI: shell, rail, panels, alerts) |
+| Tokens in TypeScript or a canvas library (map, chart) | `dist/<id>/js/tokens.js` + `tokens.d.ts` |
+| React components that use this library | `@aid/ui-react` (AID workspace: `packages/ui-react/`) |
 | Fonts: which face for what, loading, matching sizes in Figma/Slides/Canva | `core/fonts/README.md` |
 | See every token rendered, switch brand/mode/density | `examples/token-preview.html` |
 

@@ -150,6 +150,7 @@ const page = `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+p,li,dd,figcaption{text-wrap:pretty}
 :root{
   --bg:#F4F2EE; --surface:#FFFFFF; --ink:#1B1A18; --muted:#5E5B56; --line:#E2DED7; --soft:#ECE9E3;
   --focus:#525DBD; --pill:#ECE9E3; --aid-mark-accent:#B1582B;
@@ -181,12 +182,12 @@ a{color:inherit}
 @media (max-width:900px){.top nav{display:none}}
 .theme{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 @media (min-width:901px){.theme{margin-left:12px}}
-.theme button{font:500 13px "Archivo",sans-serif;border:0;background:none;color:var(--muted);min-height:38px;min-width:44px;padding:0 12px;border-radius:999px;cursor:pointer}
+.theme button{font:500 13px "Archivo",sans-serif;border:0;background:none;color:var(--muted);min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;cursor:pointer}
 .theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 h1{font:700 clamp(32px,5vw,52px)/1.05 "Archivo",sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 h2{font:700 clamp(24px,3vw,32px)/1.15 "Archivo",sans-serif;letter-spacing:-.01em;margin:0 0 8px}
 h3{font:600 20px/1.25 "Archivo",sans-serif;margin:0}
-h4{font:600 16px/1.3 "Archivo",sans-serif;margin:0 0 8px}
+h4,.mcard h3{font:600 16px/1.3 "Archivo",sans-serif;margin:0 0 8px}
 p{margin:0 0 12px;max-width:68ch}
 code,.num{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 code{font-size:.8em;background:var(--pill);padding:2px 6px;border-radius:6px;font-weight:500}
@@ -222,7 +223,7 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 @media (max-width:760px){.grounds{grid-template-columns:1fr}}
 .ramp{display:flex;align-items:flex-end;gap:14px;padding:16px;border-radius:12px;flex-wrap:wrap;border:1px solid rgba(128,128,128,.18)}
 .ramp figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.ramp figcaption{font:500 11px "Atkinson Hyperlegible Next",sans-serif;opacity:.6}
+.ramp figcaption{font:500 11px "Atkinson Hyperlegible Next",sans-serif;opacity:.75}
 @media (max-width:420px){.ramp figure:first-child svg{width:96px;height:96px}}
 .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 @media (max-width:760px){.chips{grid-template-columns:repeat(3,1fr)}}
@@ -274,6 +275,8 @@ tr.total th{font-weight:700}
 .superpanel h3{font:700 clamp(24px,3vw,34px)/1.1 "Archivo",sans-serif;margin:6px 0 10px}
 .superpanel .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;margin-top:8px;text-decoration:none}
 .superpanel.def .cta{border-radius:4px;letter-spacing:.02em}
+/* Fixed-ground panels: text colours belong to the panel, never to the page mode. */
+.superpanel p,.mcard .superpanel p{color:inherit}
 .list{list-style:none;padding:0;margin:12px 0 0}
 .list li{display:flex;gap:10px;align-items:baseline;margin:0 0 8px}
 .list li svg{flex:none;transform:translateY(1px)}
@@ -379,7 +382,7 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px}
       <p>Round caps, open gaps, one warm accent on the apex node (Copper shown). Motion flows: a signal travels sense → connect → decide.</p>
     </div>
     <div class="panel def">
-      <p class="eyebrow" style="color:#7C8891">AID Defence · closed, sharp, dark</p>
+      <p class="eyebrow" style="color:#9AA6AF">AID Defence · closed, sharp, dark</p>
       <div class="big">${K.mark('facet', { size: 132, master: 'large', title: 'AID Defence symbol, Facet' })}${K.lockup('aid-defence', 'facet', { height: 56 })}</div>
       <p>Same nodes on the same skeleton; links cut square to each corner, gaps tighter, one restrained accent (Brass shown). Motion is step-wise, like a briefing.</p>
     </div>
@@ -419,31 +422,31 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px}
   <h2>Parts of the mark, everywhere</h2>
   <p>Every element below is made only of the mark's own parts — the node, the link, the gap and the 60° lattice the skeleton sits on — so a glimpse of any one of them recalls the whole.</p>
   <div class="kit">
-    <div class="mcard"><h4>Pattern tiles (seamless)</h4><p>All three sit on the 60° lattice. <code>AIDLogo.pattern('lattice' | 'marks' | 'nodes', {color, opacity})</code></p>
+    <div class="mcard"><h3>Pattern tiles (seamless)</h3><p>All three sit on the 60° lattice. <code>AIDLogo.pattern('lattice' | 'marks' | 'nodes', {color, opacity})</code></p>
       <div class="patterns">
         <figure><div class="tilebox" style="background:#FDF9F4 ${K.pattern('lattice', { color: '#8D3700', opacity: 0.22 })}"></div><figcaption>Lattice: a field of nodes, a few joined</figcaption></figure>
         <figure><div class="tilebox" style="background:#071117 ${K.pattern('marks', { color: '#E9C67D', opacity: 0.16 })}"></div><figcaption>Marks: the symbol tessellated</figcaption></figure>
         <figure><div class="tilebox" style="background:#FDF9F4 ${K.pattern('nodes', { color: '#181612', opacity: 0.16 })}"></div><figcaption>Nodes: quiet texture for print grounds</figcaption></figure>
       </div>
     </div>
-    <div class="mcard"><h4>Divider, bullets and steps</h4><p>The divider is the base of the mark stretched: node, link, node. Bullets are nodes; a process list is nodes joined by links, the last node lit.</p>
+    <div class="mcard"><h3>Divider, bullets and steps</h3><p>The divider is the base of the mark stretched: node, link, node. Bullets are nodes; a process list is nodes joined by links, the last node lit.</p>
       <div style="--aid-mark-accent:#B1582B">${K.divider()}</div>
       <ul class="list"><li>${K.bullet()}<span>Understood first: we listen before we specify.</span></li><li>${K.bullet()}<span>Built to fit: device, link and platform in-house.</span></li><li>${K.bullet({ accent: true })}<span>The accent node marks the one thing to act on.</span></li></ul>
       <ol class="steps"><li><span><b>Sense</b> · sensors installed on 40 cold rooms</span></li><li><span><b>Connect</b> · LoRaWAN gateway, 3 sites</span></li><li><span><b>Decide</b> · alerts to the duty manager</span></li></ol>
       <div style="margin-top:6px">${K.divider({ brand: 'aid-defence' })}</div>
     </div>
-    <div class="mcard" style="grid-column:1/-1"><h4>Supergraphic (hero)</h4><p>The mark at architectural scale, cropped off the edge. Defence adds bearing lines converging on the fix — navigation, not targeting: no crosshair, no centre reticle.</p>
+    <div class="mcard" style="grid-column:1/-1"><h3>Supergraphic (hero)</h3><p>The mark at architectural scale, cropped off the edge. Defence adds bearing lines converging on the fix — navigation, not targeting: no crosshair, no centre reticle.</p>
       <div class="duo" style="margin-top:0">
-        <div class="superpanel iot">${K.supergraphic('aid-iot')}<div class="copy"><p class="eyebrow" style="color:#5E5B56">AID IoT</p><h3>Tell us the problem.</h3><p style="margin:0">We build the device, the link and the platform to fit it.</p><a class="cta" href="#kit" style="background:#181612;color:#FDF9F4">Tell us the problem</a></div></div>
-        <div class="superpanel def" style="color:#D9E7F1">${K.supergraphic('aid-defence')}<div class="copy"><p class="eyebrow" style="color:#7C8891">AID DEFENCE</p><h3>Any requirement, answered clearly.</h3><p style="margin:0">Indigenous navigation and systems, discussed in private.</p><a class="cta" href="#kit" style="background:#E9C67D;color:#071117">Request a private briefing</a></div></div>
+        <div class="superpanel iot" style="color:#181612">${K.supergraphic('aid-iot')}<div class="copy"><p class="eyebrow" style="color:#5E5B56">AID IoT</p><h3>Tell us the problem.</h3><p style="margin:0">We build the device, the link and the platform to fit it.</p><a class="cta" href="#kit" style="background:#181612;color:#FDF9F4">Tell us the problem</a></div></div>
+        <div class="superpanel def" style="color:#D9E7F1">${K.supergraphic('aid-defence')}<div class="copy"><p class="eyebrow" style="color:#9AA6AF">AID DEFENCE</p><h3>Any requirement, answered clearly.</h3><p style="margin:0">Indigenous navigation and systems, discussed in private.</p><a class="cta" href="#kit" style="background:#E9C67D;color:#071117">Request a private briefing</a></div></div>
       </div>
     </div>
-    <div class="mcard"><h4>Network motif behind data</h4><p>Jittered 60° lattice; links obey the gap rule, a few nodes lit. Low contrast so numbers stay first. <code>AIDLogo.network()</code></p>
+    <div class="mcard"><h3>Network motif behind data</h3><p>Jittered 60° lattice; links obey the gap rule, a few nodes lit. Low contrast so numbers stay first. <code>AIDLogo.network()</code></p>
       <div class="datacard iot">${K.network({ width: 640, height: 300, opacity: 0.22 })}<div class="stat"><span class="eyebrow" style="margin:0">Cold-chain fleet · live</span><b>128</b><span class="num" style="font-size:14px">sensors online · 2 need attention</span></div></div>
     </div>
-    <div class="mcard"><h4>Icon frames</h4><p>The frame line breaks around a node at the apex — the gap rule again. IoT: circle. Defence: square.</p>
+    <div class="mcard"><h3>Icon frames</h3><p>The frame line breaks around a node at the apex — the gap rule again. IoT: circle. Defence: square.</p>
       <div class="frames" style="color:var(--ink)">${['signal', 'pin', 'chart'].map((k) => K.iconFrame(icons[k], { size: 64 })).join('')}<span style="width:12px"></span>${['signal', 'pin', 'chart'].map((k) => K.iconFrame(icons[k], { size: 64, brand: 'aid-defence' })).join('')}</div>
-      <h4 style="margin-top:16px">Data-state glyphs</h4><p>Built from the three nodes. Meaning is in the shape (rings, links, a break), so they work in one colour; status colour is optional via <code>--aid-state-*</code>.</p>
+      <h3 style="margin-top:16px">Data-state glyphs</h3><p>Built from the three nodes. Meaning is in the shape (rings, links, a break), so they work in one colour; status colour is optional via <code>--aid-state-*</code>.</p>
       <div class="states">${K.states.map((s) => `<figure style="background:#FBF8F3;color:#1B1A18;--aid-state-alert:#C2410C;--aid-state-connected:#B1582B"><div class="pair">${K.stateGlyph(s, { size: 32 })}${K.stateGlyph(s, { size: 16 })}</div><figcaption>${s}</figcaption></figure>`).join('')}</div>
       <div class="states" style="margin-top:8px">${K.states.map((s) => `<figure style="background:#0F1012;color:#ECEAE6;--aid-state-alert:#F97316;--aid-state-connected:#E9C67D;--aid-state-alert-on:#0F1012"><div class="pair">${K.stateGlyph(s, { size: 32 })}${K.stateGlyph(s, { size: 16 })}</div><figcaption>${s}</figcaption></figure>`).join('')}</div>
     </div>
@@ -456,18 +459,18 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px}
   <p>No morphing: nodes light and links draw in the story's order, sense → connect → decide. AID IoT flows; AID Defence steps. With reduced motion, each piece shows a designed static state.</p>
   <label class="toggle"><input type="checkbox" id="rm"> Preview the reduced-motion states</label>
   <div class="motion" id="motionStages">
-    <div class="mcard"><h4>Loader</h4>
+    <div class="mcard"><h3>Loader</h3>
       <div class="stage" style="background:#FDF9F4;color:#181612;--aid-mark-accent:#B1582B">${K.loader({ size: 64 })}${K.loader({ size: 32, label: false })}</div>
       <div class="stage" style="background:#071117;color:#D9E7F1;--aid-mark-accent:#E9C67D">${K.loader({ size: 64, brand: 'aid-defence' })}${K.loader({ size: 32, brand: 'aid-defence', label: false })}</div>
       <p>IoT: 2.4 s loop; each node lights, then the link to the next draws. Defence: 3.2 s, parts switch on whole, then the fix. Static state: all nodes on, links at 30%.</p>
     </div>
-    <div class="mcard"><h4>Fix acquired</h4>
+    <div class="mcard"><h3>Fix acquired</h3>
       <div class="stage replay" data-kind="success" style="background:#FDF9F4;color:#181612;--aid-mark-accent:#B1582B">${K.success({ size: 96 })}</div>
       <div class="stage replay" data-kind="success-def" style="background:#071117;color:#D9E7F1;--aid-mark-accent:#E9C67D">${K.success({ size: 96, brand: 'aid-defence' })}</div>
       <button class="btn" type="button" data-replay="success">Replay</button>
       <p>Nodes in, links converge, the fix lands at the centre with a closing ring (1.4 s, plays once). Use for "connected", "position fixed", "saved".</p>
     </div>
-    <div class="mcard"><h4>Logo reveal</h4>
+    <div class="mcard"><h3>Logo reveal</h3>
       <div class="stage replay" style="background:#FDF9F4;color:#181612;--aid-mark-accent:#B1582B">${K.reveal('aid-iot', 'beacon', { height: 56 })}</div>
       <div class="stage replay" style="background:#071117;color:#D9E7F1;--aid-mark-accent:#E9C67D">${K.reveal('aid-defence', 'facet', { height: 48 })}</div>
       <button class="btn" type="button" data-replay="reveal">Replay</button>

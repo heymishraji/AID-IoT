@@ -1,14 +1,19 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AID Brand System Research</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
+p,li,dd,figcaption{text-wrap:pretty}
 /* Layout: engineering-datasheet report. Sticky contents rail on wide screens; each section is a numbered sheet.
    Brand colours from the mark encode the architecture: orange = AID parent / shared, green = AID IoT, blue = AID Defense. */
 :root{
   --bg:#F4F5F2; --surface:#FFFFFF; --sunk:#ECEEEA; --ink:#14181C; --muted:#56606A; --line:#D8DCD8;
-  --orange:#B65F00; --orange-mark:#F29A1F; --green:#1E7A35; --green-mark:#3DAA4F; --blue:#2463B8; --blue-mark:#4A8FE7;
+  --orange:#9A4F00; --orange-mark:#F29A1F; --green:#1E7A35; --green-mark:#3DAA4F; --blue:#2463B8; --blue-mark:#4A8FE7;
   --orange-tint:#FBEBD6; --green-tint:#DDF0E1; --blue-tint:#DCE8F8; --warn:#8A4B00; --warn-tint:#FFF1DC;
   --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -81,7 +86,7 @@ tr.hl td{background:var(--orange-tint)}
 .layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;align-items:baseline}
 .layer .label{color:var(--ink)}
 .layer p{color:var(--muted);font-size:.9375rem}
-.layer.src{border-color:var(--orange);box-shadow:inset 4px 0 0 var(--orange-mark)}
+.layer.src{border-color:var(--orange)}
 @media (max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* architecture tree */
@@ -97,7 +102,7 @@ tr.hl td{background:var(--orange-tint)}
 @media (max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .panel ul,.panel ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.9375rem}
-.panel.iot{border-top:3px solid var(--green-mark)} .panel.def{border-top:3px solid var(--blue-mark)} .panel.par{border-top:3px solid var(--orange-mark)}
+.panel.iot{border-color:var(--green-mark)} .panel.def{border-color:var(--blue-mark)} .panel.par{border-color:var(--orange-mark)}
 
 .flag{background:var(--warn-tint);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .flag h3{color:var(--warn);margin:0;font-size:1.0625rem}

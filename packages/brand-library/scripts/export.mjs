@@ -20,7 +20,7 @@ Self-contained export of the AID brand library for **${b.name}** only. Status: D
 
 ## Rules
 - Use tokens, never literal values. Web: link \`dist/${b.id}/css/tokens.css\` and set
-  \`data-brand="${b.id}" data-mode="light|dark|night" data-density="comfortable|compact"\` on <html>.
+  \`data-brand="${b.id}" data-mode="auto|light|dark|night" data-density="comfortable|compact"\` on <html>.
 - Components and templates use semantic tokens only (\`--aid-color-text-primary\`), never
   primitives (\`--aid-color-neutral-*\`, \`--aid-palette-*\`) or hex/rgb values.
 - Protected namespaces (\`status\`, \`focus\`, \`symbology\`, \`classification\`) are owned by core: never override.

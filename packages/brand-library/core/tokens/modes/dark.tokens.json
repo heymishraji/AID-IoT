@@ -3,53 +3,74 @@
   "color": {
     "text": {
       "primary": {
-        "$value": "{color.neutral.50}"
+        "$value": "{brand.neutral.50}"
       },
       "secondary": {
-        "$value": "{color.neutral.300}"
+        "$value": "{brand.neutral.300}"
       },
       "muted": {
-        "$value": "{color.neutral.400}"
+        "$value": "{brand.neutral.400}"
       },
       "inverse": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "link": {
         "$value": "{brand.color.primary-dark.base}"
       },
       "on-action": {
         "$value": "{brand.color.primary-dark.on}"
+      },
+      "placeholder": {
+        "$value": "{brand.neutral.400}"
+      },
+      "disabled": {
+        "$value": "{brand.neutral.500}"
+      },
+      "link-hover": {
+        "$value": "{brand.color.primary-dark.hover}"
       }
     },
     "surface": {
       "canvas": {
-        "$value": "{color.neutral.950}"
+        "$value": "{brand.neutral.950}"
       },
       "default": {
-        "$value": "{color.neutral.900}"
+        "$value": "{brand.neutral.900}"
       },
       "raised": {
-        "$value": "{color.neutral.800}"
+        "$value": "{brand.neutral.800}"
       },
       "sunken": {
-        "$value": "{color.neutral.1000}"
+        "$value": "{brand.neutral.1000}"
       },
       "inverse": {
-        "$value": "{color.neutral.50}"
+        "$value": "{brand.neutral.50}"
       },
       "brand": {
         "$value": "{brand.color.primary-dark.subtle}"
+      },
+      "disabled": {
+        "$value": "{brand.neutral.800}"
+      },
+      "selected": {
+        "$value": "{brand.neutral.800}"
       }
     },
     "border": {
       "subtle": {
-        "$value": "{color.neutral.800}"
+        "$value": "{brand.neutral.800}"
       },
       "default": {
-        "$value": "{color.neutral.700}"
+        "$value": "{brand.neutral.700}"
       },
       "strong": {
-        "$value": "{color.neutral.500}"
+        "$value": "{brand.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{brand.neutral.700}"
+      },
+      "selected": {
+        "$value": "{brand.color.primary-dark.base}"
       }
     },
     "action": {
@@ -66,16 +87,16 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.neutral.900}"
+          "$value": "{brand.neutral.900}"
         },
         "bg-hover": {
-          "$value": "{color.neutral.800}"
+          "$value": "{brand.neutral.800}"
         },
         "fg": {
-          "$value": "{color.neutral.50}"
+          "$value": "{brand.neutral.50}"
         },
         "border": {
-          "$value": "{color.neutral.600}"
+          "$value": "{brand.neutral.400}"
         }
       },
       "accent": {
@@ -96,7 +117,7 @@
           "$value": "{color.blue.900}"
         },
         "border": {
-          "$value": "{color.blue.600}"
+          "$value": "{color.blue.300}"
         }
       },
       "success": {
@@ -155,7 +176,31 @@
         }
       },
       "neutral": {
-        "$value": "{color.neutral.500}"
+        "$value": "{brand.neutral.500}"
+      }
+    },
+    "chrome": {
+      "$description": "Application chrome: the shell around the work (side rail, app header, status bar). A second neutral layer, darker than content in light and dark modes so the work area reads as the page. Text on it uses chrome.text; the current place uses chrome.accent.",
+      "bg": {
+        "$value": "{brand.neutral.1000}"
+      },
+      "raised": {
+        "$value": "{brand.neutral.950}"
+      },
+      "selected": {
+        "$value": "{brand.neutral.900}"
+      },
+      "text": {
+        "$value": "{brand.neutral.50}"
+      },
+      "text-muted": {
+        "$value": "{brand.neutral.400}"
+      },
+      "border": {
+        "$value": "{brand.neutral.900}"
+      },
+      "accent": {
+        "$value": "{brand.color.primary-dark.base}"
       }
     }
   }

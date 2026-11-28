@@ -1,0 +1,312 @@
+/*
+ * Core application components · STRUCTURE ONLY, shared by every brand's product UI (Lighthouse, Signal, admin tools).
+ * Same rule as components.css: semantic and protected tokens only; `npm run check` rejects literals and primitives.
+ * Load after components.css. Markup, states and do/don't: components/README.md › Application components.
+ *
+ * Contents: app shell · rail · app bar · icon · icon button · switch · badge · banner · panel · key-value list ·
+ * progress · freshness · alert item · empty state · skeleton · legend.
+ */
+
+/* ---------- App shell: classification bars top and bottom, chrome rail on the left, work area on the right. ---------- */
+.aid-app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "top top" "rail bar" "rail main" "bottom bottom";
+  block-size: 100dvh;
+  background: var(--aid-color-surface-canvas);
+  color: var(--aid-color-text-primary);
+}
+.aid-app > .aid-classification:first-child { grid-area: top; }
+.aid-app > .aid-classification:last-child { grid-area: bottom; }
+.aid-app__main { grid-area: main; overflow: auto; min-inline-size: 0; overscroll-behavior: contain; }
+
+/* ---------- Rail: places, grouped by job. Chrome surface; the current place carries aria-current="page". ---------- */
+.aid-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aid-space-stack-md);
+  inline-size: 15rem;
+  padding: var(--aid-space-inset-sm);
+  background: var(--aid-color-chrome-bg);
+  color: var(--aid-color-chrome-text);
+  border-inline-end: var(--aid-border-width-default) solid var(--aid-color-chrome-border);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--aid-color-chrome-selected) transparent;
+}
+.aid-rail__brand { display: flex; align-items: center; gap: var(--aid-space-inline-sm); min-block-size: var(--aid-size-target-min); padding-inline: var(--aid-space-inset-xs); }
+.aid-rail__group { display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); margin: 0; padding: 0; list-style: none; }
+.aid-rail__label {
+  padding: var(--aid-space-inset-xs) var(--aid-space-inset-sm) 0;
+  font-size: var(--aid-type-caption-size);
+  line-height: var(--aid-type-caption-line-height);
+  font-weight: var(--aid-type-label-weight);
+  color: var(--aid-color-chrome-text-muted);
+}
+.aid-rail__link {
+  display: flex;
+  align-items: center;
+  gap: var(--aid-space-inline-sm);
+  min-block-size: var(--aid-size-target-min);
+  padding-inline: var(--aid-space-inset-sm);
+  border-radius: var(--aid-radius-control);
+  color: var(--aid-color-chrome-text-muted);
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  inline-size: 100%;
+  text-align: start;
+}
+.aid-rail__link > .aid-icon { flex: none; }
+.aid-rail__link > span:not(.aid-badge) { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .aid-rail__link:is(:hover, .is-hover) { color: var(--aid-color-chrome-text); background: var(--aid-color-chrome-raised); } }
+.aid-rail__link[aria-current="page"] {
+  color: var(--aid-color-chrome-text);
+  background: var(--aid-color-chrome-selected);
+  box-shadow: inset 0 0 0 var(--aid-border-width-default) var(--aid-color-chrome-border);
+}
+.aid-rail__link[aria-current="page"] > .aid-icon { color: var(--aid-color-chrome-accent); }
+.aid-rail__link:is(:focus-visible, .is-focus) { outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color); outline-offset: calc(-1 * var(--aid-focus-ring-width)); }
+.aid-rail__foot { margin-block-start: auto; display: flex; flex-direction: column; gap: var(--aid-space-stack-xs); }
+/* Collapsed rail: icons only. Labels stay in the DOM for screen readers and as tooltips (title). */
+.aid-rail[data-collapsed="true"] { inline-size: calc(var(--aid-size-target-min) + var(--aid-space-inset-sm) * 2); }
+.aid-rail[data-collapsed="true"] :is(.aid-rail__label, .aid-rail__link > span:not(.aid-badge), .aid-rail__brand > :not(:first-child)) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.aid-rail[data-collapsed="true"] .aid-rail__link { justify-content: center; padding-inline: 0; position: relative; }
+.aid-rail[data-collapsed="true"] .aid-rail__link > .aid-badge { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; }
+
+/* ---------- App bar: where you are, the live state of the system, your controls. Chrome surface. ---------- */
+.aid-appbar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  gap: var(--aid-space-inline-md);
+  min-block-size: calc(var(--aid-size-target-min) + var(--aid-space-inset-xs) * 2);
+  padding-inline: var(--aid-space-inset-md);
+  background: var(--aid-color-chrome-bg);
+  color: var(--aid-color-chrome-text);
+  border-block-end: var(--aid-border-width-default) solid var(--aid-color-chrome-border);
+}
+.aid-appbar__title { margin: 0; font-size: var(--aid-type-heading-3-size); line-height: var(--aid-type-heading-3-line-height); font-weight: var(--aid-type-heading-3-weight); white-space: nowrap; }
+.aid-appbar__status { display: flex; align-items: center; gap: var(--aid-space-inline-md); margin-inline-start: auto; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+.aid-appbar__item { display: inline-flex; align-items: center; gap: var(--aid-space-inline-xs); white-space: nowrap; font-size: var(--aid-type-label-size); color: var(--aid-color-chrome-text-muted); }
+.aid-appbar__item strong { color: var(--aid-color-chrome-text); font-weight: var(--aid-type-label-weight); }
+.aid-appbar .aid-icon-button { color: var(--aid-color-chrome-text); }
+@media (hover: hover) { .aid-appbar .aid-icon-button:is(:hover, .is-hover) { background: var(--aid-color-chrome-raised); } }
+.aid-appbar .aid-icon-button[aria-pressed="true"] { background: var(--aid-color-chrome-selected); }
+
+/* ---------- Icon: always inherits text colour; 20px in controls, 16px inline, 24px alone. ---------- */
+.aid-icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; stroke-width: 1.75; vertical-align: middle; }
+.aid-icon--sm { inline-size: 1rem; block-size: 1rem; }
+.aid-icon--lg { inline-size: 1.5rem; block-size: 1.5rem; }
+
+/* ---------- Icon button: an icon-only action. Always has an accessible name (aria-label) and a 44px target. ---------- */
+.aid-icon-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--aid-size-target-min);
+  block-size: var(--aid-size-target-min);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aid-radius-control);
+  background: transparent;
+  color: var(--aid-color-text-secondary);
+  cursor: pointer;
+}
+@media (hover: hover) { .aid-icon-button:is(:hover, .is-hover) { background: var(--aid-color-surface-sunken); color: var(--aid-color-text-primary); } }
+.aid-icon-button[aria-pressed="true"] { background: var(--aid-color-surface-selected); color: var(--aid-color-text-primary); }
+.aid-icon-button:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); cursor: not-allowed; background: transparent; }
+.aid-icon-button > .aid-badge { position: absolute; inset-block-start: 4px; inset-inline-end: 2px; }
+.aid-icon-button:is(:focus-visible, .is-focus) { outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color); outline-offset: var(--aid-focus-ring-offset); box-shadow: 0 0 0 var(--aid-focus-ring-offset) var(--aid-focus-ring-halo); }
+
+/* ---------- Switch: an on/off setting that applies at once. <button role="switch" aria-checked="true"> ---------- */
+.aid-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aid-space-inline-sm);
+  min-block-size: var(--aid-size-target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aid-color-text-primary);
+  font: inherit;
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aid-switch__track {
+  position: relative;
+  inline-size: 2.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  border-radius: var(--aid-radius-pill);
+  background: var(--aid-color-surface-sunken);
+  border: var(--aid-border-width-default) solid var(--aid-color-border-strong);
+  transition: background-color var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing);
+}
+.aid-switch__track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 3px;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--aid-radius-pill);
+  background: var(--aid-color-text-secondary);
+  translate: 0 -50%;
+  transition: translate var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing), background-color var(--aid-motion-feedback-duration) var(--aid-motion-feedback-easing);
+}
+.aid-switch[aria-checked="true"] .aid-switch__track { background: var(--aid-color-action-primary-bg); border-color: var(--aid-color-action-primary-bg); }
+.aid-switch[aria-checked="true"] .aid-switch__track::after { background: var(--aid-color-action-primary-fg); translate: 1rem -50%; }
+.aid-switch:is(:disabled, [aria-disabled="true"]) { color: var(--aid-color-text-disabled); cursor: not-allowed; }
+.aid-switch:is(:focus-visible, .is-focus) .aid-switch__track { outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color); outline-offset: var(--aid-focus-ring-offset); }
+.aid-switch:focus-visible { outline: none; }
+
+/* ---------- Badge: a count on a place or action. Neutral by default; data-tone="danger" only for things needing action now. ---------- */
+.aid-badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--aid-space-inset-xs);
+  border-radius: var(--aid-radius-pill);
+  background: var(--aid-color-surface-sunken);
+  color: var(--aid-color-text-primary);
+  border: var(--aid-border-width-default) solid var(--aid-color-border-default);
+  font-family: var(--aid-type-data-family);
+  font-size-adjust: cap-height var(--aid-type-data-size-adjust);
+  font-size: var(--aid-type-caption-size);
+  font-weight: var(--aid-type-data-strong-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.aid-badge[data-tone="danger"] { background: var(--aid-color-feedback-danger-bg); color: var(--aid-color-feedback-danger-fg); border-color: var(--aid-color-feedback-danger-border); }
+.aid-badge[data-tone="warning"] { background: var(--aid-color-feedback-warning-bg); color: var(--aid-color-feedback-warning-fg); border-color: var(--aid-color-feedback-warning-border); }
+.aid-rail .aid-badge:not([data-tone]) { background: var(--aid-color-chrome-raised); color: var(--aid-color-chrome-text); border-color: var(--aid-color-chrome-border); }
+
+/* ---------- Banner: a system-wide state the operator must not miss (alarms muted, link lost, read-only). ---------- */
+.aid-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--aid-space-inline-sm);
+  padding: var(--aid-space-inset-xs) var(--aid-space-inset-md);
+  border: var(--aid-border-width-default) solid var(--aid-color-feedback-info-border);
+  background: var(--aid-color-feedback-info-bg);
+  color: var(--aid-color-feedback-info-fg);
+  font-size: var(--aid-type-label-size);
+  font-weight: var(--aid-type-label-weight);
+}
+.aid-banner[data-tone="warning"] { border-color: var(--aid-color-feedback-warning-border); background: var(--aid-color-feedback-warning-bg); color: var(--aid-color-feedback-warning-fg); }
+.aid-banner[data-tone="danger"] { border-color: var(--aid-color-feedback-danger-border); background: var(--aid-color-feedback-danger-bg); color: var(--aid-color-feedback-danger-fg); }
+.aid-banner__action { margin-inline-start: auto; }
+
+/* ---------- Panel: one work area of a screen (a list, a map, a queue). Regions of a page, not cards on a page. ---------- */
+.aid-panel {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--aid-color-surface-default);
+  border: var(--aid-border-width-default) solid var(--aid-color-border-default);
+  border-radius: var(--aid-radius-container);
+}
+.aid-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--aid-space-inline-sm);
+  min-block-size: calc(var(--aid-size-target-min) + var(--aid-space-inset-xs));
+  padding: var(--aid-space-inset-xs) var(--aid-space-inset-xs) var(--aid-space-inset-xs) var(--aid-space-inset-md);
+  border-block-end: var(--aid-border-width-default) solid var(--aid-color-border-subtle);
+}
+.aid-panel__title { margin: 0; font-size: var(--aid-type-label-size); line-height: var(--aid-type-label-line-height); font-weight: var(--aid-type-heading-3-weight); }
+.aid-panel__meta { color: var(--aid-color-text-muted); font-size: var(--aid-type-caption-size); }
+.aid-panel__actions { display: flex; align-items: center; gap: var(--aid-space-inline-xs); margin-inline-start: auto; }
+.aid-panel__body { padding: var(--aid-space-inset-md); min-block-size: 0; overflow: auto; }
+.aid-panel__body--flush { padding: 0; }
+
+/* ---------- Key-value list: facts about one thing. <dl class="aid-kv"><div><dt>Speed</dt><dd>…</dd></div></dl> ---------- */
+.aid-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--aid-space-stack-sm) var(--aid-space-inline-md); margin: 0; }
+.aid-kv > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.aid-kv dt { font-size: var(--aid-type-caption-size); line-height: var(--aid-type-caption-line-height); color: var(--aid-color-text-secondary); }
+.aid-kv dd { margin: 0; font-family: var(--aid-type-data-family); font-size-adjust: cap-height var(--aid-type-data-size-adjust); font-weight: var(--aid-type-data-weight); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Progress: how far along. <div class="aid-progress" role="progressbar" aria-valuenow="62" …><span style="--value:62%"> ---------- */
+.aid-progress { position: relative; block-size: 0.5rem; border-radius: var(--aid-radius-pill); background: var(--aid-color-surface-sunken); box-shadow: inset 0 0 0 var(--aid-border-width-default) var(--aid-color-border-default); overflow: hidden; }
+.aid-progress > span { display: block; block-size: 100%; inline-size: var(--value, 0%); background: var(--aid-color-action-primary-bg); border-radius: inherit; }
+.aid-progress[data-tone="caution"] > span { background: var(--aid-status-caution-fill); }
+.aid-progress[data-tone="serious"] > span { background: var(--aid-status-serious-fill); }
+
+/* ---------- Freshness: how old a reading is. Fresh is quiet; stale and lost say so in words. ---------- */
+.aid-freshness { display: inline-flex; align-items: center; gap: var(--aid-space-inline-xs); white-space: nowrap; font-size: var(--aid-type-caption-size); color: var(--aid-color-text-secondary); }
+.aid-freshness::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--aid-radius-pill); background: var(--aid-status-normal-fill); flex: none; }
+.aid-freshness[data-state="stale"]::before { background: var(--aid-status-caution-fill); border-radius: 0; rotate: 45deg; }
+.aid-freshness[data-state="lost"]::before { background: transparent; border: var(--aid-border-width-emphasis) solid var(--aid-status-serious-fill); border-radius: 0; }
+.aid-freshness[data-state="stale"], .aid-freshness[data-state="lost"] { color: var(--aid-color-text-primary); font-weight: var(--aid-type-label-weight); }
+
+/* ---------- Alert item: one row of the alert queue. Severity word + what + where + when + the one action. ---------- */
+.aid-alert-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--aid-space-stack-xs) var(--aid-space-inline-sm);
+  align-items: start;
+  padding: var(--aid-space-inset-sm) var(--aid-space-inset-md);
+  border-block-end: var(--aid-border-width-default) solid var(--aid-color-border-subtle);
+}
+.aid-alert-item__title { margin: 0; font-weight: var(--aid-type-label-weight); font-size: var(--aid-type-body-small-size); line-height: var(--aid-type-body-small-line-height); }
+.aid-alert-item__meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--aid-space-inline-sm); font-size: var(--aid-type-caption-size); color: var(--aid-color-text-secondary); }
+.aid-alert-item__actions { grid-row: span 2; display: flex; gap: var(--aid-space-inline-xs); }
+.aid-alert-item[data-acknowledged="true"] { background: var(--aid-color-surface-sunken); }
+.aid-alert-item[data-acknowledged="true"] .aid-alert-item__title { font-weight: var(--aid-type-body-weight); color: var(--aid-color-text-secondary); }
+
+/* ---------- Empty state: says what is missing, why, and the next step. ---------- */
+.aid-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--aid-space-stack-sm); padding: var(--aid-space-inset-lg); color: var(--aid-color-text-secondary); }
+.aid-empty__title { margin: 0; color: var(--aid-color-text-primary); font-size: var(--aid-type-body-size); font-weight: var(--aid-type-label-weight); }
+
+/* ---------- Skeleton: placeholder while the first data arrives (never a spinner in the middle of content). ---------- */
+.aid-skeleton { display: block; block-size: 1em; border-radius: var(--aid-radius-inner); background: linear-gradient(90deg, var(--aid-color-surface-sunken) 0 40%, var(--aid-color-surface-raised) 50%, var(--aid-color-surface-sunken) 60% 100%) 0 0 / 300% 100%; animation: aid-shimmer calc(var(--aid-motion-loading-duration) * 4) linear infinite; }
+@keyframes aid-shimmer { to { background-position: -150% 0; } }
+
+/* ---------- Legend: what the marks on a map or chart mean. ---------- */
+.aid-legend { display: flex; flex-wrap: wrap; gap: var(--aid-space-stack-xs) var(--aid-space-inline-md); margin: 0; padding: 0; list-style: none; font-size: var(--aid-type-caption-size); color: var(--aid-color-text-secondary); }
+.aid-legend > li { display: inline-flex; align-items: center; gap: var(--aid-space-inline-xs); }
+
+/* ---------- Up to iPad landscape (1200 px): the rail starts as icons only; data-collapsed="false" expands it. ---------- */
+@media (max-width: 1200px) {
+  .aid-rail:not([data-collapsed="false"]) { inline-size: calc(var(--aid-size-target-min) + var(--aid-space-inset-sm) * 2); }
+  .aid-rail:not([data-collapsed="false"]) :is(.aid-rail__label, .aid-rail__link > span:not(.aid-badge), .aid-rail__brand > :not(:first-child)) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .aid-rail:not([data-collapsed="false"]) .aid-rail__link { justify-content: center; padding-inline: 0; position: relative; }
+  .aid-rail:not([data-collapsed="false"]) .aid-rail__link > .aid-badge { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aid-switch__track, .aid-switch__track::after { transition: none; }
+  .aid-skeleton { animation: none; }
+}
+
+/* ---------- Link button: a button that reads as a link (open an item from a list). ---------- */
+.aid-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--aid-color-border-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  border-radius: var(--aid-radius-inner);
+}
+@media (hover: hover) { .aid-link-button:is(:hover, .is-hover) { color: var(--aid-color-text-link-hover); text-decoration-color: currentColor; } }
+.aid-link-button:is(:focus-visible, .is-focus) { outline: var(--aid-focus-ring-width) solid var(--aid-focus-ring-color); outline-offset: var(--aid-focus-ring-offset); }
+
+/* ---------- KPI, small: the same tile at heading-3 size, for status bars and dense panels. ---------- */
+.aid-kpi--small .aid-kpi__value { font-size: var(--aid-type-heading-3-size); }

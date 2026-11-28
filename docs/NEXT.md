@@ -1,19 +1,16 @@
 # Next steps
 
-0. **Decide whether the repo stays public, then connect the iPad (owner, on GitHub and claude.ai).** Steps: `docs/CLOUD.md`.
-   Why: the repo holds defence strategy and unconfirmed claims, and only the owner can change its visibility.
-1. **Owner review of round 1 (end to end, ready now).** Figma: https://www.figma.com/design/IxAZrYXdTZpYgPzZD8mWSV
-   (start at Cover, then 00 · Read me). UI previews + lessons: https://claude.ai/artifact/6JCbNb5c7mEqH1a7g4dTWB.
-   Logo showcase: https://claude.ai/artifact/JK6tg57QvjLkfzA12ndfvq. Picks needed: modernised mark (Beacon + Facet
-   or Refined), one colour route per brand, imagery to keep.
-   Why: every token value, template and DESIGN.md rule waits on these choices.
-2. **Set the picks into the brand library**: brand palettes and roles (`packages/brand-library/brands/<id>/tokens/`),
-   the mark SVGs into `brands/<id>/assets/logo/`, regenerate the logo files with `node docs/studies/logo-modernisation/build.mjs`,
-   rebuild and run the checks (contrast included).
-   Why: one change propagates to every output, and the checks prove the real values pass AA.
-3. **Close the three library gaps the previews exposed**: night versions of status/symbology/classification, a brand
-   neutral role if a tinted route wins, and calmer status colours.
-   Why: night mode is a Lighthouse requirement, and the bright placeholders clash with every route.
-Also: doodle test and covered-logo test with five people; trademark search (classes 9, 38, 42, 13); a type designer
-checks the AID / IoT wordmark spacing; regenerate the two touchpoint scenes with Indian flags in the background
-(carton, exhibition stand); split PRODUCT-FACTS per brand.
+1. **Working session with the owner on the Lighthouse dashboard v0.2** (preview link in CONTEXT). Walk the UX brief's
+   element-by-element decisions and answer its open questions (journey vs convoy, commander's tablet view, speed
+   limits, who acknowledges, the first action on a halted convoy).
+   Why: the owner asked to review the first draft together before more screens reuse its patterns.
+2. **Approve or change the polished logos, the loader and the illustration direction** on the design system site
+   (Brand › Logo, Loader, Illustration). Then outline the lockups for print and take the marks to the founders.
+   Why: the marks are shared by every touchpoint; changing them later costs more.
+3. **Connect Vercel** for `apps/lighthouse` and `apps/design-system` (Root Directory per app; Deployment Protection
+   on), and decide whether the repo stays public. Steps: each app's README.
+   Why: living links for the team and the developers.
+4. **Build the Ola Maps renderer with our overlays, then Google's**, and hand `apps/lighthouse/src/domain/types.ts` to
+   the Java team. Why: the map is the biggest technical risk, and the contracts unblock the back end.
+Also: merge the branch to main after the session; confirm workstation browsers (Tailwind v4 floor); choose the AID
+IoT colour route; classification scheme and symbology standard from the customer.

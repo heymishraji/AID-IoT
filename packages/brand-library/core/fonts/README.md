@@ -21,11 +21,11 @@ The data face is matched to the text face by measurement (tokens `font.match.*`)
 - **Line height** does not change when data text is mixed into a line (verified in Chrome).
 
 ## Loading
-- Web: link `core/fonts/fonts.css` (Google Fonts), or self-host.
-- Self-host (offline, air-gapped, Lighthouse): download both families from fonts.google.com, keep the variable
-  `.woff2` files with the app, and declare them with `@font-face` under the same family names.
+- Web: link `core/fonts/fonts.css`. It self-hosts both faces from `files/` (no third-party request; works offline
+  and air-gapped, including Lighthouse), with `font-display: swap`.
+- Need italics or Archivo's width axis? Link `core/fonts/fonts-google.css` instead (Google Fonts, online only).
 - Figma, Google Slides, Canva: both families are available by name (check Canva's list for your plan).
 
 ## Local copies
-`files/` holds both faces (variable weight; Latin and Latin Extended, which carries ₹) with their licences. Use
-`files/fonts.css` where Google Fonts cannot be reached, such as video renders.
+`files/` holds both faces (variable weight; Latin and Latin Extended, which carries ₹) with their licences. `files/fonts.css` is
+the same set with `font-display: block`, for video renders where a late swap would show in a frame.

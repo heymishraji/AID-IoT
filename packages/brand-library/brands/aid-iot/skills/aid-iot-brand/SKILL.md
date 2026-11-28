@@ -336,7 +336,7 @@ Check the plan against §5 (template order), §1 and §19 before building.
 | Role (token) | Value | Use | Contrast on canvas |
 |---|---|---|---|
 | `--aid-color-surface-canvas` (neutral-50) | `#FAF6F1` | Page background (warm paper) | — |
-| `--aid-color-surface-default` (neutral-0) | `#FDFDFD` | Cards, panels, inputs | — |
+| `--aid-color-surface-default` (neutral-0) | near-white (neutral-0) | Cards, panels, inputs | — |
 | `--aid-color-surface-sunken` (neutral-100) | `#F2EEE9` | Wells, table toolbars, alternate bands | — |
 | `--aid-color-border-subtle` (neutral-200) | `#E4E1DC` | Hairlines, dividers | decorative |
 | `--aid-color-border-strong` (neutral-500) | `#83807B` | Input borders, meaningful outlines | 3.7:1 |
@@ -348,7 +348,7 @@ Check the plan against §5 (template order), §1 and §19 before building.
 | `--aid-brand-color-primary-subtle` | `#FEEAE0` | Tinted surface (selected row, active layer) | copper on it 4.8:1 |
 | `--aid-brand-color-accent-base` (deep copper) | `#6A2901` | Emphasis text, chapter numerals, deep fills | 10.1:1 |
 | Copper ramp (illustration, gradients, data) | `#FFD6A8` · `#FFA87B` · `#B1582B` · `#8D3700` · `#5D0300` | Gradients, data scales, illustration accent | never white text on `#FFA87B`/`#FFD6A8` |
-Neutrals 0–1000 of the Copper route: `#FDFDFD #FAF6F1 #F2EEE9 #E4E1DC #D1CDC8 #A8A49F #83807B #66635E #4D4A46
+Neutrals 0–1000 of the Copper route: `neutral-0 (near-white) #FAF6F1 #F2EEE9 #E4E1DC #D1CDC8 #A8A49F #83807B #66635E #4D4A46
 #35322E #24211D #181612 #0B0906`. Never use neutral-400 or lighter for text.
 
 ### 7.3 Colour rules

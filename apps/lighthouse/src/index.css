@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@aid/ui-react/theme.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* Tailwind must see the classes used inside the shared component package. */
+@source "../../../packages/ui-react/src";
+
+/* Long-form pages (UX brief, research) rendered from the repo's Markdown. */
+.prose-md { @apply max-w-[76ch] text-sm leading-6 text-foreground; }
+.prose-md h1 { @apply mb-3 text-2xl font-semibold tracking-tight; }
+.prose-md h2 { @apply mt-8 mb-3 border-t pt-6 text-lg font-semibold; }
+.prose-md h3 { @apply mt-6 mb-2 font-semibold; }
+.prose-md p, .prose-md ul, .prose-md ol { @apply my-3; }
+.prose-md ul { @apply list-disc pl-5; } .prose-md ol { @apply list-decimal pl-5; }
+.prose-md li { @apply my-1; }
+.prose-md a { @apply font-medium text-primary underline underline-offset-2; }
+.prose-md em { @apply text-muted-foreground; }
+.prose-md blockquote { @apply my-4 rounded-lg border bg-card px-4 py-3 text-base font-medium; }
+.prose-md code { @apply rounded bg-muted px-1 py-0.5 text-[0.85em]; }
+.prose-md table { @apply my-4 block w-full max-w-none overflow-x-auto rounded-lg border bg-card text-[13px] leading-5; }
+.prose-md th { @apply border-b bg-muted/60 px-3 py-2 text-left align-bottom font-medium whitespace-nowrap; }
+.prose-md td { @apply border-b px-3 py-2 align-top; }
+.prose-md tr:last-child td { @apply border-b-0; }
+.prose-md strong { @apply font-semibold; }
+
+/* MapLibre controls in the shadcn look. */
+.maplibregl-ctrl-group { @apply rounded-md! border! shadow-xs!; }
+.maplibregl-ctrl-attrib { @apply text-[10px]! text-muted-foreground!; }
+.maplibregl-ctrl-scale { @apply text-xs! font-data!; }
+.maplibregl-ctrl-attrib { @apply text-[11px]!; }

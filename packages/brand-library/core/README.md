@@ -10,7 +10,7 @@ single-brand export.
 | `tokens/semantic/` | 2 · semantic | Mode-independent roles: type roles (`type.body.*`), shape (`radius.control`), layout grid, target size | Brand owner |
 | `tokens/modes/` | 2 · semantic colour | `light`, `dark`, `night`: the same colour role names with per-mode values. Night is brand-immune | Brand owner |
 | `tokens/density/` | 2 · semantic | `comfortable` (default) and `compact` (pointer-only consoles): insets, stacks, control height | Brand owner |
-| `tokens/protected/` | protected | `status`, `focus` (always on); `symbology`, `classification` (opt-in modules via `brand.json`) | Core only; no brand may override |
+| `tokens/protected/` | protected | `status`, `focus` (always on); `symbology`, `classification` (opt-in modules via `brand.json`). `protected/<mode>/` holds per-mode overrides with the same names (`night/` for all four, `dark/` for focus) | Core only; no brand may override |
 | `components/` | consumer | Reference component CSS using semantic tokens only | Anyone, through `npm run check` |
 
 Rules
