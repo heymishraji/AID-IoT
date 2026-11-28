@@ -1,0 +1,387 @@
+<title>AID IoT Brand Basics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap">
+<style>
+/* Layout: one reading column with wide specimen bands; each section carries a status chip (decided / draft / open).
+   Colour is the recommended Copper route on AID IoT's warm neutrals, shown as a proposal, not a decision. */
+:root{
+  --bg:#FDF9F4; --panel:#FFFFFF; --ink:#181612; --muted:#4A4743; --line:#E3DED7; --soft:#F3EEE7;
+  --copper:#8D3700; --copper-ink:#FFFFFF; --copper-tint:#FBE7D6;
+  --ok:#1E6B3A; --ok-bg:#E2F1E6; --draft:#7A5200; --draft-bg:#FBEFD2; --open:#4A4743; --open-bg:#ECE8E2;
+  --text:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --data:"Atkinson Hyperlegible Next","Archivo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#181612; --panel:#211E1A; --ink:#F2EDE6; --muted:#BDB6AC; --line:#3A3530; --soft:#2A2621;
+  --copper:#FFA87B; --copper-ink:#181612; --copper-tint:#3A2418;
+  --ok:#8FD3A4; --ok-bg:#1C3324; --draft:#F1C66B; --draft-bg:#3A2E12; --open:#CFC8BE; --open-bg:#33302B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#181612; --panel:#211E1A; --ink:#F2EDE6; --muted:#BDB6AC; --line:#3A3530; --soft:#2A2621;
+  --copper:#FFA87B; --copper-ink:#181612; --copper-tint:#3A2418;
+  --ok:#8FD3A4; --ok-bg:#1C3324; --draft:#F1C66B; --draft-bg:#3A2E12; --open:#CFC8BE; --open-bg:#33302B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--text);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 96px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font:700 clamp(2.2rem,6vw,3.6rem)/1.04 var(--text);font-stretch:88%;letter-spacing:-.015em}
+h2{font:650 clamp(1.5rem,3.4vw,2rem)/1.15 var(--text);font-stretch:92%;letter-spacing:-.01em}
+h3{font:650 1.08rem/1.3 var(--text)}
+p{margin:0;max-width:66ch}
+.muted{color:var(--muted)}
+.eyebrow{font:600 .74rem/1.2 var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.d{font-family:var(--data);font-size-adjust:cap-height .698;font-weight:380}
+button:focus-visible,a:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+a{color:var(--copper)}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.lockup{color:var(--ink);width:min(220px,60vw);height:auto}
+.lockup .apex{fill:var(--copper)}
+.theme{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.theme button{font:600 .85rem var(--text);color:var(--ink);background:none;border:0;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.intro{display:flex;flex-direction:column;gap:16px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 .76rem/1 var(--text);letter-spacing:.04em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.ok{color:var(--ok);background:var(--ok-bg)}
+.chip.draft{color:var(--draft);background:var(--draft-bg)}
+.chip.open{color:var(--open);background:var(--open-bg)}
+.chip.open::before{background:none;border:1.5px solid currentColor}
+
+/* status table */
+.status{width:100%;border-collapse:collapse;font-size:.95rem}
+.status th,.status td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.status th{font:600 .74rem var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.status td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+section{display:flex;flex-direction:column;gap:22px}
+.shead{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--ink);padding-top:16px}
+.shead .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* type */
+.face{display:flex;flex-direction:column;gap:14px}
+.face .big{font-size:clamp(3.4rem,10vw,6rem);line-height:1;letter-spacing:-.02em}
+.face.text .big{font-family:var(--text);font-weight:650;font-stretch:90%}
+.face.data .big{font-family:var(--data);font-weight:560}
+.face .chars{font-size:1.15rem;line-height:1.5;color:var(--muted);word-break:break-word}
+.face.data .chars{font-family:var(--data)}
+.role{font-size:.95rem}
+.scale{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.scale div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.scale span{font:500 .78rem var(--text);color:var(--muted);letter-spacing:.03em}
+.scale p{max-width:none;overflow-wrap:anywhere}
+.live{background:var(--soft);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.live .line{font-size:1.25rem}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.do,.dont{border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--panel)}
+.do .tag{color:var(--ok)} .dont .tag{color:#B42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dont .tag{color:#FF9C8F}}
+:root[data-theme="dark"] .dont .tag{color:#FF9C8F}
+.tag{font:700 .74rem var(--text);letter-spacing:.08em;text-transform:uppercase}
+table.match{border-collapse:collapse;font-size:.9rem;min-width:560px}
+table.match th,table.match td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.match th{text-align:left;font-weight:600;color:var(--muted)}
+
+/* voice */
+.oneline{font:600 clamp(1.4rem,3.6vw,2.1rem)/1.25 var(--text);font-stretch:94%;max-width:30ch;border-left:4px solid var(--copper);padding-left:18px}
+.trait h3{color:var(--copper)}
+.trait dl{margin:0;display:grid;gap:6px;font-size:.93rem}
+.trait dt{font:700 .7rem var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trait dd{margin:0 0 6px}
+.sliders{display:flex;flex-direction:column;gap:18px}
+.slider{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.slider .ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.track{position:relative;height:6px;background:var(--line);border-radius:3px}
+.track i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--copper);transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--bg)}
+.slider p{font-size:.9rem;color:var(--muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.ba > div{padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ba > div:first-child{background:var(--soft)}
+.ba .before p{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.words{width:100%;border-collapse:collapse;font-size:.93rem}
+.words th,.words td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.words th{font:600 .74rem var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rules{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+
+/* promise */
+.promise{background:var(--ink);color:var(--bg);border-radius:6px;padding:clamp(24px,5vw,48px);display:flex;flex-direction:column;gap:18px}
+.promise .eyebrow{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.promise blockquote{margin:0;font:700 clamp(2rem,6vw,3.6rem)/1.04 var(--text);font-stretch:86%;letter-spacing:-.015em}
+.promise .cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;font:600 .95rem var(--text)}
+.btn.p{background:var(--copper);color:var(--copper-ink)}
+.btn.s{border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pillars .card h3::before{content:attr(data-n);display:block;font:600 .74rem var(--data);color:var(--copper);margin-bottom:6px}
+
+/* logo */
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mark{border-radius:6px;padding:28px 20px 18px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;border:1px solid var(--line);background:var(--panel)}
+.mark .art{height:120px;display:flex;align-items:center;justify-content:center;width:100%}
+.mark.rev{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mark.rev .muted{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.mark svg .apex{fill:var(--copper)}
+.mark.rev svg .apex{fill:#FFA87B}
+.states{display:flex;gap:18px;flex-wrap:wrap}
+.state{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);min-width:64px;--aid-state-connected:var(--ok);--aid-state-sensing:var(--copper);--aid-state-alert:#C2410C;--aid-state-alert-on:var(--bg)}
+.state svg{width:40px;height:40px;color:var(--ink)}
+.mark .currentimg{max-height:100px;width:auto}
+
+/* colour */
+.route{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.route.rec{border:2px solid var(--copper)}
+.ramp{display:grid;grid-template-columns:repeat(5,1fr);height:84px}
+.ramp span{display:flex;align-items:flex-end;padding:6px;font:500 .66rem var(--data);color:#181612}
+.ramp span.l{color:#FFFFFF}
+.route .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.route .body .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* imagery */
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.imgs figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;background:var(--soft)}
+.imgs figcaption{font-size:.88rem;color:var(--muted)}
+.imgs figcaption b{color:var(--ink);font-weight:600}
+
+.next{background:var(--copper-tint);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.next ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;max-width:72ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <svg class="lockup" viewBox="0 0 326.1 99.86" role="img" aria-label="AID IoT"><g transform="translate(-4.17 -9.17)"><path fill-rule="evenodd" fill="currentColor" d="M36 101.91L84 101.91A4.7 4.7 0 0 0 84 92.51L36 92.51A4.7 4.7 0 0 0 36 101.91ZM98.33 77.39L74.33 35.82A5 5 0 0 0 65.67 40.82L89.67 82.39A5 5 0 0 0 98.33 77.39ZM45.67 35.82L21.67 77.39A5 5 0 0 0 30.33 82.39L54.33 40.82A5 5 0 0 0 45.67 35.82ZM7 97.21A9 9 0 1 0 25 97.21A9 9 0 1 0 7 97.21ZM95 97.21A9 9 0 1 0 113 97.21A9 9 0 1 0 95 97.21Z"/><path class="apex" fill-rule="evenodd" d="M51 21A9 9 0 1 0 69 21A9 9 0 1 0 51 21Z"/></g><path fill="currentColor" d="M136.16 97.04 150.66 59.36H160.77L175.27 97.04H166.43L163.74 89.62H147.31L144.62 97.04ZM149.67 83.03H161.37L158.02 73.75Q157.8 73.14 157.5 72.290Q157.2 71.44 156.87 70.4Q156.54 69.35 156.24 68.34Q155.94 67.32 155.66 66.5H155.33Q155.06 67.54 154.62 68.94Q154.18 70.34 153.74 71.63Q153.3 72.92 153.02 73.75ZM180.33 97.04V59.36H188.51V97.04ZM197.41 97.04V59.36H212.79Q218.67 59.36 222.79 61.39Q226.91 63.42 229.13 67.57Q231.36 71.72 231.36 78.2Q231.36 84.63 229.13 88.8Q226.91 92.98 222.79 95.01Q218.67 97.04 212.79 97.04ZM205.6 90.28H212.74Q215.21 90.28 217.13 89.57Q219.05 88.86 220.32 87.45Q221.58 86.05 222.24 83.940Q222.9 81.82 222.9 79.02V77.37Q222.9 74.57 222.24 72.46Q221.58 70.34 220.32 68.94Q219.05 67.54 217.13 66.8Q215.21 66.06 212.74 66.06H205.6ZM248.73 97.04V59.36H253.95V97.04ZM274.33 97.7Q269.93 97.7 266.94 96.08Q263.95 94.46 262.38 91.11Q260.81 87.76 260.81 82.59Q260.81 77.37 262.38 74.05Q263.95 70.73 266.94 69.11Q269.93 67.49 274.33 67.49Q278.72 67.49 281.72 69.11Q284.71 70.73 286.25 74.05Q287.79 77.37 287.79 82.59Q287.79 87.76 286.25 91.11Q284.71 94.46 281.72 96.08Q278.72 97.7 274.33 97.7ZM274.33 93.63Q277.13 93.63 279 92.54Q280.87 91.44 281.83 89.1Q282.79 86.77 282.79 83.2V81.99Q282.79 78.36 281.83 76.06Q280.87 73.750 279 72.65Q277.13 71.55 274.33 71.55Q271.53 71.55 269.63 72.65Q267.74 73.75 266.8 76.06Q265.87 78.36 265.87 81.99V83.2Q265.87 86.77 266.8 89.1Q267.74 91.44 269.63 92.54Q271.53 93.63 274.33 93.63ZM303.94 97.04V63.92H291.03V59.36H322.18V63.92H309.16V97.04Z"/></svg>
+    <div class="theme" role="group" aria-label="Colour mode">
+      <button type="button" id="t-auto" data-t="" aria-pressed="true">Auto</button>
+      <button type="button" id="t-light" data-t="light" aria-pressed="false">Light</button>
+      <button type="button" id="t-dark" data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <div class="intro">
+    <span class="eyebrow">Brand library · AID IoT · as of 28 November 2026</span>
+    <h1>The AID IoT brand, as it stands today</h1>
+    <p class="muted">What is decided, what is drafted and waiting for approval, and what is still open. Everything here comes from the brand library in the repo (<code>packages/brand-library/brands/aid-iot/</code> and <code>core/fonts/</code>). This page is set in the decided typefaces.</p>
+    <div class="legend"><span class="chip ok">Decided</span><span class="chip draft">Draft, awaiting approval</span><span class="chip open">Open, your pick</span></div>
+  </div>
+
+  <section aria-labelledby="s-status">
+    <div class="shead"><h2 id="s-status">At a glance</h2></div>
+    <div class="scroll"><table class="status">
+      <thead><tr><th>Element</th><th>Status</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Typefaces</td><td><span class="chip ok">Decided</span></td><td>Archivo for text, Atkinson Hyperlegible Next for data. Shared with every brand. Decided 30 Oct 2026.</td></tr>
+        <tr><td>Brand structure</td><td><span class="chip ok">Decided</span></td><td>House of brands. AID IoT has its own look and voice, and never names the parent's other brand.</td></tr>
+        <tr><td>Spelling and style</td><td><span class="chip ok">Decided</span></td><td>British English. Plain language first, engineering detail one level down.</td></tr>
+        <tr><td>Logo</td><td><span class="chip ok">Decided</span> <span class="chip open">Open</span></td><td>Keep the current AID mark and modernise it (decided). Which modernisation: Beacon recommended (your pick).</td></tr>
+        <tr><td>Accessibility</td><td><span class="chip ok">Decided</span></td><td>WCAG 2.2 AA, 44&nbsp;px targets, light and dark mode, reduced-motion states.</td></tr>
+        <tr><td>Tone of voice</td><td><span class="chip draft">Draft v0</span></td><td>"A capable engineer who listens first." Waiting on leadership to approve sliders and words.</td></tr>
+        <tr><td>Promise and positioning</td><td><span class="chip draft">Draft v0</span></td><td>"Understood first. Built to fit." Call to action "Tell us the problem".</td></tr>
+        <tr><td>Colour</td><td><span class="chip open">Open</span></td><td>Three routes. Copper recommended. Values in the library are placeholders until you pick.</td></tr>
+        <tr><td>Imagery</td><td><span class="chip open">Open</span></td><td>Six AI mood images. Recommendation: keep all, regenerate the factory image with the sensor in front.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="s-type">
+    <div class="shead">
+      <div class="row"><h2 id="s-type">Typefaces</h2><span class="chip ok">Decided</span></div>
+      <p class="muted">Two faces, shared by AID IoT, AID Defence and the parent. Both are free Google Fonts (SIL Open Font License), so they work in Figma, Google Slides, Canva and on the web.</p>
+    </div>
+    <div class="grid2">
+      <div class="card face text">
+        <span class="eyebrow">Text face</span>
+        <div class="big">Archivo</div>
+        <p class="role"><b>Use for</b> headlines, body, labels, captions, legal small print, and numbers inside sentences and headlines.</p>
+        <div class="chars">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk 0123456789 ₹ &amp; ?!</div>
+      </div>
+      <div class="card face data">
+        <span class="eyebrow">Data face</span>
+        <div class="big">Atkinson</div>
+        <p class="role" style="font-family:var(--text)"><b>Use for</b> anything a reader compares, checks or copies: table values, device IDs, registration numbers, coordinates, times, specifications, prices.</p>
+        <div class="chars">0123456789 4 vs 4 · 1 l I · 0 O · ₹ 12,450.00</div>
+      </div>
+    </div>
+
+    <div class="scale" aria-label="Type scale">
+      <div><span>Display · 48</span><p style="font:600 48px/1.15 var(--text);font-stretch:90%">Know which machine stopped</p></div>
+      <div><span>Heading 1 · 38</span><p style="font:600 38px/1.15 var(--text)">Cold rooms that warn you in time</p></div>
+      <div><span>Heading 2 · 30</span><p style="font:600 30px/1.3 var(--text)">Connect the machines you already have</p></div>
+      <div><span>Heading 3 · 24</span><p style="font:600 24px/1.3 var(--text)">Works when the network drops</p></div>
+      <div><span>Body · 16</span><p style="font:400 16px/1.5 var(--text)">IIoT Bridge reads data from your existing equipment, keeps it safe when the network drops, and sends it to one dashboard.</p></div>
+      <div><span>Label · 14</span><p style="font:500 14px/1.3 var(--text)">Last reading</p></div>
+      <div><span>Caption · 12</span><p style="font:400 12px/1.3 var(--text)">© 2026 Inordinate Industrial Innovation Private Limited.</p></div>
+    </div>
+
+    <div class="live">
+      <span class="eyebrow">The two faces on one line</span>
+      <p class="line">Gate Sensor <span class="d">GS-0314</span> last reported at <span class="d">10:42</span>, battery <span class="d">41%</span>, room at <span class="d">−18.4&nbsp;°C</span>.</p>
+      <p class="muted" style="font-size:.9rem">Atkinson is matched to Archivo by measurement: <span class="d">cap-height 0.698</span> on the web (the <code>.aid-data</code> class), or set it at <span class="d">1.045×</span> the text size in Figma, Slides and Canva. Weights pair as 300→310, 400→380, 500→460, 600→560, 700→680.</p>
+    </div>
+
+    <div class="scroll"><table class="match">
+      <tr><th>Text size</th><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td><td>24</td><td>30</td><td>38</td><td>48</td></tr>
+      <tr><th>Data size (tools)</th><td>12.5</td><td>14.6</td><td>16.7</td><td>18.8</td><td>20.9</td><td>25.1</td><td>31.4</td><td>39.7</td><td>50.2</td></tr>
+    </table></div>
+
+    <div class="dd">
+      <div class="do"><span class="tag">Do</span><p>Battery <span class="d">41%</span> in a status line: the value in the data face, the words in Archivo.</p></div>
+      <div class="dont"><span class="tag">Don't</span><p>Set a whole sentence or a headline in the data face, or use it without the size match (it sits too small and too heavy). Avoid Inter, Geist, Space Grotesk, Manrope, Poppins and Roboto.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-voice">
+    <div class="shead">
+      <div class="row"><h2 id="s-voice">Tone of voice</h2><span class="chip draft">Draft v0 · awaiting leadership</span></div>
+    </div>
+    <p class="oneline">A capable engineer who listens first, then explains the fix in plain words.</p>
+
+    <div class="grid4">
+      <div class="card trait"><h3>Empathetic</h3><dl><dt>Do</dt><dd>Name the reader's problem in their words before naming the product.</dd><dt>Don't</dt><dd>Open with "we". Assume the problem. Blame the user.</dd></dl></div>
+      <div class="card trait"><h3>Clear</h3><dl><dt>Do</dt><dd>One idea per sentence. Say what it does, then why it matters.</dd><dt>Don't</dt><dd>Stack adjectives. Hide limits in fine print.</dd></dl></div>
+      <div class="card trait"><h3>Inventive</h3><dl><dt>Do</dt><dd>Show the clever part as a mechanism: "it does X, so you get Y".</dd><dt>Don't</dt><dd>Say "innovative", "cutting-edge", "next-gen", or sell with "AI".</dd></dl></div>
+      <div class="card trait"><h3>Adaptable</h3><dl><dt>Do</dt><dd>Offer to change things: "If that doesn't fit, we'll adapt it."</dd><dt>Don't</dt><dd>Promise everything. Say "we do it all".</dd></dl></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Tone sliders · the voice stays, the tone moves a little by context</span>
+      <div class="sliders">
+        <div class="slider"><div class="ends"><span>Formal</span><span>Casual</span></div><div class="track"><i style="left:50%"></i></div><p>Professional and conversational. Contractions are fine. No slang, no emoji in business copy.</p></div>
+        <div class="slider"><div class="ends"><span>Technical</span><span>Plain</span></div><div class="track"><i style="left:75%"></i></div><p>Plain first. Technical detail one level down, never missing.</p></div>
+        <div class="slider"><div class="ends"><span>Reserved</span><span>Bold</span></div><div class="track"><i style="left:50%"></i></div><p>Confident about what we've done; modest about what we haven't.</p></div>
+        <div class="slider"><div class="ends"><span>Serious</span><span>Warm</span></div><div class="track"><i style="left:75%"></i></div><p>Warm and kind, never cute.</p></div>
+        <div class="slider"><div class="ends"><span>Established</span><span>Challenger</span></div><div class="track"><i style="left:68.75%"></i></div><p>A capable newcomer that earns trust by being useful. Never knocks competitors.</p></div>
+      </div>
+    </div>
+
+    <h3>Before and after</h3>
+    <div class="ba"><div class="before"><span class="tag muted">Before</span><p>A robust, cutting-edge industrial IoT gateway offering seamless multi-protocol connectivity and powerful edge intelligence for Industry 4.0.</p></div><div><span class="tag" style="color:var(--copper)">After</span><p>Connect the machines you already have. IIoT Bridge reads data from your existing equipment, keeps it safe when the network drops, and sends it to one dashboard.</p></div></div>
+    <div class="ba"><div class="before"><span class="tag muted">Before · error</span><p>Error 504: Device communication failure. Contact administrator.</p></div><div><span class="tag" style="color:var(--copper)">After</span><p>We haven't heard from Gate Sensor 3 since <span class="d">10:42</span>. It may be offline or out of signal. Data is stored on the device and will sync when it reconnects.</p></div></div>
+    <div class="ba"><div class="before"><span class="tag muted">Before · call to action</span><p>Submit enquiry · Learn more</p></div><div><span class="tag" style="color:var(--copper)">After</span><p><b>Tell us the problem</b> (primary) · See how it works (secondary)</p></div></div>
+
+    <div class="scroll"><table class="words">
+      <thead><tr><th>Prefer</th><th>Avoid</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>understand, ask, listen, agree</td><td>disrupt, revolutionise</td><td>We solve, we don't perform</td></tr>
+        <tr><td>build, design, make, adapt, fit</td><td>leverage, synergise, empower</td><td>Plain verbs</td></tr>
+        <tr><td>connected system, device, sensor, dashboard</td><td>ecosystem, smart solution, digital transformation</td><td>Concrete beats abstract</td></tr>
+        <tr><td>"works when the network drops"</td><td>robust, seamless, best-in-class</td><td>Show the mechanism</td></tr>
+        <tr><td>your team, your site, your machines</td><td>stakeholders, end users</td><td>Speak to people</td></tr>
+        <tr><td>"uses machine learning to …" (with a job)</td><td>AI-powered, AI-driven</td><td>AI is a means, not a claim</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="card">
+      <span class="eyebrow">Writing rules</span>
+      <ol class="rules">
+        <li>British English: colour, organise, programme. Dates as 27 October 2026.</li>
+        <li>Sentences of 12–18 words, never more than 25. Paragraphs of 1–3 sentences.</li>
+        <li>Outcome first, then how, then the specs.</li>
+        <li>Explain in plain words first; the technical term comes after, or one level down.</li>
+        <li>Active voice. More "you" than "we".</li>
+        <li>Only verified numbers, always with a unit and context. Never invent customers or certifications.</li>
+        <li>Headlines in sentence case, saying something specific.</li>
+        <li>State any condition next to the claim, not in a footnote.</li>
+        <li>Never mention the parent's other brand, defence customers or defence products.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-promise">
+    <div class="shead"><div class="row"><h2 id="s-promise">Promise and message</h2><span class="chip draft">Draft v0</span></div></div>
+    <div class="promise">
+      <span class="eyebrow">Brand promise</span>
+      <blockquote>Understood first. Built to fit.</blockquote>
+      <p style="color:color-mix(in srgb,var(--bg) 80%,transparent)">AID IoT builds connected systems (devices, software and cloud) that fit your problem, because we take the time to understand it first.</p>
+      <div class="cta"><span class="btn p">Tell us the problem</span><span class="btn s">See how it works</span></div>
+    </div>
+    <div class="pillars">
+      <div class="card"><h3 data-n="Pillar 1">Understand first</h3><p class="muted">We get the problem statement right before we propose anything.</p></div>
+      <div class="card"><h3 data-n="Pillar 2">Every layer, one team</h3><p class="muted">Device, firmware, software and cloud from one accountable team.</p></div>
+      <div class="card"><h3 data-n="Pillar 3">Shaped to fit</h3><p class="muted">If the standard product isn't right, we change it.</p></div>
+      <div class="card"><h3 data-n="Pillar 4">Clear all the way</h3><p class="muted">Plain answers, honest limits, support after go-live.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-logo">
+    <div class="shead">
+      <div class="row"><h2 id="s-logo">Logo</h2><span><span class="chip ok">Keep the mark</span> <span class="chip open">Pick the version</span></span></div>
+      <p class="muted">Decided: keep the current AID mark and modernise it, with no new-logo routes. Recommended version: <b>Beacon</b>, the same drawing corrected into one colour, with the top node lit in the brand colour. It scored 27 of 28 on the research checklist.</p>
+    </div>
+    <div class="marks">
+      <div class="mark"><div class="art"><img class="currentimg" src="aid-iot-mark.png" alt="The current AID mark, in several colours"></div><h3>Current mark</h3><p class="muted" style="font-size:.9rem">Several colours, uneven gaps. Kept as the starting point.</p></div>
+      <div class="mark"><div class="art"><svg viewBox="0 0 120 120" width="110" height="110" aria-label="Beacon symbol" role="img"><path fill="currentColor" fill-rule="evenodd" d="M36 101.91L84 101.91A4.7 4.7 0 0 0 84 92.51L36 92.51A4.7 4.7 0 0 0 36 101.91ZM98.33 77.39L74.33 35.82A5 5 0 0 0 65.67 40.82L89.67 82.39A5 5 0 0 0 98.33 77.39ZM45.67 35.82L21.67 77.39A5 5 0 0 0 30.33 82.39L54.33 40.82A5 5 0 0 0 45.67 35.82ZM7 97.21A9 9 0 1 0 25 97.21A9 9 0 1 0 7 97.21ZM95 97.21A9 9 0 1 0 113 97.21A9 9 0 1 0 95 97.21Z"/><path class="apex" d="M51 21A9 9 0 1 0 69 21A9 9 0 1 0 51 21Z"/></svg></div><h3>Beacon (recommended)</h3><p class="muted" style="font-size:.9rem">One colour, one lit node. Six parts, one constant gap.</p></div>
+      <div class="mark rev"><div class="art"><svg viewBox="0 0 120 120" width="110" height="110" aria-label="Beacon symbol reversed" role="img"><path fill="currentColor" fill-rule="evenodd" d="M36 101.91L84 101.91A4.7 4.7 0 0 0 84 92.51L36 92.51A4.7 4.7 0 0 0 36 101.91ZM98.33 77.39L74.33 35.82A5 5 0 0 0 65.67 40.82L89.67 82.39A5 5 0 0 0 98.33 77.39ZM45.67 35.82L21.67 77.39A5 5 0 0 0 30.33 82.39L54.33 40.82A5 5 0 0 0 45.67 35.82ZM7 97.21A9 9 0 1 0 25 97.21A9 9 0 1 0 7 97.21ZM95 97.21A9 9 0 1 0 113 97.21A9 9 0 1 0 95 97.21Z"/><path class="apex" d="M51 21A9 9 0 1 0 69 21A9 9 0 1 0 51 21Z"/></svg></div><h3>Beacon, reversed</h3><p class="muted" style="font-size:.9rem">On dark grounds the lit node brightens to stay visible.</p></div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">The mark as a status language (from the Beacon system)</span>
+      <p class="muted" style="font-size:.93rem">The three nodes become small state icons for dashboards and devices: the lit node moves as the system senses, connects and decides.</p>
+      <div class="states">
+        <div class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="2" cy="13" r="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="14" cy="13" r="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="2.61" r="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Idle</div>
+        <div class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="2" cy="13" r="1.8" style="fill:var(--aid-state-sensing)"/><circle cx="14" cy="13" r="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="2.61" r="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Sensing</div>
+        <div class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 13L10.4 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.2 9.88L9.8 5.73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.2 5.73L3.8 9.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="13" r="1.8" fill="currentColor"/><circle cx="14" cy="13" r="1.8" fill="currentColor"/><circle cx="8" cy="2.61" r="1.8" style="fill:var(--aid-state-connected)"/></svg>Connected</div>
+        <div class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 13L10.4 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.2 9.88L9.8 5.73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.2 5.73L3.8 9.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="13" r="1.8" fill="currentColor"/><circle cx="14" cy="13" r="1.8" fill="currentColor"/><circle cx="8" cy="2.61" r="1.8" fill="currentColor"/><circle cx="8" cy="9.54" r="1.5" style="fill:var(--aid-state-connected)"/></svg>Fix acquired</div>
+        <div class="state"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.2 9.88L9.8 5.73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.2 5.73L3.8 9.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.6 13L6.8 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="2" cy="13" r="1.8" fill="currentColor"/><circle cx="8" cy="2.61" r="1.8" fill="currentColor"/><circle cx="14" cy="13" r="2.2" style="fill:var(--aid-state-alert)"/><circle cx="14" cy="13" r="0.9" style="fill:var(--aid-state-alert-on)"/></svg>Alert</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-colour">
+    <div class="shead">
+      <div class="row"><h2 id="s-colour">Colour</h2><span class="chip open">Open · your pick</span></div>
+      <p class="muted">Three routes, all checked for WCAG AA contrast. Each sits on AID IoT's own warm neutrals. The only fixed rules: few colours, and status colours (OK, warning, alert) stay separate from the brand colour.</p>
+    </div>
+    <div class="grid4">
+      <div class="route rec"><div class="ramp"><span style="background:#FFD6A8">FFD6A8</span><span style="background:#FFA87B">FFA87B</span><span class="l" style="background:#B1582B">B1582B</span><span class="l" style="background:#8D3700">8D3700</span><span class="l" style="background:#5D0300">5D0300</span></div><div class="body"><div class="row"><h3>Copper</h3><span class="chip ok">Recommended</span></div><p class="muted" style="font-size:.9rem">The conductor story. Warm, human, made in-house. Keep status chips off copper fills.</p></div></div>
+      <div class="route"><div class="ramp"><span style="background:#D4E9FF">D4E9FF</span><span style="background:#A2B4FF">A2B4FF</span><span class="l" style="background:#525DBD">525DBD</span><span class="l" style="background:#343996">343996</span><span class="l" style="background:#190E6D">190E6D</span></div><div class="body"><h3>Indigo</h3><p class="muted" style="font-size:.9rem">Calm and technical. Risks reading like other IoT brands.</p></div></div>
+      <div class="route"><div class="ramp"><span style="background:#FFD2FF">FFD2FF</span><span style="background:#F19FD6">F19FD6</span><span class="l" style="background:#954A7E">954A7E</span><span class="l" style="background:#6F285C">6F285C</span><span class="l" style="background:#480038">480038</span></div><div class="body"><h3>Jamun</h3><p class="muted" style="font-size:.9rem">Distinctive and Indian in origin. The boldest of the three.</p></div></div>
+      <div class="route"><div class="ramp"><span style="background:#FDF9F4">FDF9F4</span><span style="background:#EBE7E2">EBE7E2</span><span style="background:#A19E99">A19E99</span><span class="l" style="background:#4A4743">4A4743</span><span class="l" style="background:#181612">181612</span></div><div class="body"><h3>Warm neutrals</h3><p class="muted" style="font-size:.9rem">Paper and ink for every route. This page uses them.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-img">
+    <div class="shead">
+      <div class="row"><h2 id="s-img">Imagery</h2><span class="chip open">Open · your pick</span></div>
+      <p class="muted">AI imagery by default, because real customer sites can't be shown. Direction: human and in context, showing the problem being solved and the system working. No glowing meshes, holographic cities or stock "engineer with tablet". These are mood images, not final art, and show no real AID product.</p>
+    </div>
+    <div class="imgs">
+      <figure><img src="img/iot-1.jpg" alt="Cold storage room with a sensor in place" loading="lazy"><figcaption><b>Cold storage.</b> The problem in place.</figcaption></figure>
+      <figure><img src="img/iot-2.jpg" alt="A fleet driver using a tracking system" loading="lazy"><figcaption><b>Fleet.</b> The person who uses it.</figcaption></figure>
+      <figure><img src="img/iot-3.jpg" alt="Factory floor with a connected sensor" loading="lazy"><figcaption><b>Factory floor.</b> Mechanism visible. Regenerate with the sensor in front.</figcaption></figure>
+      <figure><img src="img/iot-4.jpg" alt="Hardware being assembled in-house" loading="lazy"><figcaption><b>Made in-house.</b> Hardware honesty.</figcaption></figure>
+      <figure><img src="img/iot-5.jpg" alt="A connected system working outdoors in the field" loading="lazy"><figcaption><b>Field.</b> The system working outdoors.</figcaption></figure>
+      <figure><img src="img/iot-6.jpg" alt="A single picture of how the system connects" loading="lazy"><figcaption><b>How it connects.</b> One picture.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="s-next">
+    <h2 id="s-next">Next steps</h2>
+    <ol>
+      <li><b>You pick colour, the logo version and imagery.</b> These three picks are all that blocks the library's real values, so every template and page waits on them.</li>
+      <li><b>Leadership approves the voice sliders and words.</b> Agents copy whatever VOICE.md says, so it must be right before any copy is produced.</li>
+      <li><b>Rewrite the home hero and one product page in this voice and type.</b> It's the fastest test of whether the brand works on real material.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.theme button');
+  function set(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme');
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.t===t)); });
+    try{ localStorage.setItem('aid-theme',t); }catch(e){} }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.t); }); });
+  try{ var s=localStorage.getItem('aid-theme'); if(s) set(s); }catch(e){}
+})();
+</script>
