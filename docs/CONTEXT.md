@@ -1,7 +1,27 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-27 (round 2 of the Lighthouse dashboard, shadcn-based design system, polished logos,
-design system site). Branch `claude/eloquent-feynman-qmhbhh` (not yet on main)._
+_Last rewritten: 2026-11-28 (AID IoT brand skill and its research round). Branch `claude/hopeful-mayer-451w4q`,
+which contains `claude/eloquent-feynman-qmhbhh` (27 Nov work) plus this session; neither is on main yet._
+
+## This session (2026-11-28): the AID IoT brand skill
+- Owner answered the skill questionnaire (`docs/brand/SKILL-QUESTIONS.md`): Copper for AID IoT; AID IoT mark = the
+  original drawing in its original colours, optically corrected; light mode only for every output; one big skill file
+  as the single source of truth; plan, build and review modes; hard rules block hand-off; Next.js + shadcn; one icon
+  system for every brand; the owner approves every UX/UI skill change.
+- **Research 16–21** (six parallel agents): 16 Mobbin reference study (58 refs saved to the owner's Mobbin collection
+  "AID IoT — brand skill references"), 17 heuristic UX audit of 15 direct and indirect competitors (Nielsen + brand
+  lenses, 34 rules), 18 creative elements (66, from 21st.dev and others) and Stripe-style copper gradients,
+  19 AI slop checklist + illustration + imagery + icons, 20 motion/3D/performance (libraries measured), 21 design
+  systems, stack and site architecture.
+- **The skill**: `packages/brand-library/brands/aid-iot/skills/aid-iot-brand/` = `SKILL.md` (v0.1.1, 23 sections,
+  13 hard rules, taste rubric), `LEARNINGS.md` (owner-approved loop, merged back into SKILL.md), `scripts/audit.mjs`
+  (copy, code, and page checks at 8 widths + reduced motion; tested on planted faults). Linked at
+  `.claude/skills/aid-iot-brand`; ships in the aid-iot export. Aligned with @aid/ui-react (2 px Tabler, signal
+  schematics) after merging the 27 Nov branch.
+- **Analysis page** (heuristic evaluation, nuances, creative patterns, choices needing a yes):
+  https://claude.ai/artifact/MgDamuSKBTYyTzFUBomgUP
+
+## Previous session (2026-11-27), round 2
 
 ## This session (2026-11-27), round 2
 - Owner rejected the v0.1 concept (dark chrome in light mode, generic, not grounded). Round 2, light mode only:
@@ -36,10 +56,10 @@ design system site). Branch `claude/eloquent-feynman-qmhbhh` (not yet on main)._
 - Decision tracker: https://claude.ai/artifact/XJfR1n8t9czc79kuS1ARhA · Vercel: not connected yet (owner).
 
 ## State and confirmed
-- Research 01–15. Type decided (Archivo + Atkinson Hyperlegible Next). AID Defence palette decided. Logos polished,
-  pending approval. AID IoT colour route still open. Leadership questionnaire pending:
+- Research 01–21. Type decided (Archivo + Atkinson Hyperlegible Next). AID Defence palette decided. Logos polished,
+  pending approval. AID IoT colour route = Copper (values in the skill; not yet in tokens). Leadership questionnaire pending:
   https://claude.ai/artifact/HH6YJ7DN16ZXoF9GUJSr7w
-- House of brands; "AID Defence"; British English; light mode only for Lighthouse release 1.
+- House of brands; "AID Defence"; British English; light mode only for every brand and output (2026-11-28).
 - Repo is public (open decision). Figma MCP is not connected in cloud sessions (vehicle imagery drawn as SVG instead).
 
 ## Where things live

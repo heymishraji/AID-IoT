@@ -3,7 +3,7 @@ name: aid-iot-brand
 description: The single source of truth for the AID IoT brand. Use it to PLAN, BUILD or REVIEW anything AID IoT - the brand website (architecture, pages, sections, copy), product UI and dashboards, components, motion, 3D, imagery, illustration, icons - in any stack (default Next.js + shadcn/ui + Tailwind). Use whenever a task mentions AID IoT, its products (GPS tracker, OBD, vehicle systems, AID Fresh cold chain, IIoT Bridge, connected machines, AID ERP) or asks for on-brand IoT work, a page plan, a brand review or a design-system decision.
 license: Proprietary. Internal use only.
 metadata:
-  status: "v0.1 - rules decided by the owner on 2026-11-28; token values for copper still to be written into tokens/"
+  status: "v0.1.1 - rules decided by the owner on 2026-11-28; token values for copper still to be written into tokens/"
   library-version: "0.0.1"
   owner: "AID IoT product/design lead (approves every change; owns versioning)"
 ---
@@ -30,7 +30,7 @@ Contents
 - §9 Space, layout, grid, breakpoints, depth, shape
 - §10 Logo
 - §11 Icons
-- §12 Illustration ("field drawings")
+- §12 Illustration (signal schematics)
 - §13 Imagery and AI image generation
 - §14 3D product family
 - §15 Motion, scroll storytelling and interaction
@@ -288,6 +288,12 @@ Each template lists default sections. Every section has **one idea per viewport*
 expressive visual. A page of 8+ sections uses at least four different layout families (no repeated zig-zag more
 than twice in a row).
 
+**Layout grammar: warm, photographic, editorial.** A hero is a full-bleed photograph of a real-feeling Indian site;
+the headline sits on a solid raised surface overlapping the photograph's lower edge (never text on a scrim). Offers
+are an editorial index (thumbnail, name, one-line job, link) separated by rules, not rows of identical cards. Places
+are photographs with a caption (what, where) in an uneven grid: one large beside two small. At most one data card on
+a photograph. Product and platform heroes may instead use the copper plate (§7.4) behind the device or real UI.
+
 | Template | Sections in order |
 |---|---|
 | **Home** | 1 Hero: problem-first two-tone headline, one or two sentences, primary + secondary CTA, real visual (device in place, live reading or the exploded device); optional single live-reading line above the headline · 2 Assurance strip: 3–4 short true risk-reversals (only verified) · 3 Problem framing: one statement, lots of air · 4 How it fits together: scroll chapter device → network → data → decision (the signature story) · 5 Five families: selector with situation sentences (not a card grid of equal tiles) · 6 Proof: one named quote + 2–3 sourced arrow-metric chips, or a placeholder block · 7 Industries: pain-line list · 8 How we work: understand → pilot → scale (only if true) · 9 CTA band: one line, one button, what happens next · Footer |
@@ -313,7 +319,7 @@ Produce this, in this order, before building:
 1. **Job of the page** in one sentence, and the reader (§2.3) it serves first.
 2. **Story spine**: the 4–8 beats the reader walks through (problem → mechanism → proof → action).
 3. **Sections table**: for each section → purpose, headline draft, body draft (≤2 sentences), visual type
-   (photo / field drawing / 3D / real UI / data / none), motion (none / micro / one story), component(s) from §16,
+   (photo / drawing / 3D / real UI / data / none), motion (none / micro / one story), component(s) from §16,
    section spacing token (§9.2), CTA.
 4. **Signature moment**: the one authored interaction on the page and its three states (full, simplified, static).
 5. **Facts needed**: every claim with its source or `[LEADERSHIP: …]`.
@@ -481,11 +487,13 @@ Nested rule: inner radius = outer radius − padding (floor 0).
 
 ## §10 Logo
 
-- **Mark:** the original AID drawing (three nodes, three links, triangle) in its **original three colours**,
-  optically corrected the way a logo designer would: even link weight, one constant node–link gap, base link 6%
-  thinner than the diagonals, nodes 1.8× link width, apex 0.9 units above geometric centre on a 120 grid, and a
-  separate 16 px small master below 25 px. No recolouring; no redesign. `[OWNER: final corrected master files to
-  replace assets/logo/aid-iot-mark.* once approved]`
+- **Mark:** the original AID drawing (three nodes, three links, triangle) in the founders' **original three
+  colours**, optically corrected the way a logo designer would, with **round link ends** (the cut-end sibling belongs
+  to the parent company's other brand). One construction generates every file: equilateral skeleton, constant
+  node–link gap, base link 6% thinner than the diagonals, a separate small master for 16–23 px. Files in
+  `../../assets/logo/`: `aid-iot-mark.svg` (colour), `-small`, `-mono`, `-mono-small`, `-reverse`, `-reverse-small`,
+  and `aid-iot-mark-original.svg` (the pre-polish reference). Never draw, trace or recolour a mark; regenerate it from
+  the construction script in the AID workspace. `[OWNER: final approval of the polished files]`
 - **Story (guidelines, not the drawing):** three references, one fix. Reading order and motion order:
   sense (left) → connect (right) → decide (apex).
 - **Use:** horizontal lockup in the header (mark + "AID IoT" wordmark in Archivo outlines). Clear space = one node
@@ -503,8 +511,9 @@ Nested rule: inner radius = outer radius − padding (floor 0).
 
 - **Base set: Tabler** (MIT), shared by every brand on the core; only colour tokens differ. Not Lucide (the shadcn
   default and the most recognisable AI icon set).
-- 24 px grid, 2 px padding, **1.5 px house stroke** applied once in the Icon wrapper, round caps and joins, 2 px
-  corner radius on shapes ≥8 px. Stroke by size: 16 → 2, 20 → 1.75, 24 → 1.5, 32 → 1.25 (keeps rendered weight 1.3–1.7 px).
+- Use the `Icon` component and `aidGlyphs` from `@aid/ui-react` (icons by meaning, one place to change them).
+- 24 px grid, 2 px padding, **2 px stroke** (as shipped in `@aid/ui-react`), round caps and joins, 2 px corner radius on
+  shapes ≥8 px. A finer 1.5 px stroke for large marketing icons is a proposal awaiting the owner (`LEARNINGS.md`).
 - Sizes: 16 (dense tables), 20 (UI default), 24 (navigation, site lists), 32 (features, print). Touch target 44 px
   whatever the glyph size.
 - Outline by default; filled only for selected, active and status. `currentColor` only. Never colour alone.
@@ -518,19 +527,23 @@ Nested rule: inner radius = outer radius − padding (floor 0).
 
 ---
 
-## §12 Illustration: "field drawings"
+## §12 Illustration: signal schematics
 
 Use illustration only for what a photo cannot show: inside a device, signal paths, how pieces connect, a whole site
 at once, a process over time. No people-illustration libraries (unDraw, Humaaans, Open Peeps, Blush, Storyset):
 they are the 2018–2023 SaaS signature and some licences forbid our use.
 
+One language (recommended in the workspace illustration study; owner decision open): **orthographic line
+schematics on the Tabler grid**. Objects are drawn as line pictograms; relationships and state are drawn as a
+schematic of signals between them. Use the `Illustration` component in `@aid/ui-react` where it fits.
 | Type | Use | Perspective |
 |---|---|---|
-| F1 Device | Datasheets, product pages | Orthographic front/side, or ¾ only from a CAD render |
-| F2 Exploded | Product story, scroll sequence | Along the device's own axis; parts aligned by dashed 0.75 px lines |
-| F3 Site cut-away | Solution and industry pages, brochures | True isometric 30°, roof or wall cut away |
-| F4 Mechanism | How it works | Flat 2D on the same grid: reading → gateway → platform → alert on a phone |
-Construction: 8 px grid; line 1.5 px contour and 0.75 px secondary (scale with artboard); round caps and joins;
+| Object | Datasheets, product pages, empty states | Orthographic front or side, from the real device |
+| Exploded | Product story, scroll sequence | Along the device's own axis; parts aligned by dashed secondary lines |
+| Mechanism | How it works | Flat schematic: reading → gateway → platform → alert on a phone |
+| State | Empty, error, offline, onboarding | One object plus one signal state, one concept per drawing |
+No isometric scenes and no soft duotone blobs (both excluded by the study); a whole site is shown as a photograph.
+Construction: Tabler grid multiples; 2 px line in ink plus one secondary weight; round caps and joins;
 2 px corners; flat tints from tokens; copper accent ≤20% of a drawing and only on what the reader should look at
 first; wired links solid, radio links dashed 4/4, never glowing arcs across a sky. Labels are live SVG text:
 Archivo 500 12–14 px, sentence case, 0.75 px leader lines ending in a 3 px dot; values in the data face with units.
@@ -619,6 +632,10 @@ Goal: every AID device, rendered by different people months apart, looks like on
   becoming an alert). Everything else is quiet micro-interaction. No default fade-up on every section.
 - **Clean, sleek, on time:** short for UI, longer only for stories; exits faster than entrances; nothing waits for
   an animation to finish before the user can act.
+- **The signature story: "three nodes, one fix".** In the how-it-works section the mark assembles as the reader
+  scrolls: the first node lights with Sense, an edge draws to the second node with Connect, the remaining edges close
+  the mark with Decide, while each step's photograph comes into colour. Scrubbed by scroll, once per page; reduced
+  motion and no-script show the completed mark and every step in full.
 - **Choreography in three beats, from the logo:** sense (the subject appears, `enter`, `slow`) → connect (the link
   draws, `standard`, `moderate`, after 80 ms) → decide (the outcome resolves, `enter`, `base`). One lead element per
   beat; never more than three beats in one viewport.
@@ -676,18 +693,24 @@ Detect once after hydration (`useMotionTier()`); respect a site-level "Reduce mo
 - Live numbers change only the digits that change (sliding number); throttled `aria-live="polite"`.
 - **Stats render their final value in HTML; no count-up from zero.**
 - Loops only for real live state; anything over 5 s gets a 44 px pause control.
+- Loading: the "Fix" loader (the mark builds like a position fix) only for full-view loads over 1 s (owner approval
+  pending); skeletons shaped like the result everywhere else; never a generic spinner in content.
 
 ---
 
 ## §16 Components (shadcn made AID) and the creative-element catalogue
 
 ### 16.1 shadcn is plumbing, not identity
-Use shadcn/ui (copied source on Radix) and restyle every component the moment it is added. Steps:
+**Start from `@aid/ui-react`** (shadcn/ui on Radix and Tailwind v4, already themed by AID tokens through its
+`theme.css`, with Tabler icons and operations patterns: `StatCard`, `StatusBar`, `StatusDot`, `StateBadge`,
+`Freshness`, `MilestoneTrack`, `Timeline`, and `formatAge`/`formatClock`/`formatQty`). In this repo an app consumes it
+by package name; elsewhere, copy the package with its licence notes. Add marketing components (hero, story chapter,
+spec table, contact flow) in the website app, built from the same tokens. Without the package, the steps are:
 1. Consume the exported brand package (`npm run export -- --brand aid-iot --out <app>/brand`), never a relative path
    into the library.
 2. `globals.css` order: tailwindcss → `brand/css/tokens.css` → `brand/tailwind/theme.css` → `shadcn-bridge.css`
    (aliases only, below) → `aid-overrides.css` (focus ring, motion, reduced motion) → `aid-pending.css`.
-3. `<html data-brand="aid-iot" data-mode="light" data-density="comfortable">`.
+3. `<html data-brand="aid-iot" data-mode="light" data-density="comfortable">` (always `light`, not `auto`, while H8 holds).
 4. Run `shadcn init`, then delete its `:root`/`.dark` colour blocks; set the icon library to Tabler.
 5. Add components one at a time into `components/ui/`; compose brand components in `components/aid/`.
 6. Lint fails on `bg-zinc-`, `text-slate-`, `rounded-xl`, `shadow-sm`, `ring-ring`, arbitrary `[..px]`, raw hex.
@@ -980,6 +1003,8 @@ in the AID workspace `docs/research/18-creative-elements-and-gradients.md` (66 e
 in the AID workspace `docs/research/19-ai-slop-illustration-imagery-icons.md` (90+ tells, field drawings, Tabler);
 in the AID workspace `docs/research/20-motion-3d-performance.md` (libraries measured, 3D spec, budgets);
 in the AID workspace `docs/research/21-design-systems-stack-architecture.md` (tokens, shadcn bridge, sitemap).
+Also in the AID workspace: `docs/research/12-dashboard-references.md`, `docs/research/13-design-system-choice.md`,
+`docs/research/14-illustration-styles.md`; the design-system documentation site (`apps/design-system`).
 Decisions log in the AID workspace: `docs/DECISIONS.md`.
 
 ### 23.2 Open items (owner or leadership)
@@ -987,11 +1012,16 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
 - `[LEADERSHIP]` Which layers are in-house; final product names (Cortex rename); industries with real case fit.
 - `[OWNER]` Corrected logo master files (Refined construction, original colours).
 - `[OWNER]` Confirm radius scale (4/8/12) and that primary buttons are not pills.
-- `[OWNER]` Custom icon set and first three field drawings to be drawn and reviewed.
+- `[OWNER]` Illustration language (signal schematics recommended), layout grammar, loader and polished marks: open
+  in the decision tracker.
+- `[OWNER]` 1.5 px stroke for large marketing icons (proposal); custom AID glyphs to be drawn and reviewed.
 - `[BUILD]` Write the Copper values, neutrals, gradients, section rhythm, fluid type, motion and elevation tokens into
   the library (today they are listed here and go into `aid-pending.css`).
 - `[BUILD]` Mobbin has no IoT dashboards; capture pixels of real competitor dashboards when demos are available.
 
 ### 23.3 Changelog
+- v0.1.1 · 2026-11-28 · Aligned with the 27 November work: `@aid/ui-react` as the component base, 2 px Tabler stroke,
+  signal-schematic illustration, logo files from the construction script, editorial photo grammar, the "three nodes,
+  one fix" story and the "Fix" loader.
 - v0.1 · 2026-11-28 · First full skill: replaces the stub. Built from owner decisions (Copper, light only, original
   mark optically corrected, Next.js + shadcn, one icon system) and research 16–21.

@@ -33,3 +33,21 @@ Process: `SKILL.md` §22.2.
 - What happened: the owner did not answer the corner question (D3); v0.1 chose small, engineered radii.
 - Proposed rule: keep §9.6 unless the owner prefers softer media corners or pill buttons.
 - Changes: SKILL.md §9.6
+
+### L-2026-11-28-3 · Finer icon stroke on marketing pages
+- Status: proposed
+- Source: research 19 (icons) vs the shipped `@aid/ui-react` (Tabler at 2 px)
+- What happened: research found 2 px round outline is the Feather/Lucide/Tabler signature and proposed 1.5 px for an
+  "instrument" feel; product UI already ships 2 px, and the owner wants one consistent icon system.
+- Proposed rule: keep 2 px everywhere, or allow 1.5 px only for icons drawn at 24 px and above on marketing pages,
+  set once in the `Icon` wrapper.
+- Changes: SKILL.md §11
+
+### L-2026-11-28-4 · Align the skill with the 27 November work
+- Status: merged in v0.1.1
+- Source: merge of the brand work branch (ui-react, design-system site, polished marks, illustration study)
+- What happened: v0.1 proposed 1.5 px icons, isometric "field drawings" and its own shadcn bridge; the shipped
+  package and the illustration study had already chosen 2 px Tabler, orthographic signal schematics and a themed
+  `@aid/ui-react`.
+- Proposed rule: follow what is shipped; keep differences as proposals in this log.
+- Changes: SKILL.md §5, §10, §11, §12, §15, §16

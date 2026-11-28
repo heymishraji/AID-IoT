@@ -1260,9 +1260,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/sample.ts": {
-    "mtime": 1795794836.2907515,
-    "seen": 1795795504.7606184,
-    "ast_hash": "5f3cc9283bce676111a8c0632b53b634",
+    "mtime": 1795843560.3192296,
+    "seen": 1795843624.4993722,
+    "ast_hash": "2467c8c822a5c6c533e47a7e521ca746",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/domain/types.ts": {
@@ -1416,9 +1416,9 @@
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Dashboard.tsx": {
-    "mtime": 1795795753.6050837,
-    "seen": 1795795931.2931073,
-    "ast_hash": "b3154abe42f6dc90ef1aeff3f1d10e46",
+    "mtime": 1795843560.318776,
+    "seen": 1795843624.4993784,
+    "ast_hash": "c71ad4e8c1ad40cd21c4738464489d17",
     "semantic_hash": ""
   },
   "apps/lighthouse/src/screens/Doc.tsx": {
