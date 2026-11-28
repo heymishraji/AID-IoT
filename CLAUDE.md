@@ -57,7 +57,9 @@ Do NOT load `docs/research/*` unless a task needs the evidence; they are large r
 ## How the owner works
 - Finish a round end to end, then show it: no mid-way checkpoints, and no intermittent questions to the CEO (technical, non-designer, time-poor).
 - Research first, then design: write the principles and a checklist before drawing, and show options in use (real screens, real touchpoint mockups), not as swatches or isolated marks.
-- Every visual deliverable needs light and dark mode.
+- Light mode only for now (decided 2026-11-28); dark and night stay in the tokens but are not designed or shipped.
+- Website and product UI: Next.js + shadcn/ui + Tailwind, restyled through brand tokens. The AID IoT brand skill
+  (`packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md`) is the single source of truth for building and reviewing them.
 - Prefer committed, distinctive directions over safe ones. Generic design was rejected ("navy + orange glow + device on a sweep + bento"); the owner wants modern, motion-led, 3D/scroll storytelling on a templatised component system.
 - The owner rejected new-logo routes: keep and modernise the current AID mark.
 - Figma work goes in team Mishraji's Workspace (team::1380963047843410530). Old artifact links (audit, blueprint, direction boards) belong to the archived website work.
