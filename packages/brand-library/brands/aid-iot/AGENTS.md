@@ -1,12 +1,11 @@
 # AGENTS.md · AID IoT (DRAFT)
 
 You are producing work for **AID IoT**: IoT products and solutions (hardware, software, or both).
-Status: DRAFT. Structure is real; every visual value is a placeholder.
+Status: rules decided 2026-11-28 (Copper, light mode only); token values still being written into `tokens/`.
 
 ## Read first
-1. `DESIGN.md`: YAML tokens (generated) + visual rules.
-2. `VOICE.md`: how AID IoT writes.
-3. The skill for your task: `skills/aid-iot-brand/SKILL.md`.
+1. **`skills/aid-iot-brand/SKILL.md`: the single source of truth** (plan, build, review). It wins over older drafts.
+2. `DESIGN.md`: generated YAML tokens. `VOICE.md`, `STRATEGY.md`: background drafts, consolidated into the skill.
 
 ## Rules
 - This brand only. Never use another brand's logo, colours, imagery, templates or voice.
