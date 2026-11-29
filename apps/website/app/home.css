@@ -246,3 +246,23 @@ html { caret-color: var(--aid-brand-color-primary-base); }
 @media (max-width: 767px) { .hero-note { display: none; } .hero2-copy { gap: var(--aid-space-5); } .hero2-grid { gap: var(--aid-space-8); } .panel-chart { margin-top: var(--aid-space-6); } }
 @media (max-width: 767px) { .exploded .leader text { font-size: 1.6rem; } }
 @media (max-width: 639px) { .chart .tick { font-size: 1.45rem; } }
+
+/* Fix round 2 */
+.label-grid { margin: var(--aid-space-1) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: var(--aid-space-1) var(--aid-space-4); }
+.label-grid div { display: grid; gap: 2px; }
+.label-grid dt { font-size: 0.75rem; color: var(--aid-color-text-muted); }
+.label-grid dd { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--aid-color-text-primary); }
+@media (max-width: 639px) { .label-grid dd { font-size: 1rem; } .mv-photo .float-card { min-width: 0; } }
+.report dd { white-space: nowrap; }
+@media (max-width: 639px) {
+  .report dd { font-size: 1.25rem; }
+  .mv-photo .float-card, .mv-machine .float-card { position: relative; left: auto; bottom: auto; margin: calc(-1 * var(--aid-space-10)) var(--aid-space-3) 0; }
+}
+@media (max-width: 1023px) {
+  .moment-node::before { display: none; }
+  .moment-node { width: auto; }
+  .moment-node .data { position: static; display: inline-block; background: var(--aid-color-surface-canvas); border: 1.5px solid var(--aid-brand-color-primary-base); border-radius: var(--aid-radius-control); padding: 2px var(--aid-space-1); font-size: 0.875rem; line-height: 1.4; margin-top: var(--aid-space-8); transform: translateX(calc(var(--rail-x) - 50%)); transition: background-color var(--aid-motion-duration-base) var(--aid-motion-easing-standard), color var(--aid-motion-duration-base) var(--aid-motion-easing-standard); }
+  .moment.is-reached .moment-node .data { background: var(--aid-brand-color-primary-base); color: var(--aid-brand-color-primary-on); }
+  .moments { --rail-x: 2rem; }
+  .moment { grid-template-columns: 4.25rem minmax(0, 1fr); }
+}

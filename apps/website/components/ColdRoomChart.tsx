@@ -27,7 +27,7 @@ export function ColdRoomChart() {
           <stop offset="100%" stopColor="var(--aid-brand-gradient-field-2)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      {[780, 800, 820, 840, 860, 880].map((t) => (
+      {[800, 820, 840, 860, 880].map((t) => (
         <g key={t}>
           <line x1={PADL} x2={W - PADR} y1={y(t)} y2={y(t)} className="grid" />
           <text x={PADL - 8} y={y(t) + 4} className="tick" textAnchor="end">{t}</text>

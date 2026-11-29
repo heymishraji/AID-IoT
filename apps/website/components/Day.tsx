@@ -126,7 +126,6 @@ export function Day() {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const i = Number((e.target as HTMLElement).dataset.i);
       if (e.isIntersecting) {
-        setActive(i);
         setPre((p) => p.map((v, k) => (k === i ? false : v)));
         if (i === 2) setOpen(true);
       }
@@ -139,6 +138,10 @@ export function Day() {
         const r = list.current?.getBoundingClientRect();
         if (!r) return;
         setNow(Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height)));
+        // The active moment is the last one whose top has passed the middle of the screen.
+        let idx = 0;
+        refs.current.forEach((el, k) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.5) idx = k; });
+        setActive(idx);
       });
     };
     onScroll();
@@ -151,7 +154,7 @@ export function Day() {
       <div className="wrap">
         <header className="day-head">
           <h2 id="day-title" className="h1">One day at one operation.</h2>
-          <p className="lead">A furnace line, a packing hall and twelve trucks around Delhi. Small problems happen every day; here is what changes when they are caught in time.</p>
+          <p className="lead">A furnace line, a spinning hall and twelve trucks around Delhi. Small problems happen every day; here is what changes when they are caught in time.</p>
         </header>
         <ol className="moments" ref={list}>
           <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span className="data">{MOMENTS[active].t}</span></li>

@@ -1,14 +1,11 @@
 /* First viewport stage: the system at work at 10:42 on one sample morning. Layered product surfaces with depth. */
 import { IconAntenna, IconChecks, IconDatabase, IconPlugConnected, IconTruck } from '@tabler/icons-react';
 import { ColdRoomChart } from './ColdRoomChart';
-import { Drawing } from './Drawing';
 
 export function HeroStage() {
   return (
     <div className="stage g-stage" data-aid-ui="sample" aria-label="Sample: a furnace alert at 10:42 and how it reaches a person">
       <span className="sample-tag">Sample data</span>
-
-      <div className="stage-drawing" aria-hidden="true"><Drawing name="bridge" /></div>
 
       <article className="panel panel-chart">
         <header className="panel-head">
