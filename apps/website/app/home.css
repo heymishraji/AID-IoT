@@ -260,7 +260,7 @@ html { caret-color: var(--aid-brand-color-primary-base); }
   .moment-node::before { display: none; }
   .moment-node { width: auto; }
   .moment-node .data { position: static; display: inline-block; background: var(--aid-color-surface-canvas); border: 1.5px solid var(--aid-brand-color-primary-base); border-radius: var(--aid-radius-control); padding: 2px var(--aid-space-1); font-size: 0.875rem; line-height: 1.4; margin-top: var(--aid-space-8); transform: translateX(calc(var(--rail-x) - 50%)); transition: background-color var(--aid-motion-duration-base) var(--aid-motion-easing-standard), color var(--aid-motion-duration-base) var(--aid-motion-easing-standard); }
-  .moment.is-reached .moment-node .data { background: var(--aid-brand-color-primary-base); color: var(--aid-brand-color-primary-on); }
+  .moment.is-reached .moment-node .data { color: var(--aid-brand-color-accent-base); border-width: 2px; } /* outlined: only the moving clock is filled */
   .moments { --rail-x: 2rem; }
   .moment { grid-template-columns: 4.25rem minmax(0, 1fr); }
 }
