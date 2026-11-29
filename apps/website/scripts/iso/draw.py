@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""AID isometric line drawings (SKILL.md §12): one CAD model, exact hidden-line removal, every view projected.
+
+Writes components/drawings/<name>.json for the site:
+  { viewBox, assembled: {ol, in}, parts: [{name, label, hot, lift, face, ol, in}] }
+`assembled` is the true drawing of the closed device. `parts` are drawn one by one with a paper fill so they can
+slide apart along the vertical axis (an isometric explode is a pure vertical move on screen).
+
+Style: true isometric (azimuth 45°, elevation 35.264°), outline 2 px, interior 1 px, tangent seams dropped,
+one copper part at most. Run: python3 scripts/iso/draw.py   (needs: pip install build123d shapely)
+"""
+import json, math, pathlib
+from build123d import Box, Cylinder, Pos, Compound, fillet, Axis, Align, GeomType
+from shapely.geometry import LineString, Point
+from shapely.ops import polygonize, unary_union
+from OCP.HLRAlgo import HLRAlgo_Projector
+from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopAbs import TopAbs_ShapeEnum
+from OCP.BRepLib import BRepLib
+from OCP.gp import gp_Ax2, gp_Ax1
+from build123d import Vector, Edge
+from build123d.topology import downcast
+
+OUT = pathlib.Path(__file__).resolve().parents[2] / 'components' / 'drawings'
+EYE, UP, S = (1, -1, 1), (0, 0, 1), 3.2  # S = px per mm
+LIFT = S * math.cos(math.radians(35.264))  # world +Z mm -> screen px up
+MIN = (Align.CENTER, Align.CENTER, Align.MIN)
+
+
+def hlr(shape):
+    algo = HLRBRep_Algo(); algo.Add(shape.wrapped)
+    eye = Vector(EYE); d = eye.normalized()
+    ax = gp_Ax2(); ax.SetAxis(gp_Ax1(eye.to_pnt(), d.to_dir())); ax.SetYDirection(Vector(UP).normalized().to_dir())
+    algo.Projector(HLRAlgo_Projector(ax)); algo.Update(); algo.Hide()
+    h = HLRBRep_HLRToShape(algo)
+    def ex(c):
+        out = []
+        if c.IsNull(): return out
+        e = TopExp_Explorer(c, TopAbs_ShapeEnum.TopAbs_EDGE)
+        while e.More():
+            x = downcast(e.Current()); BRepLib.BuildCurves3d_s(x, 1e-6); out.append(Edge(x)); e.Next()
+        return out
+    return ex(h.VCompound()) + ex(h.OutLineVCompound())  # visible sharp edges + silhouettes; seams dropped
+
+
+def pts(ed, n=20):
+    k = 1 if ed.geom_type == GeomType.LINE else n
+    return [(ed.position_at(t / k).X * S, -ed.position_at(t / k).Y * S) for t in range(k + 1)]
+
+
+def path(edges):
+    return ' '.join('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts(e)) for e in edges)
+
+
+def split(edges, boundary):
+    ol, inn = [], []
+    for e in edges:
+        m = e.position_at(0.5)
+        (ol if boundary.distance(Point(m.X * S, -m.Y * S)) < 0.4 else inn).append(e)
+    return ol, inn
+
+
+def silhouette(edges):
+    ls = unary_union([LineString(pts(e)) for e in edges])
+    poly = unary_union(list(polygonize(ls)) + [ls.buffer(0.05)])
+    return unary_union([g for g in getattr(poly, 'geoms', [poly])])
+
+
+def drawing(name, parts, pad=24):
+    """parts: list of (label, shape, z_assembled_mm, explode_mm, hot)."""
+    placed = [Pos(0, 0, z) * s for _, s, z, _, _ in parts]
+    asm_edges = hlr(Compound(children=placed))
+    asm_sil = unary_union([silhouette(hlr(p)).boundary for p in placed])
+    a_ol, a_in = split(asm_edges, asm_sil)
+    out, allpts = [], [p for e in asm_edges for p in pts(e)]
+    for (label, _, _, explode, hot), p in zip(parts, placed):
+        edges = hlr(p); sil = silhouette(edges); ol, inn = split(edges, sil.boundary)
+        face = ' '.join('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in g.exterior.coords) + 'Z' for g in getattr(sil, 'geoms', [sil]))
+        lift = explode * LIFT
+        allpts += [(x, y - lift) for e in edges for x, y in pts(e)]
+        rx, ry = max((pt for e in edges for pt in pts(e)), key=lambda q: q[0])  # right-hand corner of the part
+        out.append(dict(label=label, hot=hot, lift=round(lift, 1), face=face, ol=path(ol), **{'in': path(inn)},
+                        anchor=[round(rx, 1), round(ry, 1)]))
+    xs, ys = [p[0] for p in allpts], [p[1] for p in allpts]
+    vb = [round(min(xs) - pad), round(min(ys) - pad), round(max(xs) - min(xs) + 2 * pad), round(max(ys) - min(ys) + 2 * pad)]
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f'{name}.json').write_text(json.dumps(dict(viewBox=vb, assembled={'ol': path(a_ol), 'in': path(a_in)}, parts=out)))
+    print(f'{name}: {len(out)} parts, viewBox {vb}')
+
+
+# ---- Cold-room sensor (AID Fresh style wall unit; dimensions illustrative, not a spec) ----
+L, W = 92, 62
+rounded = lambda l, w, h, r: fillet(Box(l, w, h, align=MIN).edges().filter_by(Axis.Z), r)
+mount = rounded(L, W, 12, 8) - Pos(0, 0, 2) * rounded(L - 5, W - 5, 12, 6)
+for x in (-30, 30):
+    mount = mount - Pos(x, 0, 0) * Cylinder(2.6, 2, align=MIN)
+battery = fillet(Box(54, 30, 14, align=MIN).edges().filter_by(Axis.X), 3)
+board = Box(L - 10, W - 10, 1.6, align=MIN)
+board = board + Pos(-22, -6, 1.6) * Box(14, 14, 2.4, align=MIN) + Pos(6, 12, 1.6) * Box(18, 8, 3, align=MIN)
+sensor_chip = Pos(28, -12, 1.6) * Box(9, 9, 3.5, align=MIN)
+board = board + sensor_chip
+cover = rounded(L, W, 10, 8) - Pos(-10, 4, 9) * rounded(44, 22, 1.2, 3)
+for i in range(4):
+    cover = cover - Pos(26 + i * 0, -16 + i * 6, 9) * Box(14, 2.2, 1.2, align=MIN)
+cover = cover - Pos(30, 18, 9) * Cylinder(2.2, 1.2, align=MIN)
+
+drawing('sensor', [
+    ('Wall mount', mount, 0, 0, False),
+    ('Battery', battery, 2, 30, False),
+    ('Sensor board (temperature, door)', board, 10, 64, True),
+    ('Front cover and display', cover, 12, 104, False),
+])
+
+# ---- Gateway (wall unit with antenna) ----
+gw = rounded(46, 30, 78, 5) + Pos(14, 0, 78) * Cylinder(3, 30, align=MIN) + Pos(-8, 0, 40) * Box(18, 31, 14, align=MIN)
+drawing('gateway', [('Gateway', gw, 0, 0, False)], pad=12)

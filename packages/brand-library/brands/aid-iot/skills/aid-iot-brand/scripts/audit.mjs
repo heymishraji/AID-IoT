@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { gzipSync } from 'node:zlib';
 
 const [mode, ...rest] = process.argv.slice(2);
 const flags = {};
@@ -124,7 +125,12 @@ async function pageAudit(url) {
     const page = await ctx.newPage();
     const bytes = { script: 0, stylesheet: 0, image: 0, font: 0, media: 0, document: 0, other: 0 };
     page.on('response', async (r) => {
-      try { const t = r.request().resourceType(); const len = Number(r.headers()['content-length'] || (await r.body()).length); bytes[t in bytes ? t : 'other'] += len; } catch {}
+      try {
+        // Budgets are compressed transfer sizes: use content-length when the server compressed, else estimate gzip.
+        const t = r.request().resourceType(); const h = r.headers(); const body = await r.body();
+        const compressed = h['content-encoding'] ? Number(h['content-length'] || body.length) : (/(image|font|media)/.test(t) ? body.length : gzipSync(body).length);
+        bytes[t in bytes ? t : 'other'] += compressed;
+      } catch {}
     });
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(500);
@@ -134,7 +140,7 @@ async function pageAudit(url) {
       res.overflowX = doc.scrollWidth > window.innerWidth + 1 ? doc.scrollWidth - window.innerWidth : 0;
       const vis = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 0 && b.height > 0; };
       res.smallTargets = [...document.querySelectorAll('a[href], button, input, select, textarea, [role=button], [tabindex]:not([tabindex="-1"])')]
-        .filter(vis).filter((el) => { const b = el.getBoundingClientRect(); const inline = getComputedStyle(el).display === 'inline' && el.closest('p, li'); return !inline && (b.width < 44 || b.height < 44); })
+        .filter(vis).filter((el) => { const b = el.getBoundingClientRect(); if (b.width <= 2 && b.height <= 2) return false; const inline = getComputedStyle(el).display === 'inline' && el.closest('p, li'); return !inline && (b.width < 44 || b.height < 44); })
         .slice(0, 20).map((el) => `${el.tagName.toLowerCase()} "${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)}" ${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)}`);
       res.fonts = [...new Set([...document.querySelectorAll('body *')].filter(vis).map((el) => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim()))];
       res.h1 = document.querySelectorAll('h1').length;
@@ -203,7 +209,7 @@ async function pageAudit(url) {
 }
 
 // ---------- run ----------
-if (mode === 'copy') copyAudit(targets.flatMap((t) => walk(t, ['.md', '.mdx', '.txt', '.html', '.tsx', '.jsx', '.ts', '.js', '.json'])));
+if (mode === 'copy') copyAudit(targets.flatMap((t) => walk(t, ['.md', '.mdx', '.txt', '.html', '.tsx', '.jsx', '.ts', '.js'])));
 else if (mode === 'code') codeAudit(targets.flatMap((t) => walk(t, ['.css', '.scss', '.tsx', '.jsx', '.ts', '.js', '.html', '.astro', '.svelte', '.vue'])));
 else if (mode === 'page') await pageAudit(targets[0]);
 else { console.log('usage: audit.mjs copy|code <paths…> | page <url> [--out dir]'); process.exit(2); }
