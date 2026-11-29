@@ -4,69 +4,68 @@
     "color": {
       "primary": {
         "base": {
-          "$value": "{palette.placeholder-logo-orange.700}",
-          "$description": "Primary brand colour on light surfaces (actions, links)."
+          "$value": "{palette.copper.700}",
+          "$description": "Copper 700: actions and links on light surfaces (5.2:1 on canvas)."
         },
         "hover": {
-          "$value": "{palette.placeholder-logo-orange.800}"
+          "$value": "{palette.copper.800}"
         },
         "subtle": {
-          "$value": "{palette.placeholder-logo-orange.100}",
-          "$description": "Tinted brand surface."
+          "$value": "{palette.copper.100}",
+          "$description": "Tinted copper surface (selected rows, active layer)."
         },
         "on": {
-          "$value": "{color.neutral.0}",
+          "$value": "{palette.warm.0}",
           "$description": "Text/icon on primary.base."
         }
       },
       "primary-dark": {
         "base": {
-          "$value": "{palette.placeholder-logo-orange.300}",
-          "$description": "Primary brand colour on dark surfaces."
+          "$value": "{palette.copper.300}"
         },
         "hover": {
-          "$value": "{palette.placeholder-logo-orange.100}"
+          "$value": "{palette.copper.200}"
         },
         "subtle": {
-          "$value": "{palette.placeholder-logo-orange.900}"
+          "$value": "{palette.copper.950}"
         },
         "on": {
-          "$value": "{color.neutral.1000}"
+          "$value": "{palette.warm.1000}"
         }
       },
       "accent": {
         "base": {
-          "$value": "{palette.placeholder-logo-green.700}",
-          "$description": "Secondary brand colour: highlights and illustration, used sparingly."
+          "$value": "{palette.copper.900}",
+          "$description": "Deep copper: short emphasis, chapter numerals, illustration. Never status."
         },
         "on": {
-          "$value": "{color.neutral.0}"
+          "$value": "{palette.warm.0}"
         },
         "dark": {
-          "$value": "{palette.placeholder-logo-green.300}"
+          "$value": "{palette.copper.200}"
         },
         "on-dark": {
-          "$value": "{color.neutral.1000}"
+          "$value": "{palette.warm.1000}"
         }
       },
       "data-viz": {
         "1": {
-          "$value": "{palette.placeholder-logo-orange.500}"
+          "$value": "{palette.copper.600}"
         },
         "2": {
-          "$value": "{palette.placeholder-logo-blue.500}"
+          "$value": "{palette.warm.500}"
         },
         "3": {
-          "$value": "{palette.placeholder-logo-green.500}"
+          "$value": "{palette.copper.300}"
         },
         "4": {
-          "$value": "{palette.placeholder-logo-orange.300}"
+          "$value": "{palette.copper.900}"
         },
         "5": {
-          "$value": "{palette.placeholder-logo-blue.300}"
+          "$value": "{palette.warm.300}"
         },
         "6": {
-          "$value": "{palette.placeholder-logo-green.300}"
+          "$value": "{palette.copper.200}"
         }
       }
     },
@@ -78,58 +77,136 @@
       }
     },
     "neutral": {
-      "$description": "Brand neutral scale: the greys every light and dark surface, border and text role uses. Defaults to the core neutrals; a brand may tint them. Night mode ignores it.",
+      "$description": "Brand neutral scale: warm greys for every light and dark surface, border and text role. Night mode ignores it.",
       "0": {
         "$type": "color",
-        "$value": "{color.neutral.0}"
+        "$value": "{palette.warm.0}"
       },
       "50": {
         "$type": "color",
-        "$value": "{color.neutral.50}"
+        "$value": "{palette.warm.50}"
       },
       "100": {
         "$type": "color",
-        "$value": "{color.neutral.100}"
+        "$value": "{palette.warm.100}"
       },
       "200": {
         "$type": "color",
-        "$value": "{color.neutral.200}"
+        "$value": "{palette.warm.200}"
       },
       "300": {
         "$type": "color",
-        "$value": "{color.neutral.300}"
+        "$value": "{palette.warm.300}"
       },
       "400": {
         "$type": "color",
-        "$value": "{color.neutral.400}"
+        "$value": "{palette.warm.400}"
       },
       "500": {
         "$type": "color",
-        "$value": "{color.neutral.500}"
+        "$value": "{palette.warm.500}"
       },
       "600": {
         "$type": "color",
-        "$value": "{color.neutral.600}"
+        "$value": "{palette.warm.600}"
       },
       "700": {
         "$type": "color",
-        "$value": "{color.neutral.700}"
+        "$value": "{palette.warm.700}"
       },
       "800": {
         "$type": "color",
-        "$value": "{color.neutral.800}"
+        "$value": "{palette.warm.800}"
       },
       "900": {
         "$type": "color",
-        "$value": "{color.neutral.900}"
+        "$value": "{palette.warm.900}"
       },
       "950": {
         "$type": "color",
-        "$value": "{color.neutral.950}"
+        "$value": "{palette.warm.950}"
       },
       "1000": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{palette.warm.1000}"
+      }
+    },
+    "gradient": {
+      "$description": "Gradient stops (brand expression, light mode). Compose with the recipes in skills/aid-iot-brand/SKILL.md \u00a77.4. Every gradient resolves into canvas; text sits only on its calm end.",
+      "dawn": {
+        "1": {
+          "$type": "color",
+          "$value": "{palette.harmonic.apricot-200}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{palette.harmonic.clay-200}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{palette.harmonic.sand-50}"
+        },
+        "$description": "Warm sunrise (orange and copper harmonics): home hero, CTA band."
+      },
+      "field": {
+        "1": {
+          "$type": "color",
+          "$value": "{palette.harmonic.sage-200}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{palette.harmonic.periwinkle-200}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{palette.harmonic.sage-100}"
+        },
+        "$description": "Cool and calm (green and blue harmonics): platform, data and connectivity sections."
+      },
+      "horizon": {
+        "1": {
+          "$type": "color",
+          "$value": "{palette.harmonic.periwinkle-200}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{palette.harmonic.apricot-100}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{palette.harmonic.clay-200}"
+        },
+        "$description": "Blue sky into warm ground: section breaks, story chapters, product plates."
+      },
+      "signal": {
+        "1": {
+          "$type": "color",
+          "$value": "{palette.harmonic.apricot-200}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{palette.harmonic.sage-200}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{palette.harmonic.periwinkle-200}"
+        },
+        "$description": "All three mark hues as soft regions: brand moments (home once, about, launches)."
+      },
+      "sheen": {
+        "1": {
+          "$type": "color",
+          "$value": "{palette.copper.300}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{palette.copper.700}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{palette.copper.900}"
+        },
+        "$description": "Copper as metal: statistic figures (text fill) and the one active edge. Never behind text."
       }
     }
   }
