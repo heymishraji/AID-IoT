@@ -30,21 +30,21 @@
     "semantic_hash": ""
   },
   "docs/CONTEXT.md": {
-    "mtime": 1795887248.7964275,
-    "seen": 1795887254.3271527,
-    "ast_hash": "8d6fe515be795a6ce9798effc5104fe0",
+    "mtime": 1795947724.0271533,
+    "seen": 1795947729.3454292,
+    "ast_hash": "19ee087da036322058319b75efe6e2e6",
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795887147.3377788,
-    "seen": 1795887254.327154,
-    "ast_hash": "14699f7653f2bafccf58fff8b96e528a",
+    "mtime": 1795947558.742629,
+    "seen": 1795947729.345431,
+    "ast_hash": "e8136753cab7f49e53e76ea277e36f3f",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
-    "mtime": 1795887248.7966096,
-    "seen": 1795887254.3271546,
-    "ast_hash": "55dbc1e4f372b37a9d52695b90f6cc61",
+    "mtime": 1795947724.0275426,
+    "seen": 1795947729.3454318,
+    "ast_hash": "c36fabcb04ec484e7d0a534e0695a9b7",
     "semantic_hash": ""
   },
   "docs/PRODUCT-FACTS.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795887147.5270896,
-    "seen": 1795887254.3271701,
-    "ast_hash": "0c40f8e4b41630d43f9bb651f0016b9f",
+    "mtime": 1795947558.8805346,
+    "seen": 1795947729.3454452,
+    "ast_hash": "e902c8812da5939f13e6841c9cfb0dc1",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -234,8 +234,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/_fixture-brand/DESIGN.md": {
-    "mtime": 1795887220.1695082,
-    "seen": 1795887254.327211,
+    "mtime": 1795947537.5990171,
+    "seen": 1795947729.3454907,
     "ast_hash": "d80301cb9cc7b7e5572b6cf0fd0ccbc0",
     "semantic_hash": ""
   },
@@ -258,8 +258,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-defence/DESIGN.md": {
-    "mtime": 1795887220.2829225,
-    "seen": 1795887254.3272145,
+    "mtime": 1795947537.7381353,
+    "seen": 1795947729.3454938,
     "ast_hash": "d005cc520201a8ceb4b879b2a59a0dd2",
     "semantic_hash": ""
   },
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/DESIGN.md": {
-    "mtime": 1795887220.3782144,
-    "seen": 1795887254.3272228,
-    "ast_hash": "8ce82c5cebde4c2d6ef7f6bc67d24d2a",
+    "mtime": 1795947537.8752174,
+    "seen": 1795947729.345501,
+    "ast_hash": "0aed4686aa048f5c85c181110f197df1",
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/STRATEGY.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md": {
-    "mtime": 1795887219.801653,
-    "seen": 1795887254.3272293,
-    "ast_hash": "741d7371f6f4a3a8009e0da18d4f3fc7",
+    "mtime": 1795947558.7259839,
+    "seen": 1795947729.345506,
+    "ast_hash": "34984a292de26b1e085091475d110246",
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/templates/README.md": {
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/inordinate/DESIGN.md": {
-    "mtime": 1795887220.467444,
-    "seen": 1795887254.3272324,
+    "mtime": 1795947537.9984908,
+    "seen": 1795947729.3455083,
     "ast_hash": "777de709ffd7ebe0e42851deac4ef2d1",
     "semantic_hash": ""
   },
@@ -1860,9 +1860,9 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/scripts/audit.mjs": {
-    "mtime": 1795882973.0577483,
-    "seen": 1795887254.3270707,
-    "ast_hash": "ea3470c1479fa14aea24162f70636439",
+    "mtime": 1795947343.8880877,
+    "seen": 1795947729.34534,
+    "ast_hash": "81088148054cf9905cc7129f9e37aa06",
     "semantic_hash": ""
   },
   "docs/brand/SKILL-QUESTIONS.md": {
@@ -1908,21 +1908,363 @@
     "semantic_hash": ""
   },
   "docs/studies/brand-skill/ux-audit.html": {
-    "mtime": 1795887229.4790926,
-    "seen": 1795887254.327192,
-    "ast_hash": "6059e856a08333bf334ab4ee31e94342",
+    "mtime": 1795947704.6365435,
+    "seen": 1795947729.3454723,
+    "ast_hash": "74fcc8ed8115255dfc1e9bc9fef355dd",
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/LEARNINGS.md": {
-    "mtime": 1795887219.801653,
-    "seen": 1795887254.3272278,
-    "ast_hash": "a8cb3080b8f6a012aadafdff41258f5f",
+    "mtime": 1795947558.7414236,
+    "seen": 1795947729.345505,
+    "ast_hash": "1a19341c3446a660832db4d7b20f2292",
+    "semantic_hash": ""
+  },
+  "apps/website/app/layout.tsx": {
+    "mtime": 1795946951.5616136,
+    "seen": 1795947729.3452883,
+    "ast_hash": "8b7253ff613e1d8c2923ddbd9673cbf4",
+    "semantic_hash": ""
+  },
+  "apps/website/app/page.tsx": {
+    "mtime": 1795947189.5267584,
+    "seen": 1795947729.34529,
+    "ast_hash": "f6ff6a27e323bb56245acb93363e59b5",
+    "semantic_hash": ""
+  },
+  "apps/website/components/HowItFits.tsx": {
+    "mtime": 1795947412.058656,
+    "seen": 1795947729.345291,
+    "ast_hash": "1e5a7ec3d9135d427cc807d084f98708",
+    "semantic_hash": ""
+  },
+  "apps/website/components/Img.tsx": {
+    "mtime": 1795947576.9068189,
+    "seen": 1795947729.345292,
+    "ast_hash": "c7231b3fdc45066d2bf110e226c9a366",
+    "semantic_hash": ""
+  },
+  "apps/website/components/SiteHeader.tsx": {
+    "mtime": 1795947248.4142528,
+    "seen": 1795947729.3452933,
+    "ast_hash": "c337c9399f619382ebe6e0816c29baca",
+    "semantic_hash": ""
+  },
+  "apps/website/components/drawings/gateway.json": {
+    "mtime": 1795947403.6973429,
+    "seen": 1795947729.3452938,
+    "ast_hash": "081595c5e2a7034cd9831413c9218df7",
+    "semantic_hash": ""
+  },
+  "apps/website/components/drawings/sensor.json": {
+    "mtime": 1795947403.4477863,
+    "seen": 1795947729.3452952,
+    "ast_hash": "332a6f683cdffa70b6c913104b867c7d",
+    "semantic_hash": ""
+  },
+  "apps/website/components/iso.tsx": {
+    "mtime": 1795947343.8910773,
+    "seen": 1795947729.3452964,
+    "ast_hash": "bd5c1eac350a706148682bcde66ccac1",
+    "semantic_hash": ""
+  },
+  "apps/website/next-env.d.ts": {
+    "mtime": 1795946974.6245,
+    "seen": 1795947729.3452976,
+    "ast_hash": "b5ed9dd8b4c5ba8e5ab8e6a379c15838",
+    "semantic_hash": ""
+  },
+  "apps/website/next.config.mjs": {
+    "mtime": 1795947576.9062972,
+    "seen": 1795947729.3452988,
+    "ast_hash": "5f75ffb2996a2629b9db35f5d9369fda",
+    "semantic_hash": ""
+  },
+  "apps/website/package.json": {
+    "mtime": 1795946719.5387824,
+    "seen": 1795947729.3452995,
+    "ast_hash": "ea238fcc829b07046d56c232b237d42b",
+    "semantic_hash": ""
+  },
+  "apps/website/postcss.config.mjs": {
+    "mtime": 1795946700.3381562,
+    "seen": 1795947729.345301,
+    "ast_hash": "a3bf892c01460aadc8e23071da85ae27",
+    "semantic_hash": ""
+  },
+  "apps/website/scripts/images.py": {
+    "mtime": 1795946939.2436545,
+    "seen": 1795947729.3453019,
+    "ast_hash": "39b94fcafeb3a3e8d09238df283df40e",
+    "semantic_hash": ""
+  },
+  "apps/website/scripts/iso/draw.py": {
+    "mtime": 1795947399.9102595,
+    "seen": 1795947729.3453033,
+    "ast_hash": "0f8c1914b5d08fcf5c5987dc646bbb0d",
+    "semantic_hash": ""
+  },
+  "apps/website/tsconfig.json": {
+    "mtime": 1795946974.6205,
+    "seen": 1795947729.3453043,
+    "ast_hash": "019be0c41af726b90a274f9f2d13aa9a",
+    "semantic_hash": ""
+  },
+  "apps/website/AGENTS.md": {
+    "mtime": 1795947473.1565297,
+    "seen": 1795947729.3454106,
+    "ast_hash": "21992a4d9b55370e27132f539e4db6c8",
+    "semantic_hash": ""
+  },
+  "apps/website/CHANGELOG.md": {
+    "mtime": 1795947473.1545842,
+    "seen": 1795947729.3454115,
+    "ast_hash": "de7364af3b9179e183a7238aa1438aca",
+    "semantic_hash": ""
+  },
+  "apps/website/README.md": {
+    "mtime": 1795947473.159471,
+    "seen": 1795947729.3454125,
+    "ast_hash": "87d9e717ba9c9a6ef1b1653ccfaf530c",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/CREDITS.md": {
+    "mtime": 1795947182.4077823,
+    "seen": 1795947729.3454268,
+    "ast_hash": "54f21b631307da3595a4a3751a09d0a9",
+    "semantic_hash": ""
+  },
+  "docs/research/22-isometric-line-illustration.md": {
+    "mtime": 1795946976.2645001,
+    "seen": 1795947729.3454702,
+    "ast_hash": "534e028000724b8354bbb1c6ef337922",
+    "semantic_hash": ""
+  },
+  "docs/research/23-imagery-sources.md": {
+    "mtime": 1795947115.0765083,
+    "seen": 1795947729.345471,
+    "ast_hash": "43dd4118e72ea2824144da0c04371f26",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-cold-1080.webp": {
+    "mtime": 1795947161.692511,
+    "seen": 1795947729.3455226,
+    "ast_hash": "ed4b3f3643fd1d0d992e07f0bc5beeaa",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-cold-1600.webp": {
+    "mtime": 1795947162.5485113,
+    "seen": 1795947729.3455296,
+    "ast_hash": "8eafb1204db469feecef2e68a9f2e123",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-cold-640.webp": {
+    "mtime": 1795947161.1645112,
+    "seen": 1795947729.3455303,
+    "ast_hash": "060b473f1744ffd7cd168f4114c986cd",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-factory-1080.webp": {
+    "mtime": 1795947164.7405114,
+    "seen": 1795947729.3455312,
+    "ast_hash": "d09be59f6254b1d35103e952d060b309",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-factory-1600.webp": {
+    "mtime": 1795947165.3365114,
+    "seen": 1795947729.345532,
+    "ast_hash": "c20df06eaddeeeb01f6a7750762e1fd1",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-factory-640.webp": {
+    "mtime": 1795947164.4165113,
+    "seen": 1795947729.3455331,
+    "ast_hash": "af20f348c8c5ddc3a03d2003684cedfa",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-fleet-1080.webp": {
+    "mtime": 1795947163.4405112,
+    "seen": 1795947729.3455336,
+    "ast_hash": "475278cc4b09fbb69481747fabcefa8b",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-fleet-1600.webp": {
+    "mtime": 1795947163.9605112,
+    "seen": 1795947729.3455348,
+    "ast_hash": "5fc6ac92df9921ab88bfb4f5f19b7d17",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-fleet-640.webp": {
+    "mtime": 1795947163.1205113,
+    "seen": 1795947729.3455355,
+    "ast_hash": "748899d6844f0890f473d4b03a1657ed",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-machines-1080.webp": {
+    "mtime": 1795947166.5565114,
+    "seen": 1795947729.3455362,
+    "ast_hash": "fd49de5e4a9c54322f2d709775b27608",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-machines-1600.webp": {
+    "mtime": 1795947167.7045114,
+    "seen": 1795947729.3455367,
+    "ast_hash": "0a336b95627b2b0bd22d36973630a0ae",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-machines-640.webp": {
+    "mtime": 1795947165.9285114,
+    "seen": 1795947729.3455374,
+    "ast_hash": "edc383188ea477ee65d64b202633573c",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-software-1080.webp": {
+    "mtime": 1795947168.8165116,
+    "seen": 1795947729.3455384,
+    "ast_hash": "5deba7bdbfc03b92af7c9764e1289e21",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-software-1600.webp": {
+    "mtime": 1795947169.3005116,
+    "seen": 1795947729.3455393,
+    "ast_hash": "c275a341ee61283537c3e0fb881ebd04",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/family-software-640.webp": {
+    "mtime": 1795947168.5245116,
+    "seen": 1795947729.3455398,
+    "ast_hash": "d23ff96240d7511d94a6498b021d3d35",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/hero-1080.webp": {
+    "mtime": 1795947160.064511,
+    "seen": 1795947729.3455405,
+    "ast_hash": "1512d8d0790bbd4b69e4818a960f3871",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/hero-1600.webp": {
+    "mtime": 1795947160.5765111,
+    "seen": 1795947729.3455415,
+    "ast_hash": "9fe340f72302ad8a9477b51fa5109a92",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/hero-640.webp": {
+    "mtime": 1795947159.812511,
+    "seen": 1795947729.345542,
+    "ast_hash": "df20436c074cd0411dda636c80b86b5d",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-1-1080.webp": {
+    "mtime": 1795947170.0445116,
+    "seen": 1795947729.3455427,
+    "ast_hash": "16a60e5182d70ce5dad472c596601315",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-1-1600.webp": {
+    "mtime": 1795947170.5885117,
+    "seen": 1795947729.3455434,
+    "ast_hash": "dcb1dc43f61336c067f172516e6a2aab",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-1-640.webp": {
+    "mtime": 1795947169.7765117,
+    "seen": 1795947729.345544,
+    "ast_hash": "d424d5f65b93b9ec076894fcc10a3d98",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-2-1080.webp": {
+    "mtime": 1795947171.4965117,
+    "seen": 1795947729.3455448,
+    "ast_hash": "883a4eea4fe1c5c828c9b02559d3fcf9",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-2-1600.webp": {
+    "mtime": 1795947172.1965117,
+    "seen": 1795947729.3455455,
+    "ast_hash": "8e27044e46e981275c3812bfce94e1fa",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-2-640.webp": {
+    "mtime": 1795947171.1645117,
+    "seen": 1795947729.3455462,
+    "ast_hash": "7b5252a6cf50d217c0d9a0b5b68074cd",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-3-1080.webp": {
+    "mtime": 1795947173.2085118,
+    "seen": 1795947729.3455467,
+    "ast_hash": "85a2983965bcdec1f25b576b04f9a74a",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-3-1600.webp": {
+    "mtime": 1795947173.832512,
+    "seen": 1795947729.3455474,
+    "ast_hash": "bd100d12596044e7f67f706b29a8c7fd",
+    "semantic_hash": ""
+  },
+  "apps/website/public/images/place-3-640.webp": {
+    "mtime": 1795947172.8565118,
+    "seen": 1795947729.3455484,
+    "ast_hash": "320077472a4eec7d7dcb56cfb608b802",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/cold-fish-ice-kerala.jpg": {
+    "mtime": 1795947174.2319446,
+    "seen": 1795947729.3455617,
+    "ast_hash": "275b89f9849f3f5877cc755a0bd7b926",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/factory-lathe-shavings.jpg": {
+    "mtime": 1795947174.234878,
+    "seen": 1795947729.345563,
+    "ast_hash": "d162df9e2212e8b85fcf64f89f3edccd",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/factory-terminal-blocks.jpg": {
+    "mtime": 1795947174.2352877,
+    "seen": 1795947729.3455637,
+    "ast_hash": "920e77d3426c2624de14944dc67f5df0",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/factory-textile-hallway.jpg": {
+    "mtime": 1795947174.2356234,
+    "seen": 1795947729.3455641,
+    "ast_hash": "6dfd117211dd1426cc0bb3a3cbded30b",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/fleet-foggy-road.jpg": {
+    "mtime": 1795947174.2360542,
+    "seen": 1795947729.3455648,
+    "ast_hash": "7e3989b1605b5c9ae977d6f3a142b3c8",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/fleet-tenkasi-egrets.jpg": {
+    "mtime": 1795947174.2363584,
+    "seen": 1795947729.3455658,
+    "ast_hash": "047302dfef62e8178ac7a52c68259768",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/fleet-wheels-night.jpg": {
+    "mtime": 1795947174.2367375,
+    "seen": 1795947729.3455663,
+    "ast_hash": "59463ba0fa52c89deb77fd5e6f2eeda4",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/platform-soldering-hands.jpg": {
+    "mtime": 1795947174.2377021,
+    "seen": 1795947729.345567,
+    "ast_hash": "b4c0a4ae1867a931a6a4e7f3d13db971",
+    "semantic_hash": ""
+  },
+  "assets/imagery/stock/aid-iot/warehouse-pallets.jpg": {
+    "mtime": 1795947174.2395415,
+    "seen": 1795947729.3455677,
+    "ast_hash": "c03c07421876c521976ac2abe8d916e5",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795887152.7870898,
-    "seen": 1795887254.3273537,
-    "ast_hash": "394db337f7839dc2095683e3d100b752",
+    "mtime": 1795946726.2524853,
+    "seen": 1795947729.3456519,
+    "ast_hash": "80b7c1b4266d103a6ba48a0ddf75a8ef",
     "semantic_hash": ""
   },
   "packages/brand-library/package-lock.json": {

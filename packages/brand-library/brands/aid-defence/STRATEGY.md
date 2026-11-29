@@ -136,7 +136,7 @@ yours, we'd welcome the chance to brief you in private."
 "AID Defence develops specialised systems for [LEADERSHIP: customer groups, as cleared]. It takes on demanding
 requirements, engineers dependable answers and explains them plainly to the people who decide. [LEADERSHIP:
 one verified, cleared proof point — e.g. certification or indigenous content.] AID Defence is a brand of
-Inordinate Industrial Innovation Private Limited, [LEADERSHIP: location]. Briefings are available on request."
+Inordinate Industrial Innovations Private Limited, [LEADERSHIP: location]. Briefings are available on request."
 
 ## 12. What AID Defence never does
 - Glorifies force, violence or combat, in words or images.

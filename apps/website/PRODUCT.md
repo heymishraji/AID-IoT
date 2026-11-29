@@ -7,8 +7,8 @@
 web
 
 ## Users
-Operations heads in India, equally: plant and factory heads, cold-chain owners (dairy, food, pharma distribution) and
-fleet or logistics owners. Usually non-IT decision makers reading on a phone, often over 4G; engineers evaluate one
+Operations and project leads in Indian industry (leadership 5.1: project leads, CTOs, managers, subject experts) in
+logistics, manufacturing, utilities and smart cities (5.8); equipment makers who want their own product connected. Usually non-IT decision makers reading on a phone, often over 4G; engineers evaluate one
 click down; procurement checks scope, compliance and support. (Order of priority: owner had no preference; the
 recommended "both equally, problem-picker first" is applied.)
 
@@ -27,8 +27,9 @@ factory floors with existing machines. Alerts reach people by WhatsApp and SMS; 
 Buying involves a site visit, a pilot and a rollout.
 
 ## Capabilities and Constraints
-- Families: Cold Chain, Fleet & Mobility, Industrial Connectivity, Connected Machines, Business Software on one platform.
-- Devices: GPS tracker, OBD device, cold-chain sensors (AID Fresh), industrial gateway (IIoT Bridge), ERP. Names may change.
+- Families (leadership 3, 3.4): Industrial Connectivity (IIoT Bridge, lead), Fleet & Assets (vehicle tracker to be
+  renamed, OBD, battery GNSS tracker in development), Embedded engineering (custom boards, firmware, assembly), all on
+  the Cortex platform. Scrapped: AidFresh, vending, visitor management; AID ERP is internal.
 - Undecided: which layers are fully in-house, reply-time SLA, pilot terms, certifications, product renames.
 - Site: Next.js static export, light mode only, WCAG 2.2 AA, 44 px targets, mobile-first, slow-network budget.
 
@@ -40,6 +41,8 @@ British English, plain language, no invented claims. Never name the parent compa
 ## Evidence on Hand
 - Curated free-licence photographs: `assets/imagery/stock/aid-iot/` (credits in CREDITS.md).
 - Isometric drawings generated from simple CAD models: `apps/website/components/drawings/`.
+- Contact (current site): +91 98701 83306, hi@aid-iot.com, BP-5 MLU Plots, Pocket-3, Dwarka, Delhi 110059; replies
+  within one business day. No certifications held (CE under consideration). Clients may be named once cleared.
 - No customer names, numbers, testimonials or certificates are cleared. Any demonstration data must be labelled as
   sample; claims stay as visible placeholders until leadership supplies them.
 

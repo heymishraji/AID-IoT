@@ -1,17 +1,17 @@
-# Graph Report - AID-IoT  (2026-11-28)
+# Graph Report - AID-IoT  (2026-11-29)
 
 ## Corpus Check
-- 201 files · ~312,377 words
+- 222 files · ~334,272 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 23 file(s) not represented in the graph (top: .css 11, (none) 7, .woff2 4)
+- Unclassified: 54 file(s) not represented in the graph (top: .avif 27, .css 13, (none) 9)
 
 ## Summary
-- 1965 nodes · 3397 edges · 148 communities (99 shown, 49 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 190 edges (avg confidence: 0.82)
+- 2127 nodes · 3595 edges · 168 communities (111 shown, 57 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 190 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `248de1f3`
+- Built from commit: `3c3abd63`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -160,6 +160,23 @@
 - §18 Performance and responsive
 - §21 REVIEW mode
 - §23 Evidence, open items, changelog
+- website/package.json
+- AlertsCard
+- 05 Domain and landscape: AID IoT and AID Defense
+- 03 Design-token architecture, tooling and multi-brand theming
+- 22 — Isometric line illustration: exploded and assembled product drawings
+- draw.py
+- compilerOptions
+- 01 Brand system anatomy, discovery inputs and multi-brand architecture
+- 06 Brand application layer: collateral, templates, AI generation
+- routes.py
+- aid-mark.py
+- 23 — Imagery sources for the AID IoT website
+- AGENTS.md · AID IoT website
+- Changelog · @aid/website
+- §22 Automation and the learning loop
+- website/README.md
+- CREDITS.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `App()` - 45 edges
@@ -196,27 +213,27 @@
 - **AID composed design system (own tokens, Base UI, shadcn registry, borrowed patterns)** — docs_research_02_open_source_design_systems_composition_recommendation, docs_research_02_open_source_design_systems_base_ui, docs_research_02_open_source_design_systems_shadcn_ui, docs_research_02_open_source_design_systems_borrow_patterns_table, docs_research_03_token_architecture_multibrand_three_tier_tokens [INFERRED 0.85]
 - **AID Defence discretion-led front door (briefing, tiered disclosure, assurance, what-we-don't-publish)** — docs_research_08_defence_competitors_and_exemplars_request_briefing_cta, docs_research_08_defence_competitors_and_exemplars_three_tier_disclosure, docs_research_08_defence_competitors_and_exemplars_assurance_page, docs_research_08_defence_competitors_and_exemplars_what_we_dont_publish_line [INFERRED 0.85]
 
-## Communities (148 total, 49 thin omitted)
+## Communities (168 total, 57 thin omitted)
 
 ### Community 0 - "Design system base choice"
-Cohesion: 0.08
-Nodes (51): 02 Open-source design systems: survey, scoring, end-to-end taxonomy, Token theme axes: brand x mode x density x platform, Ant Design (algorithmic theming, fallback for IoT admin), Astro UXDS (Space Force mission-console system), Base UI (MUI headless primitives), Patterns to borrow per source system, Recommended composition: AID-owned tokens + Base UI + shadcn-pattern registry, Hardened Defense distribution (self-hosted, no CDN, SBOM, offline docs) (+43 more)
+Cohesion: 0.15
+Nodes (26): 02 Open-source design systems: survey, scoring, end-to-end taxonomy, Token theme axes: brand x mode x density x platform, Ant Design (algorithmic theming, fallback for IoT admin), Astro UXDS (Space Force mission-console system), Base UI (MUI headless primitives), Patterns to borrow per source system, Recommended composition: AID-owned tokens + Base UI + shadcn-pattern registry, Hardened Defense distribution (self-hosted, no CDN, SBOM, offline docs) (+18 more)
 
 ### Community 1 - "scripts/build.mjs"
 Cohesion: 0.19
 Nodes (21): addFigma(), build(), COLLECTIONS, designFrontMatter(), figmaValue(), fromFile(), header(), meta() (+13 more)
 
 ### Community 2 - "04 LLM-friendly design systems, machine-readable formats and agent skills"
-Cohesion: 0.05
-Nodes (89): 01 Brand system anatomy, discovery inputs and multi-brand architecture, AID triangle mark and wordmark, Airbus consolidation of EADS divisions under one masterbrand, Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...), Bosch move from 3,600-page PDF to Frontify portal, Brand architecture models (branded house, endorsed, hybrid, house of brands), Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text), Proposed brand-as-code repository shape (+81 more)
+Cohesion: 0.15
+Nodes (28): Best-in-class public brand guidelines to study (IBM, Atlassian, Mailchimp, Helsing, Anduril, Samsara...), Proposed brand-as-code repository shape, Tiered publishing: press kit, internal portal, llms.txt bundle, GitHub Primer (official MCP, tokens), 04 LLM-friendly design systems, machine-readable formats and agent skills, Agent Skills open standard (SKILL.md, progressive disclosure), Always-on instruction files (AGENTS.md, CLAUDE.md, cursor rules, copilot), Proposed aid-brand repo structure (+20 more)
 
 ### Community 3 - "08 Defence competitors and brand exemplars (AID Defence)"
 Cohesion: 0.11
 Nodes (22): 08 Defence competitors and brand exemplars (AID Defence), Whitespace for AID Defence, Anduril (08), BEL, Castelion, CoreEL Technologies, Counter-drone is the crowded category, D-Fend Solutions (+14 more)
 
 ### Community 4 - "design-system/src/App.tsx"
-Cohesion: 0.08
-Nodes (51): ALL, App(), BrandContext, NAV, route(), DoDont(), H3(), Note() (+43 more)
+Cohesion: 0.12
+Nodes (38): ALL, App(), BrandContext, NAV, route(), DoDont(), H3(), Note() (+30 more)
 
 ### Community 5 - "Modern brands, logo and fonts"
 Cohesion: 0.08
@@ -315,16 +332,12 @@ Cohesion: 0.50
 Nodes (3): AID Defence brand (stub), Never, Steps
 
 ### Community 33 - "AID IoT brand skill"
-Cohesion: 0.13
-Nodes (14): §10 Logo, §11 Icons (one system for every brand of the parent company), §12 Illustration: signal schematics, §14 3D product family, §17 Product UI and dashboards, §19 Anti-slop list, §1 Hard rules (any failure blocks hand-off), §20 Stack adaptation (+6 more)
+Cohesion: 0.14
+Nodes (13): §10 Logo, §11 Icons (one system for every brand of the parent company), 12.1 Hardware: isometric line drawings (decided by the owner 2026-11-29), 12.2 States and UI: signal schematics, §12 Illustration: isometric line drawings and signal schematics, §14 3D product family, §17 Product UI and dashboards, §19 Anti-slop list (+5 more)
 
 ### Community 34 - "AGENTS.md · Inordinate Industrial Innovation Pvt Ltd (legal parent, DRAFT)"
 Cohesion: 0.50
 Nodes (3): AGENTS.md · Inordinate Industrial Innovation Pvt Ltd (legal parent, DRAFT), Read first, Rules
-
-### Community 55 - "render.py"
-Cohesion: 0.08
-Nodes (14): f(), cr(), lum(), oklch_to_srgb(), cr(), gamut(), lum(), to_srgb() (+6 more)
 
 ### Community 57 - "Fonts"
 Cohesion: 0.40
@@ -383,16 +396,16 @@ Cohesion: 0.04
 Nodes (46): 0. Summary in plain language, 10. Whitespace and opportunities for AID IoT, 11.1 The shared grammar, 11.2 Adjacent patterns worth borrowing (Mobbin, not IoT products), 11.3 Gaps in the category dashboards (as documented), 11. Dashboard UX (lens h) in more detail, 12 · Competitor heuristic audit: web, lead flow and dashboard UX, 12. Rules for an LLM agent (34 rules) (+38 more)
 
 ### Community 88 - "sample.ts"
-Cohesion: 0.08
-Nodes (35): attention, completedWeek, dev(), hhmm(), initialAlerts, initialVehicles, istHour(), journeys (+27 more)
+Cohesion: 0.10
+Nodes (24): attention, completedWeek, dev(), initialAlerts, initialVehicles, journeys, NOW, pointAt() (+16 more)
 
 ### Community 89 - "15 — Motion, 3D and performance for the AID IoT site"
 Cohesion: 0.05
 Nodes (36): 0. Summary in plain language, 15 — Motion, 3D and performance for the AID IoT site, 1.1 Measured bundle sizes, 1.2 Library by library, 1.3 Recommended stack, 1. Motion libraries for Next.js, 2.1 Runtimes, 2.2 glTF/GLB pipeline (+28 more)
 
 ### Community 90 - "App.tsx"
-Cohesion: 0.08
-Nodes (46): ALL, App(), NAV, Place, placeFromHash(), useLive(), Doc(), Avatar() (+38 more)
+Cohesion: 0.07
+Nodes (51): ALL, App(), NAV, Place, placeFromHash(), useLive(), Doc(), Avatar() (+43 more)
 
 ### Community 91 - "design-system/package.json"
 Cohesion: 0.07
@@ -439,8 +452,8 @@ Cohesion: 0.29
 Nodes (6): [0.1.0] · 2026-11-27 (unreleased; the brand owner cuts releases), [0.2.0] · 2026-11-27 (unreleased), Added, Changed, Changelog · @aid/ui-react, Removed
 
 ### Community 103 - "ref_react"
-Cohesion: 0.17
-Nodes (8): buttonVariants, ScrollArea(), ScrollBar(), ToggleGroupContext, Toggle(), toggleVariants, class-variance-authority, radix-ui
+Cohesion: 0.16
+Nodes (9): Alert(), alertVariants, ScrollArea(), ScrollBar(), ToggleGroupContext, Toggle(), toggleVariants, class-variance-authority (+1 more)
 
 ### Community 104 - "check.mjs"
 Cohesion: 0.12
@@ -499,8 +512,8 @@ Cohesion: 0.40
 Nodes (4): AGENTS.md · AID design system site (v0.1.0), Commands (repo root), Map, Rules
 
 ### Community 124 - "Components.tsx"
-Cohesion: 0.12
-Nodes (48): Components(), The design system, Dashboard(), DesignSystem(), ROLES, dots(), Illustrations(), SCENES (+40 more)
+Cohesion: 0.16
+Nodes (39): Components(), The design system, Dashboard(), DesignSystem(), ROLES, AlertDescription(), AlertTitle(), Button() (+31 more)
 
 ### Community 125 - "16 · Design systems, stack and website architecture for AID IoT"
 Cohesion: 0.06
@@ -515,12 +528,12 @@ Cohesion: 0.08
 Nodes (25): 0. Summary for the owner, 13 — Creative, information-carrying UI elements and gradients, 1. The selection test, 2. Source libraries at a glance, 3.1 Data flow and layered architecture, 3.2 How a device works (product and hardware stories), 3.3 Before/after and comparison, 3.4 Timeline and process (+17 more)
 
 ### Community 128 - "build_tracker_detailed.py"
-Cohesion: 0.13
-Nodes (4): col_of(), health(), look(), rng()
+Cohesion: 0.12
+Nodes (3): col_of(), look(), rng()
 
 ### Community 129 - "icons.tsx"
-Cohesion: 0.12
-Nodes (14): aidGlyphs, BeltPager, Convoy, Geofence, Glyph, Halt, icons, Lora (+6 more)
+Cohesion: 0.06
+Nodes (33): FAMILIES, Home(), PAINS, TBC(), HowItFits(), STEPS, Img(), WIDTHS (+25 more)
 
 ### Community 130 - "audit.mjs"
 Cohesion: 0.11
@@ -531,16 +544,16 @@ Cohesion: 0.17
 Nodes (11): A. What the skill is and how it is used, AID IoT brand skill: questions to finalise first, B. Open brand decisions the skill needs (rec = current recommendation), C. Audience and page priorities, D. Visual system, E. Motion, 3D and interaction, F. Creative element library (21st.dev and similar), G. Competitor UX audit (heuristic evaluation) (+3 more)
 
 ### Community 132 - "Open entries"
-Cohesion: 0.25
-Nodes (7): AID IoT brand skill · learnings log, Entry format, L-2026-11-28-1 · Resolve conflicts between research reports, L-2026-11-28-2 · Owner to confirm the radius scale and button shape, L-2026-11-28-3 · Finer icon stroke on marketing pages, L-2026-11-28-4 · Align the skill with the 27 November work, Open entries
+Cohesion: 0.18
+Nodes (10): AID IoT brand skill · learnings log, Entry format, L-2026-11-28-1 · Resolve conflicts between research reports, L-2026-11-28-2 · Owner to confirm the radius scale and button shape, L-2026-11-28-3 · Finer icon stroke on marketing pages, L-2026-11-28-4 · Align the skill with the 27 November work, L-2026-11-29-1 · Gradients: soft harmonics of all three logo hues, not copper only, L-2026-11-29-2 · Isometric line drawings for hardware (+2 more)
 
 ### Community 133 - "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)"
 Cohesion: 0.22
 Nodes (8): 1. The principle: one map design, two renderers, 2. What we customise on the base map (both providers), 3. What we draw (identical on both), 4. What differs underneath (developers), 5. Risks to settle, 6. In this concept, Lighthouse map · Ola Maps and Google Maps (spec draft for the session), Next steps
 
 ### Community 134 - "JourneySheet"
-Cohesion: 0.13
-Nodes (23): AlertsCard(), interval(), JourneySheet(), minutes(), stateOf(), Empty(), EmptyDescription(), EmptyHeader() (+15 more)
+Cohesion: 0.11
+Nodes (26): hhmm(), istHour(), dayNote(), interval(), JourneySheet(), KIND_ICON, LEVEL, LINK (+18 more)
 
 ### Community 135 - "§15 Motion, scroll storytelling and interaction"
 Cohesion: 0.29
@@ -560,7 +573,7 @@ Nodes (6): 2.1 What AID IoT is, 2.2 Purpose, promise, positioning, 2.3 Readers (
 
 ### Community 139 - "§13 Imagery and AI image generation"
 Cohesion: 0.40
-Nodes (5): 13.1 Direction (decided), 13.2 Source order, 13.3 Prompt structure, 13.4 Reject checklist (any fail = regenerate), §13 Imagery and AI image generation
+Nodes (5): 13.1 Direction (updated 2026-11-29), 13.2 Source order, 13.3 Prompt structure, 13.4 Reject checklist (any fail = regenerate), §13 Imagery and AI image generation
 
 ### Community 140 - "§16 Components (shadcn made AID) and the creative-element catalogue"
 Cohesion: 0.40
@@ -572,7 +585,7 @@ Nodes (5): 4.1 Navigation, 4.2 Sitemap and URLs (lowercase, hyphenated, no trail
 
 ### Community 142 - "§7 Colour and gradients"
 Cohesion: 0.40
-Nodes (5): 7.1 Decided, 7.2 Roles and values (values go into `tokens/`; reference by role), 7.3 Colour rules, 7.4 Gradients (Stripe-grade, used sparingly), §7 Colour and gradients
+Nodes (5): 7.1 Decided, 7.2 Roles and values (in `tokens/` since 2026-11-29; reference by role, never by value), 7.3 Colour rules, 7.4 Gradients: soft harmonic fields (Stripe-grade, used where they help), §7 Colour and gradients
 
 ### Community 143 - "§8 Typography"
 Cohesion: 0.40
@@ -594,30 +607,82 @@ Nodes (4): 21.1 Steps, 21.2 Taste rubric (1 = generic, 3 = acceptable, 5 = only 
 Cohesion: 0.50
 Nodes (4): 23.1 Evidence (in the AID workspace repo, not shipped with this package), 23.2 Open items (owner or leadership), 23.3 Changelog, §23 Evidence, open items, changelog
 
+### Community 148 - "website/package.json"
+Cohesion: 0.06
+Nodes (38): metadata, viewport, dependencies, @aid/brand-library@*, @aid/ui-react@*, next@14.2.35, react@18.3.1, react-dom@18.3.1 (+30 more)
+
+### Community 149 - "AlertsCard"
+Cohesion: 0.10
+Nodes (24): AlertsCard(), dots(), Illustrations(), SCENES, USE, Badge(), badgeVariants, Card() (+16 more)
+
+### Community 150 - "05 Domain and landscape: AID IoT and AID Defense"
+Cohesion: 0.17
+Nodes (24): NAVIC naming risk (clash with ISRO NavIC), 05 Domain and landscape: AID IoT and AID Defense, Accord Software and Systems as closest NAVIC hardware comparator, Sector clichés to avoid (IoT and defence), Credibility gap: unnamed customers, uncertified MIL-STD claims, Current aid-iot.com content audit (claims, nav, store SKUs), Defence procurement context (DAP, iDEX, credibility signals), Defence product inventory (counter-UAS, NavIC CMS, TrackNet, AID-Fuel...) (+16 more)
+
+### Community 151 - "03 Design-token architecture, tooling and multi-brand theming"
+Cohesion: 0.17
+Nodes (24): 03 Design-token architecture, tooling and multi-brand theming, Astro six-level status colours with paired shapes, Brand switching at primitive-to-semantic mapping, DTCG 2025.10 format module (color objects, aliases, types), DTCG Resolver Module (sets, modifiers, resolutionOrder), Fake rebrand dry-run test, Figma Variables as token consumer, Immune token namespaces (status, symbology, focus-ring) (+16 more)
+
+### Community 152 - "22 — Isometric line illustration: exploded and assembled product drawings"
+Cohesion: 0.09
+Nodes (22): 1. What "good" looks like (exemplars), 22 — Isometric line illustration: exploded and assembled product drawings, 2.1 Image models, LoRAs and prompt guides, 2. Agent skills, prompts and MCP servers, 3. Code approaches that render line drawings from 3D, 4. Pure-SVG / JS isometric libraries, 5.1 Camera, 5.2 Line classes and weights (+14 more)
+
+### Community 153 - "draw.py"
+Cohesion: 0.14
+Nodes (6): drawing(), hlr(), path(), pts(), silhouette(), split()
+
+### Community 154 - "compilerOptions"
+Cohesion: 0.11
+Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
+
+### Community 155 - "01 Brand system anatomy, discovery inputs and multi-brand architecture"
+Cohesion: 0.19
+Nodes (19): 01 Brand system anatomy, discovery inputs and multi-brand architecture, AID triangle mark and wordmark, Airbus consolidation of EADS divisions under one masterbrand, Bosch move from 3,600-page PDF to Frontify portal, Brand architecture models (branded house, endorsed, hybrid, house of brands), Brand-as-code rebrand-proofing (tokens, templates, DAM, rules as text), AID brand discovery questionnaire, Branded house with two descriptor sub-brands (AID IoT, AID Defense) (+11 more)
+
+### Community 156 - "06 Brand application layer: collateral, templates, AI generation"
+Cohesion: 0.21
+Nodes (19): 06 Brand application layer: collateral, templates, AI generation, AI image-generation guidelines (style refs, sidecar prompt logs), aid-make CLI and brand/ repo for collateral, Brand toolkit structure: foundations, components, templates, DAM, governance, Collateral generation tool landscape (Paged.js, Prince, Typst, Satori, python-pptx), Hardware datasheet structure and spec, Defence imagery rules (no real equipment, export-control tagging), Digital and social asset sizes (verify before freezing) (+11 more)
+
+### Community 157 - "routes.py"
+Cohesion: 0.20
+Nodes (7): cr(), lum(), oklch_to_srgb(), cr(), gamut(), lum(), to_srgb()
+
+### Community 158 - "aid-mark.py"
+Cohesion: 0.29
+Nodes (7): health(), f(), facet_link(), parts(), round_link(), svg(), unit()
+
+### Community 159 - "23 — Imagery sources for the AID IoT website"
+Cohesion: 0.20
+Nodes (9): 1. Method, 23 — Imagery sources for the AID IoT website, 2. Kept set (22), 3. Rejected (52), and why, 4. Premium and curated sources for later, 5. Art-direction rules learned, 6. Gaps the free libraries cannot fill, Next steps (+1 more)
+
+### Community 162 - "§22 Automation and the learning loop"
+Cohesion: 0.67
+Nodes (3): 22.1 Scripts (in this skill folder, `scripts/audit.mjs`; Node 20+), 22.2 The learning loop (owner-approved, then merged), §22 Automation and the learning loop
+
 ## Ambiguous Edges - Review These
 - `Branded house with two descriptor sub-brands (AID IoT, AID Defense)` → `Endorsed-brand architecture recommendation with separate store`  [AMBIGUOUS]
   docs/research/01-brand-system-anatomy.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
 - **41 isolated node(s):** `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check`, `Protected namespaces: status, focus, symbology, classification`, `Admired: Apple, Siemens, Samsung; disliked: AI slop, noise, jargon, too many colours` (+36 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 953 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **49 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1051 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AID IoT brand skill` connect `AID IoT brand skill` to `§15 Motion, scroll storytelling and interaction`, `§3 Voice and copy`, `§9 Space, layout, grid, breakpoints, depth, shape`, `§2 The brand in one page`, `§13 Imagery and AI image generation`, `§16 Components (shadcn made AID) and the creative-element catalogue`, `§4 Website architecture`, `§7 Colour and gradients`, `§8 Typography`, `§0 How to use this skill`, `§18 Performance and responsive`, `§21 REVIEW mode`, `§23 Evidence, open items, changelog`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `§16 Components (shadcn made AID) and the creative-element catalogue` connect `§16 Components (shadcn made AID) and the creative-element catalogue` to `AID IoT brand skill`, `What is in it`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `PATH`, `Brand ids: aid-iot, aid-defence, inordinate, _fixture-brand`, `Library commands: build, export, check` to the rest of the system?**
   _41 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Design system base choice` be split into smaller, more focused modules?**
-  _Cohesion score 0.08392156862745098 - nodes in this community are weakly interconnected._
-- **Why does `16.1 shadcn is plumbing, not identity` connect `What is in it` to `§16 Components (shadcn made AID) and the creative-element catalogue`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `04 LLM-friendly design systems, machine-readable formats and agent skills` be split into smaller, more focused modules?**
-  _Cohesion score 0.05030643513789581 - nodes in this community are weakly interconnected._
-- **Why does `§16 Components (shadcn made AID) and the creative-element catalogue` connect `§16 Components (shadcn made AID) and the creative-element catalogue` to `AID IoT brand skill`, `What is in it`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _Cohesion score 0.14814814814814814 - nodes in this community are weakly interconnected._
+- **Why does `16.1 shadcn is plumbing, not identity` connect `What is in it` to `§16 Components (shadcn made AID) and the creative-element catalogue`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Should `08 Defence competitors and brand exemplars (AID Defence)` be split into smaller, more focused modules?**
+  _Cohesion score 0.11174242424242424 - nodes in this community are weakly interconnected._
+- **Why does `AID IoT brand skill` connect `AID IoT brand skill` to `§22 Automation and the learning loop`, `§15 Motion, scroll storytelling and interaction`, `§3 Voice and copy`, `§9 Space, layout, grid, breakpoints, depth, shape`, `§2 The brand in one page`, `§13 Imagery and AI image generation`, `§16 Components (shadcn made AID) and the creative-element catalogue`, `§4 Website architecture`, `§7 Colour and gradients`, `§8 Typography`, `§0 How to use this skill`, `§18 Performance and responsive`, `§21 REVIEW mode`, `§23 Evidence, open items, changelog`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

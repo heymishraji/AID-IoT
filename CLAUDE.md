@@ -1,7 +1,7 @@
 # AID brand system + design system — working rules
 
 Project: building, from scratch, one brand system and one end-to-end design system for AID, shared by
-two separate brands of Inordinate Industrial Innovation Pvt Ltd — **AID IoT** (IoT hardware, software and combined solutions) and **AID Defence** (specialised
+two separate brands of Inordinate Industrial Innovations Pvt Ltd — **AID IoT** (IoT hardware, software and combined solutions) and **AID Defence** (specialised
 defence products such as NAVIC and the Lighthouse solution built on it). The output is a versioned
 "digital library" that people and LLM agents read to produce on-brand work: websites, product UI,
 banners, brochures, pamphlets, datasheets, presentations, social, print.

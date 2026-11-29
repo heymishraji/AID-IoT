@@ -48,8 +48,8 @@ td.rej{color:var(--muted)}
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
       <div class="count you"><span class="label">Waiting on you</span><b>21</b></div>
-      <div class="count lead"><span class="label">Waiting on leadership</span><b>7</b></div>
-      <div class="count done"><span class="label">Decided</span><b>80</b></div>
+      <div class="count lead"><span class="label">Waiting on leadership</span><b>6</b></div>
+      <div class="count done"><span class="label">Decided</span><b>86</b></div>
     </div>
   </header>
 
@@ -278,15 +278,6 @@ td.rej{color:var(--muted)}
         </dl>
       </article>
       <article class="card">
-        <span class="area">Structure</span>
-        <h3>Any visible link between the two brands?</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>None by default; &quot;a brand of Inordinate Industrial Innovation&quot; only in legal footers</dd>
-          <dt>Decides</dt><dd>Leadership (Q2.2)</dd>
-          <dt>Evidence</dt><dd><code>docs/brand/PARENT.md</code></dd>
-        </dl>
-      </article>
-      <article class="card">
         <span class="area">Portfolio</span>
         <h3>How to group AID IoT products?</h3>
         <dl>
@@ -320,6 +311,12 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-29</td><td>Site-wide information architecture written (packages/brand-library/brands/aid-iot/IA.md) from the leadership answers, the current-site inventory (research 24) and the Mobbin and competitor research</td><td>the owner asked for IA and hierarchy before more design</td><td class="rej">page-by-page improvisation rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Canada is not mentioned; WhatsApp is not offered until confirmed; contact is +91 98701 83306 and hi@aid-iot.com</td><td>leadership 2.5 and the current site</td><td class="rej">showing the Canada branch rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>One small public link between the brands: a single footer line on the AID IoT website naming the sister brand; the brand library itself stays isolated</td><td>leadership 2.2 (a small connection gives credibility)</td><td class="rej">supersedes &quot;no visible link&quot;</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Legal name is &quot;Inordinate Industrial Innovations Private Limited&quot; (plural), corrected across the repo</td><td>leadership 2.3 and the current site</td><td class="rej">singular spelling rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Website products and navigation follow the leadership questionnaire: families Industrial Connectivity (IIoT Bridge, lead), Fleet &amp; Assets (vehicle tracker, OBD, battery GNSS tracker coming) and Embedded engineering, all on the Cortex platform; industries logistics, manufacturing, utilities, smart cities; AidFresh, vending, visitor management dropped (scrapped), AID ERP dropped (internal tool), AID-Auto held until confirmed</td><td>leadership answers 1.1, 3, 3.4, 5.8</td><td class="rej">the earlier five-family plan (Cold Chain, Business Software) rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Website rebuilt with the impeccable skill as &quot;One day at one operation&quot; (dealt structure; owner had no preference), after the owner judged the first build a wireframe; independent finish review returned fix, all eight fixes applied</td><td>the owner asked for a landing-page skill and Mobbin-grounded craft</td><td class="rej">polishing the first build rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>The AID IoT website is apps/website (Next.js 14 static export + Tailwind v4 + @aid/ui-react), Home built first with the skill and passing its audit</td><td>the skill needed a real page to prove its rules</td><td class="rej">building templates before Home rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>Website imagery: commissioned shoot first, then premium libraries (Stocksy, Offset, Getty India, Images Bazaar), then curated free photos to a strict bar; the round-1 AI images are not used on the site</td><td>owner judged the AI images low quality</td><td class="rej">AI heroes rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>Hardware illustrations are isometric line drawings generated from CAD models (build123d, exact hidden lines): assembled, exploded and contracted views; signal schematics stay for UI states</td><td>owner asked for isometric exploded views; generated drawings stay consistent across products</td><td class="rej">AI-generated line art (invents parts, non-commercial LoRAs) and hand-drawn isometric rejected</td></tr>

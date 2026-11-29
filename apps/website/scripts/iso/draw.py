@@ -154,3 +154,33 @@ for i, h in enumerate([10, 18, 14, 24]):
     tab = tab + Pos(-30 + i * 10, -14, 4.8) * Box(6, 4, 0.01 + h * 0.06, align=MIN)
 tab = tab + Pos(18, 6, 4.8) * Box(30, 20, 0.4, align=MIN)
 drawing('tablet', [('Tablet with dashboard', tab, 0, 0, False)], pad=12)
+
+# ---- IIoT Bridge (industrial protocol gateway; proportions illustrative, features from the product page) ----
+BL, BW = 104, 72
+clip = Box(BL * 0.7, 14, 4, align=MIN) + Pos(0, -9, 0) * Box(BL * 0.7, 3, 7, align=MIN) + Pos(0, 9, 0) * Box(BL * 0.7, 3, 7, align=MIN)
+housing = rounded(BL, BW, 22, 6) - Pos(0, 0, 2) * rounded(BL - 5, BW - 5, 22, 4)
+housing = housing - Pos(-BL / 2 + 1, -12, 8) * Box(6, 30, 8, align=MIN)  # terminal opening
+bboard = Box(BL - 10, BW - 10, 1.6, align=MIN)
+for i in range(6):  # pluggable terminal blocks (RS-485, RS-232, power)
+    bboard = bboard + Pos(-BL / 2 + 12, -22 + i * 8.6, 1.6) * Box(9, 7.5, 8, align=MIN)
+bboard = bboard + Pos(10, -12, 1.6) * Box(16, 16, 2.6, align=MIN)          # processor
+bboard = bboard + Pos(30, 18, 1.6) * Box(16, 12, 2.2, align=MIN)          # SIM holder
+bboard = bboard + Pos(30, -4, 1.6) * Box(12, 11, 1.8, align=MIN)          # micro-SD
+bboard = bboard + Pos(44, -22, 1.6) * Cylinder(3, 9, align=MIN)           # antenna connector
+bcover = rounded(BL, BW, 6, 6) - Pos(8, 8, 5) * rounded(42, 22, 1.2, 2)   # OLED window
+for i in range(2):
+    bcover = bcover - Pos(-26 + i * 8, 18, 5) * Cylinder(2, 1.2, align=MIN)  # status LEDs
+bcover = bcover - Pos(-26, -18, 5) * Box(18, 3, 1.2, align=MIN) - Pos(-26, -24, 5) * Box(18, 3, 1.2, align=MIN)
+drawing('bridge', [
+    ('DIN-rail clip', clip, -8, 0, False),
+    ('Housing', housing, 0, 22, False),
+    ('Board: Modbus, RS-485, 4G, micro-SD', bboard, 2, 58, True),
+    ('Front cover and display', bcover, 22, 96, False),
+], pad=24)
+
+# ---- Produce crate with a per-item freshness label (AidFresh; illustrative) ----
+crate = Box(80, 56, 34, align=MIN) - Pos(0, 0, 3) * Box(74, 50, 34, align=MIN)
+for z in (10, 20):
+    crate = crate - Pos(0, -28, z) * Box(60, 4, 5, align=MIN)
+crate = crate + Pos(-22, -28.6, 6) * Box(24, 0.6, 16, align=MIN)  # label on the front face
+drawing('crate', [('Crate with freshness label', crate, 0, 0, False)], pad=12)

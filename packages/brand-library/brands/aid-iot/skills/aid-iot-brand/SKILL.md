@@ -94,7 +94,7 @@ These are binary. The automated checks in §22 test most of them; the reviewer c
 | H6 | **Reduced motion is designed.** Every animation has a `prefers-reduced-motion: reduce` state that shows the final, complete content (no element left at opacity 0); loops over 5 s have a visible pause control. | `audit.mjs page --reduced-motion` |
 | H7 | **Performance budget** (§18.1): LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms on a mid-range Android over slow 4G; first-load JS ≤170 KB; no 3D, GSAP or video in the first load. | Lighthouse mobile; `audit.mjs page` reports bytes |
 | H8 | **Light mode only** for now. No dark or night designs ship until the owner reopens them. Tokens keep the modes; components must not hard-code light values (they use tokens, so dark can return later). | Reviewer |
-| H9 | **Brand isolation.** AID IoT work never names, links to or borrows visuals from the parent company's other brand or its products. The parent appears only in the legal line: "© [year] Inordinate Industrial Innovation Private Limited." | Library isolation check; reviewer |
+| H9 | **Brand isolation.** AID IoT work never borrows the other brand's visuals, products or claims. Leadership allows one small connection on the website (2.2): a single footer line naming the sister brand, set by the website itself, never in this package. Legal line: "© [year] Inordinate Industrial Innovations Private Limited." | Library isolation check; reviewer |
 | H10 | **Accessibility basics.** One H1; headings in order; every image has real alt text (decorative = empty alt); link text says where it goes (no bare "Learn more"); forms have visible labels; focus ring is the protected AID ring; everything works by keyboard. | `audit.mjs page`; reviewer |
 | H11 | **Logo integrity.** Only the supplied logo files; never redrawn, recoloured, stretched, outlined, shadowed or placed on a busy area without its clear space (§10). | Reviewer |
 | H12 | **Licences.** Only MIT/Apache/permissive or bought code and assets; every copied component recorded in the project's `THIRD_PARTY.md` (source, licence, date). Components with no stated licence are ideas only. | Reviewer |
@@ -105,12 +105,16 @@ These are binary. The automated checks in §22 test most of them; the reviewer c
 ## §2 The brand in one page
 
 ### 2.1 What AID IoT is
-AID IoT designs, builds and supports connected systems: devices, firmware, software and cloud, shaped to each
-customer's problem. Portfolio (names will change in the rebrand): GPS tracker, OBD device, vehicle management
-systems, AID Fresh (cold chain), IIoT Bridge (industrial gateway), Cortex (rename pending), ultrasonic cleaner,
-AID ERP. Presented as **one platform plus five families**: Fleet & Mobility, Cold Chain, Industrial
-Connectivity, Connected Machines, Business Software. Store, courses, PCB milling and vending stay off the brand
-site unless the owner says otherwise.
+AID IoT brings IoT into every step of deep-tech industries so they can analyse and maintain their processes better
+(leadership 1.1). It designs its own circuits and assembles every product in India (1.5). Lead offers for the next year
+(3.4): **IIoT Bridge** (industrial protocol gateway), **embedded engineering** (custom boards, firmware and assembly;
+for example an ultrasonic-cleaner controller), and the **Cortex** platform where clients manage and analyse their
+devices. Fleet: a vehicle tracker (to be renamed; NavIC only ever as a technology it uses), an OBD device, and a
+battery-powered GNSS tracker in development. Scrapped or not AID IoT products: AidFresh, vending, visitor management,
+AID ERP (internal tool), fuel management. Families on the site: **Industrial Connectivity, Fleet & Assets, Embedded
+engineering**, all on **Cortex**. Industries: logistics, manufacturing, utilities, smart cities (5.8). The full
+structure is `../../IA.md`. AID IoT never does work without IoT in it, such as EdTech or trading (1.4); the store,
+courses and PCB milling stay off the AID IoT site.
 
 ### 2.2 Purpose, promise, positioning
 - **Purpose:** we exist to understand a real problem properly, then build the connected system that solves it.
@@ -118,7 +122,8 @@ site unless the owner says otherwise.
 - **Positioning:** the problem-first partner, for operations leaders whose physical problem off-the-shelf IoT does
   not fit. Reason to believe: one team designs every layer (device, firmware, software, cloud). `[LEADERSHIP:
   confirm which layers are in-house]`
-- **Primary CTA:** "Tell us the problem". Secondary: "See how it works". Low-commitment: "See a sample dashboard",
+- **Primary CTA:** "Tell us the problem". Contact facts: +91 98701 83306, hi@aid-iot.com, Dwarka, Delhi; replies
+  within one working day (stated on the current site). Secondary: "See how it works". Low-commitment: "See a sample dashboard",
   "Download the datasheet".
 
 ### 2.3 Readers (in order of priority)
@@ -136,7 +141,8 @@ Mobile is the main device for reader 1. Many arrive on a mid-range Android over 
 | Clear | Plain, specific, honest about limits | Vague, jargon-heavy, or dumbed down |
 | Inventive | Practical ingenuity shown as a mechanism | Buzzwords, novelty, "AI-powered everything" |
 | Adaptable | "If that doesn't fit, we'll adapt it" | "We do it all", shapeless |
-Archetype for prompting: the Caregiver-Creator (helps first, then makes).
+Archetype for prompting: the Caregiver-Creator (helps first, then makes). Leadership's words (7.2): eager to learn,
+adapts, hardworking, creative and innovative, easy to approach.
 
 ### 2.5 What makes AID IoT different on the page (from the competitor audit)
 1. **Correct and consistent.** Every number, name, label and link agrees across the site (rare in the Indian
@@ -380,7 +386,7 @@ dark. Gradients are built from **harmonic tints** (not the exact logo hexes) as 
 | `field` | sage → periwinkle → pale sage | Cool, calm, technical | Story stages, platform, data and connectivity sections |
 | `horizon` | periwinkle sky → pale apricot → clay ground | Open, optimistic | Proof bands, story chapters, product plates |
 | `signal` | apricot + sage + periwinkle as three soft regions | The brand, all three hues | Brand moments: a footer edge, about, launches; at most once per page |
-| `sheen` | copper 300 → 700 → 900 | Copper as metal | Text fill for one statistics row; one active edge. Never behind text |
+| `sheen` | copper 300 → 700 → 900 | Copper as metal | One active edge or a thin rule. **Never as gradient text** (a template tell, impeccable craft floor) and never behind text |
 Rules:
 1. **Up to three soft fields per page, never two adjacent**, plus at most one `signal`. Most sections stay flat paper.
 2. **Light and low-contrast:** tints at the 100–200 level only; no stop darker than the clay harmonic in a field;

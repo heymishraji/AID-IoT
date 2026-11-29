@@ -1,6 +1,6 @@
 ---
 name: inordinate-legal-docs
-description: Format legal and corporate documents (letterhead, contracts, invoices, purchase orders, NDAs, statutory notices) in the legal parent's minimal identity (DRAFT). Use when a task asks for a legal or corporate document of Inordinate Industrial Innovation Private Limited.
+description: Format legal and corporate documents (letterhead, contracts, invoices, purchase orders, NDAs, statutory notices) in the legal parent's minimal identity (DRAFT). Use when a task asks for a legal or corporate document of Inordinate Industrial Innovations Private Limited.
 license: Proprietary. Internal use only.
 metadata:
   status: draft

@@ -1,4 +1,4 @@
-# AGENTS.md · Inordinate Industrial Innovation Pvt Ltd (legal parent, DRAFT)
+# AGENTS.md · Inordinate Industrial Innovations Pvt Ltd (legal parent, DRAFT)
 
 Use this identity **only** for legal and corporate documents: letterhead, contracts, invoices, purchase orders,
 NDAs, statutory notices. For anything a customer sees as marketing or product, use the product brand instead.

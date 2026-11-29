@@ -1,6 +1,6 @@
 # AGENTS.md · AID brand + design-system library (v0.0.1, skeleton)
 
-Internal library for Inordinate Industrial Innovation Pvt Ltd and its separate brands, **AID IoT** and
+Internal library for Inordinate Industrial Innovations Pvt Ltd and its separate brands, **AID IoT** and
 **AID Defence**, on one shared core. Status: SKELETON. Structure and pipeline are real; every visual value is a PLACEHOLDER.
 
 ## Read first

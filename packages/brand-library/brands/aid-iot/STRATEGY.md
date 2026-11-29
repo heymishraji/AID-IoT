@@ -114,10 +114,10 @@ named outcome.]"
 "AID IoT designs and builds connected systems for [LEADERSHIP: segments]. Its team covers hardware,
 firmware, software and cloud [LEADERSHIP: and manufacturing], so customers work with one accountable partner
 from first conversation to daily operation. AID IoT starts every project by understanding the problem, then
-shapes the solution to fit. AID IoT is a brand of Inordinate Industrial Innovation Private Limited,
+shapes the solution to fit. AID IoT is a brand of Inordinate Industrial Innovations Private Limited,
 [LEADERSHIP: location(s)]. [LEADERSHIP: one verified proof point.]"
 Parent mention rules: the parent appears only in the legal line (footer, contracts, privacy policy, tenders):
-"© [year] Inordinate Industrial Innovation Private Limited." It never markets, and no sibling brand is named.
+"© [year] Inordinate Industrial Innovations Private Limited." It never markets, and no sibling brand is named.
 
 ## 11. What AID IoT never does
 - Claims a customer, number or certification that is not verified and cleared.

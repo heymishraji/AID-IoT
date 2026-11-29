@@ -5,8 +5,10 @@ import tracker from './drawings/tracker.json';
 import truck from './drawings/truck.json';
 import board from './drawings/board.json';
 import tablet from './drawings/tablet.json';
+import bridge from './drawings/bridge.json';
+import crate from './drawings/crate.json';
 
-const DRAWINGS = { sensor, gateway, tracker, truck, board, tablet } as const;
+export const DRAWINGS = { sensor, gateway, tracker, truck, board, tablet, bridge, crate } as const;
 export type DrawingName = keyof typeof DRAWINGS;
 
 export function Drawing({ name, className, title }: { name: DrawingName; className?: string; title?: string }) {

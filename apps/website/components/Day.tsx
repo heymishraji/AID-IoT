@@ -1,44 +1,49 @@
 'use client';
-/* "A day at one site": the signature interaction. A sticky clock and time rail follow the moment in view; every moment is
- * complete text and visuals without script, and the rail simply jumps under reduced motion. All data is sample data. */
+/* "A day at one operation": the signature interaction. Every moment uses what AID IoT offers today, as confirmed by
+ * leadership: IIoT Bridge, the vehicle tracker and OBD device, the Cortex platform and embedded engineering. A time rail with a moving now mark follows the reader; moments
+ * settle in from a visible default; at 10:42 the IIoT Bridge comes apart. All data is labelled sample data. */
 import { useEffect, useRef, useState } from 'react';
-import { IconAlertTriangle, IconCircleCheck, IconFileText, IconPhone, IconPlayerPause, IconRoute } from '@tabler/icons-react';
+import { IconAlertTriangle, IconCircleCheck, IconEngine, IconFileText, IconPhone, IconPlayerPause } from '@tabler/icons-react';
 import { Drawing } from './Drawing';
 import { Exploded } from './Exploded';
 import { Img } from './Img';
 
 const MOMENTS = [
-  { t: '06:00', m: 360, title: 'The cold room opens.', body: 'First stock comes in. The sensor on the wall has logged every minute of the night: 4 °C, door closed, nothing to report.' },
-  { t: '08:30', m: 510, title: 'The trucks leave.', body: 'Each reefer reports its position and box temperature every minute, and keeps logging when coverage drops on the ghat.' },
-  { t: '10:42', m: 642, title: 'A drift, caught.', body: 'A door left ajar. The reading crosses the limit you set, and the person on duty gets a message saying where, what and since when. In this sample day, 31 seconds after the reading.' },
-  { t: '14:10', m: 850, title: 'Exceptions, not noise.', body: 'Your screen opens on what broke a rule today, in plain words, with the next action beside it. The full map is one tap away.' },
-  { t: '16:20', m: 980, title: 'A machine stops.', body: 'A gateway reads the machines you already run. When line 3 stops, the supervisor knows which machine, for how long, and the reason given.' },
-  { t: '18:00', m: 1080, title: 'The day, in one report.', body: 'Every reading, alert and response, ready to forward to your auditor or your boss. Nothing to copy from a logbook.' },
+  { t: '06:00', m: 360, title: 'The shift opens on one screen.', body: 'Cortex shows every machine and vehicle as the night left it. One machine went offline for 17 minutes at 02:14; its readings were kept at the edge and are already back.' },
+  { t: '08:30', m: 510, title: 'Trucks leave, engines checked.', body: 'Before departure, the OBD device reads each engine: no fault codes, battery healthy. Then the tracker follows the route, and keeps logging where the signal drops.' },
+  { t: '10:42', m: 642, title: 'A furnace runs hot, and someone knows.', body: 'IIoT Bridge reads the furnace controller over Modbus. When the temperature crosses the limit you set, the shift supervisor is told where, what and since when. In this sample day, 31 seconds after the reading.' },
+  { t: '14:10', m: 850, title: 'Exceptions, not noise.', body: 'Cortex opens on what broke a rule today, in plain words, with the next action beside it: a truck idling, an engine fault, a scale gone quiet.' },
+  { t: '16:20', m: 980, title: 'A new product gets connected.', body: 'For equipment makers, we design the circuit, write the firmware and assemble the board in India. One example: a controller for ultrasonic cleaners, replacing imported parts that were costly and unreliable.' },
+  { t: '18:00', m: 1080, title: 'The day, in Cortex.', body: 'Machines, vehicles and alerts in one report, ready for your plant head or your auditor. Nothing to copy from a logbook.' },
 ];
-const DAY0 = 360, DAY1 = 1080;
 
 function Visual({ i, open }: { i: number; open: boolean }) {
   switch (i) {
     case 0:
       return (
         <figure data-aid-ui="sample" className="mv mv-photo">
-          <Img name="family-cold" alt="Fresh fish packed in ice in crates at a fishing harbour in Kerala" />
-          <div className="float-card">
-            <p className="panel-sub">Cold room 2 · overnight</p>
-            <p><span className="value-sm data">4.1 °C</span> <span className="ok">Door closed</span></p>
+          <Img name="place-2" alt="A long, bright aisle of spinning machines in a textile mill, with a worker walking away" />
+          <div className="float-card label-card">
+            <p className="panel-sub">Cortex · overnight</p>
+            <dl className="label-grid">
+              <div><dt>Machines</dt><dd className="data">24 of 24</dd></div>
+              <div><dt>Vehicles</dt><dd className="data">12 parked</dd></div>
+              <div><dt>Gaps</dt><dd className="data">1 · 17 min</dd></div>
+            </dl>
             <span className="sample-tag inline">Sample</span>
           </div>
-          <figcaption>First stock in: produce and fish arrive before the market opens.</figcaption>
+          <figcaption>Every machine and vehicle, as the night left it.</figcaption>
         </figure>
       );
     case 1:
       return (
         <div data-aid-ui="sample" className="mv mv-route g-horizon">
           <div className="route-drawing" aria-hidden="true"><Drawing name="truck" /></div>
-          <ol className="route" aria-label="Sample route for truck 14">
-            <li><b>Pune depot</b><span className="data">08:30</span><span>Left on time · <span className="data">3.8 °C</span></span></li>
-            <li><b>Lonavala ghat</b><span className="data">09:55</span><span>Weak signal · logging offline</span></li>
-            <li className="next"><b>Bhiwandi DC</b><span className="data">12:40</span><span>Expected · <span className="data">3.9 °C</span> now</span></li>
+          <ol className="route" aria-label="Sample morning for truck 14">
+            <li className="pass"><b>Engine check passed</b><span className="data">08:22</span><span>OBD · no fault codes · battery <span className="data">12.6 V</span></span></li>
+            <li><b>Gurugram depot</b><span className="data">08:30</span><span>Left on time</span></li>
+            <li><b>Manesar</b><span className="data">09:10</span><span>Weak signal · logging offline</span></li>
+            <li className="next"><b>Neemrana</b><span className="data">11:40</span><span>Expected</span></li>
           </ol>
           <span className="sample-tag">Sample data</span>
         </div>
@@ -46,12 +51,12 @@ function Visual({ i, open }: { i: number; open: boolean }) {
     case 2:
       return (
         <div data-aid-ui="sample" className="mv mv-drift g-field">
-          <div className="drift-drawing"><Exploded open={open} /></div>
+          <div className="drift-drawing"><Exploded open={open} name="bridge" /></div>
           <ol className="steps">
-            <li><span className="data">10:42:00</span><b>Sense</b><span>The sensor board reads <span className="data">8.4 °C</span>, above the limit.</span></li>
-            <li><span className="data">10:42:20</span><b>Connect</b><span>The gateway by the door passes it to the platform.</span></li>
-            <li><span className="data">10:42:31</span><b>Decide</b><span>A WhatsApp message reaches the person on duty.</span></li>
-            <li className="done"><span className="data">10:45:08</span><b>Done</b><span>Ravi acknowledged and shut the door.</span></li>
+            <li><span className="data">10:42:00</span><b>Sense</b><span>The furnace controller reports <span className="data">868 °C</span> over Modbus.</span></li>
+            <li><span className="data">10:42:20</span><b>Connect</b><span>IIoT Bridge sends it over 4G, and logs it to micro-SD if the link drops.</span></li>
+            <li><span className="data">10:42:31</span><b>Decide</b><span>Cortex messages the shift supervisor on duty.</span></li>
+            <li className="done"><span className="data">10:45:08</span><b>Done</b><span>Sunil acknowledged and turned the burner down.</span></li>
           </ol>
           <span className="sample-tag">Sample timings</span>
         </div>
@@ -60,43 +65,43 @@ function Visual({ i, open }: { i: number; open: boolean }) {
       return (
         <div data-aid-ui="sample" className="mv mv-exceptions">
           <article className="panel">
-            <header className="panel-head"><p className="panel-title">Today · 3 need attention</p><span className="sample-tag inline">Sample</span></header>
+            <header className="panel-head"><p className="panel-title">Cortex · today · 3 need attention</p><span className="sample-tag inline">Sample</span></header>
             <ul className="exceptions">
-              <li><IconPlayerPause size={20} stroke={2} aria-hidden /><div><b>Truck 14 idled 32 min</b><span>Khalapur toll · engine on</span></div><button type="button" className="mini-btn"><IconPhone size={16} stroke={2} aria-hidden /> Call driver</button></li>
-              <li><IconRoute size={20} stroke={2} aria-hidden /><div><b>Truck 09 left its route</b><span>Near Talegaon · 6 km off</span></div><button type="button" className="mini-btn">See route</button></li>
-              <li><IconAlertTriangle size={20} stroke={2} aria-hidden /><div><b>Sensor 3 battery low</b><span>Cold room 1 · about 9 days left</span></div><button type="button" className="mini-btn">Assign</button></li>
+              <li><IconPlayerPause size={20} stroke={2} aria-hidden /><div><b>Truck 14 idled 32 min</b><span>Kherki Daula toll · engine on</span></div><button type="button" className="mini-btn"><IconPhone size={16} stroke={2} aria-hidden /> Call driver</button></li>
+              <li><IconEngine size={20} stroke={2} aria-hidden /><div><b>Truck 09: engine running hot</b><span>OBD fault code at 13:52</span></div><button type="button" className="mini-btn">Book service</button></li>
+              <li><IconAlertTriangle size={20} stroke={2} aria-hidden /><div><b>Scale 2 has gone quiet</b><span>Packing line · no reading for 6 min</span></div><button type="button" className="mini-btn">Assign</button></li>
             </ul>
-            <p className="panel-foot-note">All other vehicles and rooms are within your rules.</p>
+            <p className="panel-foot-note">All other machines and vehicles are within your rules.</p>
           </article>
         </div>
       );
     case 4:
       return (
         <figure data-aid-ui="sample" className="mv mv-machine">
-          <Img name="family-machines" alt="A lathe in a workshop, surrounded by metal shavings" />
+          <Img name="place-3" alt="Hands soldering a component onto a circuit board" />
           <div className="float-card machine-card">
             <div>
-              <div className="machine-head"><p className="panel-title">Line 3 · CNC 2</p><span className="pill pill-stop">Stopped <span className="data">4 min</span></span></div>
-              <p className="panel-sub">Reason given: waiting for material</p>
-              <span className="sample-tag inline">Sample</span>
+              <p className="panel-title">Ultrasonic cleaner controller</p>
+              <p className="panel-sub">Circuit, firmware and assembly by AID IoT</p>
+              <span className="sample-tag inline">Example project</span>
             </div>
-            <div className="mini-gateway" aria-hidden="true"><Drawing name="gateway" /></div>
+            <div className="mini-gateway" aria-hidden="true"><Drawing name="board" /></div>
           </div>
-          <figcaption>Read through the machine’s own controller; nothing to replace.</figcaption>
+          <figcaption>Designed and assembled in India; only a few essential parts are imported.</figcaption>
         </figure>
       );
     default:
       return (
         <div data-aid-ui="sample" className="mv mv-report">
           <article className="report">
-            <header><IconFileText size={20} stroke={2} aria-hidden /><div><p className="panel-title">Daily report · Pune depot</p><p className="panel-sub">Sent 18:00 to the owner and the QA lead</p></div></header>
+            <header><IconFileText size={20} stroke={2} aria-hidden /><div><p className="panel-title">Cortex · daily report</p><p className="panel-sub">Sent 18:00 to the owner and the plant head</p></div></header>
             <dl>
-              <div><dt>Cold rooms in range</dt><dd className="data">99.2%</dd></div>
+              <div><dt>Machines in range</dt><dd className="data">23 of 24</dd></div>
+              <div><dt>Vehicles on time</dt><dd className="data">11 of 12</dd></div>
               <div><dt>Alerts</dt><dd className="data">3</dd></div>
               <div><dt>Acknowledged within 5 min</dt><dd className="data">3 of 3</dd></div>
-              <div><dt>Trucks on time</dt><dd className="data">11 of 12</dd></div>
             </dl>
-            <p className="report-ok"><IconCircleCheck size={18} stroke={2} aria-hidden /> No stock lost today.</p>
+            <p className="report-ok"><IconCircleCheck size={18} stroke={2} aria-hidden /> No unplanned stoppage over 20 min today.</p>
             <span className="sample-tag inline">Sample report</span>
           </article>
         </div>
@@ -145,8 +150,8 @@ export function Day() {
     <section id="day" className="day" aria-labelledby="day-title">
       <div className="wrap">
         <header className="day-head">
-          <h2 id="day-title" className="h1">One day at one site.</h2>
-          <p className="lead">A cold room, twelve trucks and a machine line near Pune. Small problems happen every day; here is what changes when they are caught in time.</p>
+          <h2 id="day-title" className="h1">One day at one operation.</h2>
+          <p className="lead">A furnace line, a packing hall and twelve trucks around Delhi. Small problems happen every day; here is what changes when they are caught in time.</p>
         </header>
         <ol className="moments" ref={list}>
           <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span className="data">{MOMENTS[active].t}</span></li>
