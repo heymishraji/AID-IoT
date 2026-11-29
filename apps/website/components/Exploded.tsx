@@ -20,7 +20,7 @@ export function Exploded({ open }: { open: boolean }) {
           <g key={`l-${p.label}`} className="leader" style={{ opacity: open ? 1 : 0, transitionDelay: `${300 + i * 70}ms` }}>
             <polyline points={`${ax},${ay} ${x + w + 10},${ay}`} />
             <circle cx={ax} cy={ay} r={2.5} />
-            <text x={x + w + 16} y={ay + 5}>{p.label.replace(' (temperature, door)', '')}</text>
+            <text x={x + w + 16} y={ay + 5}>{p.label.replace(' (temperature, door)', '').replace(' and display', '')}</text>
           </g>
         );
       })}

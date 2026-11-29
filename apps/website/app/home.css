@@ -245,3 +245,4 @@ html { caret-color: var(--aid-brand-color-primary-base); }
 .work { padding-block: var(--aid-section-md); }
 @media (max-width: 767px) { .hero-note { display: none; } .hero2-copy { gap: var(--aid-space-5); } .hero2-grid { gap: var(--aid-space-8); } .panel-chart { margin-top: var(--aid-space-6); } }
 @media (max-width: 767px) { .exploded .leader text { font-size: 1.6rem; } }
+@media (max-width: 639px) { .chart .tick { font-size: 1.45rem; } }
