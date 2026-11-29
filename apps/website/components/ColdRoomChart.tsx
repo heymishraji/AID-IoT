@@ -10,7 +10,7 @@ const temp = (m: number) => {
 };
 export const READINGS = Array.from({ length: (END - START) / STEP + 1 }, (_, i) => ({ m: START + i * STEP, t: temp(START + i * STEP) }));
 
-const W = 560, H = 190, PADL = 34, PADR = 12, PADT = 14, PADB = 26, TMIN = 2, TMAX = 10;
+const W = 560, H = 200, PADL = 40, PADR = 12, PADT = 14, PADB = 26, TMIN = 2, TMAX = 10;
 const x = (m: number) => PADL + ((m - START) / (END - START)) * (W - PADL - PADR);
 const y = (t: number) => PADT + (1 - (t - TMIN) / (TMAX - TMIN)) * (H - PADT - PADB);
 
@@ -37,7 +37,7 @@ export function ColdRoomChart() {
         <text key={h} x={x(h * 60)} y={H - 6} className="tick" textAnchor="middle">{String(h).padStart(2, '0')}:00</text>
       ))}
       <line x1={PADL} x2={W - PADR} y1={y(8)} y2={y(8)} className="limit" />
-      <text x={W - PADR} y={y(8) - 6} className="tick limit-label" textAnchor="end">Limit 8 °C</text>
+      <text x={PADL + 6} y={y(8) - 7} className="tick limit-label">Limit 8 °C</text>
       <path d={area} fill="url(#chart-fill)" />
       <path d={line} className="trace" />
       <circle cx={x(cross.m)} cy={y(cross.t)} r={5} className="breach" />

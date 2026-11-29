@@ -21,12 +21,12 @@ const STRIP = [
   { t: '18:00', l: 'Day report' },
 ];
 
-const FAMILIES: { id: string; name: string; job: string; img?: string; drawing?: DrawingName; makes: string }[] = [
+const FAMILIES: { id: string; name: string; job: string; drawing?: DrawingName; makes: string }[] = [
   { id: 'cold-chain', name: 'Cold Chain', job: 'Keep stock in range from cold room to delivery, and prove it.', drawing: 'sensor', makes: 'Room and probe sensors · gateway · audit reports' },
-  { id: 'fleet-mobility', name: 'Fleet & Mobility', job: 'Know where every vehicle is, and why it stopped.', drawing: 'tracker', makes: 'GPS tracker · OBD device · reefer monitoring' },
+  { id: 'fleet-mobility', name: 'Fleet & Mobility', job: 'Know where every vehicle is, and why it stopped.', drawing: 'truck', makes: 'GPS tracker · OBD device · reefer monitoring' },
   { id: 'industrial-connectivity', name: 'Industrial Connectivity', job: 'Read the machines you already run, without replacing them.', drawing: 'gateway', makes: 'Industrial gateway · machine dashboards' },
-  { id: 'connected-machines', name: 'Connected Machines', job: 'Build sensing and control into the equipment you make.', img: 'family-factory', makes: 'Custom electronics · firmware · your brand' },
-  { id: 'business-software', name: 'Business Software', job: 'Run orders, stock and invoices on the data your devices send.', img: 'family-software', makes: 'AID ERP · integrations' },
+  { id: 'connected-machines', name: 'Connected Machines', job: 'Build sensing and control into the equipment you make.', drawing: 'board', makes: 'Custom electronics · firmware · your brand' },
+  { id: 'business-software', name: 'Business Software', job: 'Run orders, stock and invoices on the data your devices send.', drawing: 'tablet', makes: 'AID ERP · integrations' },
 ];
 
 const CHIPS = ['Stock spoils in storage or transit', 'Diesel goes missing', 'Machines stop without warning', 'I don’t know where my vehicles are', 'Something else'];
@@ -75,7 +75,7 @@ export default function Home() {
               {FAMILIES.map((f) => (
                 <li key={f.id}>
                   <a href={`#${f.id}`}>
-                    <span className="fam-visual" aria-hidden="true">{f.drawing ? <Drawing name={f.drawing} /> : <Img name={f.img!} alt="" thumb />}</span>
+                    <span className="fam-visual" aria-hidden="true"><Drawing name={f.drawing!} /></span>
                     <span className="fam-text">
                       <span className="fam-name">{f.name}</span>
                       <span className="fam-job">{f.job}</span>

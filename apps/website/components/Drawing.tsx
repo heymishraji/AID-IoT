@@ -3,8 +3,10 @@ import sensor from './drawings/sensor.json';
 import gateway from './drawings/gateway.json';
 import tracker from './drawings/tracker.json';
 import truck from './drawings/truck.json';
+import board from './drawings/board.json';
+import tablet from './drawings/tablet.json';
 
-const DRAWINGS = { sensor, gateway, tracker, truck } as const;
+const DRAWINGS = { sensor, gateway, tracker, truck, board, tablet } as const;
 export type DrawingName = keyof typeof DRAWINGS;
 
 export function Drawing({ name, className, title }: { name: DrawingName; className?: string; title?: string }) {
@@ -20,28 +22,3 @@ export function Drawing({ name, className, title }: { name: DrawingName; classNa
   );
 }
 
-/** The exploded view: each part lifted along the assembly axis, with leader-line labels on the right. */
-export function Exploded({ name, className }: { name: 'sensor'; className?: string }) {
-  const d = DRAWINGS[name];
-  const [x, y, w, h] = d.viewBox;
-  return (
-    <svg viewBox={`${x} ${y} ${w + 170} ${h}`} className={`iso-drawing ${className ?? ''}`} role="img"
-      aria-label={`Exploded view: ${d.parts.map((p) => p.label).join(', ')}`} focusable="false">
-      {d.parts.map((p) => (
-        <g key={p.label} className={p.hot ? 'hot' : undefined} transform={`translate(0 ${-p.lift})`}>
-          <path className="face" d={p.face} /><path className="in" d={p.in} /><path className="ol" d={p.ol} />
-        </g>
-      ))}
-      {d.parts.map((p) => {
-        const [ax, ay] = [p.anchor[0], p.anchor[1] - p.lift];
-        return (
-          <g key={`l-${p.label}`} className="leader">
-            <polyline points={`${ax},${ay} ${x + w + 10},${ay}`} />
-            <circle cx={ax} cy={ay} r={2.5} />
-            <text x={x + w + 16} y={ay + 4}>{p.label.replace(' (temperature, door)', '')}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}

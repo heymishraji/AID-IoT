@@ -138,3 +138,19 @@ for x in (-46, -26, 62):
     for y in (-23, 23):
         truck = truck + wheel(x, y)
 drawing('truck', [('Reefer truck', truck, 0, 0, False)], pad=12)
+
+# ---- Custom electronics board (Connected Machines; illustrative) ----
+pcb = Box(90, 60, 2, align=MIN)
+pcb = pcb + Pos(-22, 8, 2) * Box(22, 22, 4, align=MIN) + Pos(14, 14, 2) * Box(30, 12, 6, align=MIN)
+pcb = pcb + Pos(26, -16, 2) * Box(16, 14, 9, align=MIN) + Pos(-30, -20, 2) * Cylinder(5, 12, align=MIN)
+for i in range(6):
+    pcb = pcb + Pos(-8 + i * 5, -22, 2) * Box(2.5, 6, 3, align=MIN)
+drawing('board', [('Electronics board', pcb, 0, 0, False)], pad=12)
+
+# ---- Tablet with a dashboard (Business Software; illustrative) ----
+tab = fillet(Box(96, 66, 6, align=MIN).edges().filter_by(Axis.Z), 6)
+tab = tab - Pos(0, 0, 5) * fillet(Box(86, 56, 1.2, align=MIN).edges().filter_by(Axis.Z), 3)
+for i, h in enumerate([10, 18, 14, 24]):
+    tab = tab + Pos(-30 + i * 10, -14, 4.8) * Box(6, 4, 0.01 + h * 0.06, align=MIN)
+tab = tab + Pos(18, 6, 4.8) * Box(30, 20, 0.4, align=MIN)
+drawing('tablet', [('Tablet with dashboard', tab, 0, 0, False)], pad=12)
