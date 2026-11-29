@@ -43,13 +43,13 @@ td.rej{color:var(--muted)}
 </style>
 <main>
   <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="label">AID brand system · last decision 2026-11-28</span>
+    <span class="label">AID brand system · last decision 2026-11-29</span>
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>22</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>21</b></div>
       <div class="count lead"><span class="label">Waiting on leadership</span><b>7</b></div>
-      <div class="count done"><span class="label">Decided</span><b>73</b></div>
+      <div class="count done"><span class="label">Decided</span><b>80</b></div>
     </div>
   </header>
 
@@ -153,15 +153,6 @@ td.rej{color:var(--muted)}
           <dt>Recommendation</dt><dd>Only in the mark and rare brand moments (one per page at most), never as UI colours</dd>
           <dt>Decides</dt><dd>Brand owner</dd>
           <dt>Evidence</dt><dd><code>brand skill §Colour</code></dd>
-        </dl>
-      </article>
-      <article class="card">
-        <span class="area">Skill</span>
-        <h3>Brand skill v0.1 choices: corners 2/4/8/12 px with no pill buttons; proposed 1.5 px Tabler stroke on marketing pages (2 px stays in product UI); no eyebrow labels; navigation Solutions (as problems) → Industries → Products; logo colours only inside the mark</h3>
-        <dl>
-          <dt>Recommendation</dt><dd>Approve as written</dd>
-          <dt>Decides</dt><dd>Brand owner</dd>
-          <dt>Evidence</dt><dd><code>packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md, research 16–21, https://claude.ai/artifact/MgDamuSKBTYyTzFUBomgUP</code></dd>
         </dl>
       </article>
       <article class="card">
@@ -329,6 +320,13 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-29</td><td>The AID IoT website is apps/website (Next.js 14 static export + Tailwind v4 + @aid/ui-react), Home built first with the skill and passing its audit</td><td>the skill needed a real page to prove its rules</td><td class="rej">building templates before Home rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Website imagery: commissioned shoot first, then premium libraries (Stocksy, Offset, Getty India, Images Bazaar), then curated free photos to a strict bar; the round-1 AI images are not used on the site</td><td>owner judged the AI images low quality</td><td class="rej">AI heroes rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Hardware illustrations are isometric line drawings generated from CAD models (build123d, exact hidden lines): assembled, exploded and contracted views; signal schematics stay for UI states</td><td>owner asked for isometric exploded views; generated drawings stay consistent across products</td><td class="rej">AI-generated line art (invents parts, non-commercial LoRAs) and hand-drawn isometric rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Copper scale, warm neutrals (brand.neutral), harmonic tints and gradient stops written into the AID IoT tokens; the founders' mark colours move to core (color.mark.*) because both brands' logos use them</td><td>one source of truth, contrast and isolation checks prove it</td><td class="rej">keeping values only in the skill rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Gradients use harmonic tints of all three logo hues (apricot, clay, sage, periwinkle, sand) as soft fields that resolve into canvas: dawn, field, horizon, signal, sheen; up to three per page</td><td>owner found the copper-only mesh harsh and too dark and asked for soothing mixes of two or three brand-like colours, Stripe as reference</td><td class="rej">copper-only gradients and exact logo hexes rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Icons stay at 2 px stroke everywhere (Tabler + AID glyphs)</td><td>one consistent icon system across every brand and surface</td><td class="rej">a finer 1.5 px marketing stroke rejected</td></tr>
+        <tr><td class="date">2026-11-29</td><td>Brand skill v0.1 choices approved: corners 2/4/8/12 px with no pill buttons, no eyebrow labels, navigation Solutions (written as problems) first, the three logo colours only inside the mark</td><td>owner said go ahead with the recommendations</td><td class="rej">Mobbin's softer corners and pill buttons rejected</td></tr>
         <tr><td class="date">2026-11-28</td><td>Stats render their final value; no count-up animations</td><td>the audit found broken counters (&quot;0 +&quot;) on two competitor sites and count-ups fail reduced motion</td><td class="rej">counting once on first view rejected</td></tr>
         <tr><td class="date">2026-11-28</td><td>Brand skill v0.1 written (SKILL.md + LEARNINGS.md + scripts/audit.mjs) and linked into .claude/skills; where reports disagreed the skill picked one rule (radius, eyebrows, count-ups, nav order) and logged it in LEARNINGS</td><td>one rule per question so agents do not stack contradictions</td><td class="rej">leaving conflicts open rejected</td></tr>
         <tr><td class="date">2026-11-28</td><td>Research round for the brand skill run as six parallel agents (Mobbin study, competitor heuristic audit on Opus, creative elements and gradients, AI slop/illustration/imagery/icons, motion/3D/performance, design systems/stack/architecture) → reports 16–21</td><td>the owner asked for research before the skill and allowed multiple agents</td><td class="rej">one combined report rejected as too shallow</td></tr>

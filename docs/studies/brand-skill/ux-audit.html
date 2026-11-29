@@ -11,6 +11,7 @@
   --ink: #24211D; --ink-2: #4D4A46; --ink-3: #66635E;
   --copper: #A74F21; --copper-deep: #6A2901; --copper-tint: #FEEAE0;
   --r1: #FFD6A8; --r2: #FFA87B; --r3: #B1582B; --r4: #8D3700;
+  --apricot: #F9D0A8; --clay: #F1C3AA; --sage: #C8E0CC; --peri: #C9D5F4; --sand: #FBF4EA;
   --ok: #1E6B45; --ok-bg: #E3F2EA; --no: #8E2A1E; --no-bg: #F8E4E0;
   --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --data: "Atkinson Hyperlegible Next", "Archivo", system-ui, sans-serif;
@@ -34,7 +35,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 header.hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2.5rem, 2rem + 3vw, 5rem); border-bottom: 1px solid var(--line); }
 header.hero::before { content: ""; position: absolute; right: -18%; top: -40%; width: 70%; height: 150%; pointer-events: none;
-  background: radial-gradient(60% 55% at 60% 45%, var(--r4) 0%, var(--r3) 28%, var(--r2) 52%, var(--r1) 72%, rgba(250,246,241,0) 100%); opacity: .55; }
+  background: radial-gradient(40% 45% at 30% 40%, var(--apricot) 0%, transparent 70%), radial-gradient(40% 45% at 62% 62%, var(--sage) 0%, transparent 72%), radial-gradient(42% 48% at 75% 28%, var(--peri) 0%, transparent 70%); opacity: .9; }
 header.hero .wrap { position: relative; display: grid; gap: 1.5rem; }
 .title-two { color: var(--ink-2); display: block; }
 .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--ink-3); font-size: .9rem; }
@@ -95,7 +96,7 @@ ul.points li::before { content: ""; position: absolute; left: 0; top: .72em; wid
 .demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: grid; gap: .75rem; align-content: start; }
 .plate { height: 160px; border-radius: 12px; background:
-  radial-gradient(70% 90% at 20% 100%, var(--r4) 0%, var(--r3) 30%, var(--r2) 58%, var(--r1) 80%, var(--paper) 100%); position: relative; }
+  radial-gradient(55% 80% at 15% 90%, var(--sage) 0%, transparent 72%), radial-gradient(50% 70% at 85% 20%, var(--peri) 0%, transparent 70%), radial-gradient(45% 60% at 55% 100%, var(--apricot) 0%, transparent 75%), var(--paper); position: relative; }
 .plate .ui { position: absolute; left: 18%; right: 10%; top: 26%; bottom: 0; background: var(--card); border: 1px solid var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; padding: .7rem .8rem; font-size: .78rem; display: grid; gap: .35rem; align-content: start; }
 .ui .row { display: flex; justify-content: space-between; color: var(--ink-2); }
 .ui .row b { font-family: var(--data); font-weight: 600; color: var(--ink); }
@@ -255,7 +256,7 @@ footer { padding-block: 3rem 4rem; border-top: 1px solid var(--line); color: var
           <div class="ui"><div class="row"><span>Cold room 2</span><b>4.2 °C</b></div><div class="row"><span>Door</span><b>Closed</b></div><div class="row"><span>Updated</span><b>1 min ago</b></div></div>
         </div>
         <h3>Gradient as a plate, once per page</h3>
-        <p class="muted">Stripe and Linear keep gradients behind the product or as a thin edge. Copper family only, always resolving into paper, never behind body text, never a glow.</p>
+        <p class="muted">Stripe and Linear keep gradients behind the product or as a thin edge. Soft harmonic tints of all three logo hues, always resolving into paper, never behind body text, never a glow.</p>
       </div>
       <div class="panel">
         <div style="display:flex;flex-wrap:wrap;gap:.5rem"><span class="chip"><b>↓18%</b> diesel loss · 6 months · 42 trucks</span><span class="chip"><b>↓63%</b> excursions · one season</span></div>

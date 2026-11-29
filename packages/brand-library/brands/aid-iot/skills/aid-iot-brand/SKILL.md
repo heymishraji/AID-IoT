@@ -3,7 +3,7 @@ name: aid-iot-brand
 description: The single source of truth for the AID IoT brand. Use it to PLAN, BUILD or REVIEW anything AID IoT - the brand website (architecture, pages, sections, copy), product UI and dashboards, components, motion, 3D, imagery, illustration, icons - in any stack (default Next.js + shadcn/ui + Tailwind). Use whenever a task mentions AID IoT, its products (GPS tracker, OBD, vehicle systems, AID Fresh cold chain, IIoT Bridge, connected machines, AID ERP) or asks for on-brand IoT work, a page plan, a brand review or a design-system decision.
 license: Proprietary. Internal use only.
 metadata:
-  status: "v0.1.1 - rules decided by the owner on 2026-11-28; token values for copper still to be written into tokens/"
+  status: "v0.2 - owner decisions of 2026-11-28/29; Copper, neutrals and gradients are in tokens/"
   library-version: "0.0.1"
   owner: "AID IoT product/design lead (approves every change; owns versioning)"
 ---
@@ -334,11 +334,12 @@ Check the plan against §5 (template order), §1 and §19 before building.
 
 ### 7.1 Decided
 - AID IoT UI colour route: **Copper** on warm neutrals. Light mode only.
-- The logo keeps its original three colours (orange `#FF9A04`, green `#37A955`, blue `#4586F3`) inside the mark
-  only (§10). They are not UI colours and never text (contrast 2.0–3.3:1 on canvas).
+- The logo keeps its original three colours (orange `#FF9A04`, green `#37A955`, blue `#4586F3`; core tokens
+  `color.mark.*`) inside the mark only (§10). They are never UI or text colours (contrast 2.0–3.3:1 on canvas).
+  Their **harmonics** (apricot, sage, periwinkle, with clay for copper) carry the brand's familiarity into gradients (§7.4).
 - Few colours: copper is the only brand hue in everyday UI. Status colours are protected core tokens.
 
-### 7.2 Roles and values (values go into `tokens/`; reference by role)
+### 7.2 Roles and values (in `tokens/` since 2026-11-29; reference by role, never by value)
 | Role (token) | Value | Use | Contrast on canvas |
 |---|---|---|---|
 | `--aid-color-surface-canvas` (neutral-50) | `#FAF6F1` | Page background (warm paper) | — |
@@ -353,7 +354,8 @@ Check the plan against §5 (template order), §1 and §19 before building.
 | `--aid-brand-color-primary-hover` | `#8A3908` | Hover/pressed | white on it 7.7:1 |
 | `--aid-brand-color-primary-subtle` | `#FEEAE0` | Tinted surface (selected row, active layer) | copper on it 4.8:1 |
 | `--aid-brand-color-accent-base` (deep copper) | `#6A2901` | Emphasis text, chapter numerals, deep fills | 10.1:1 |
-| Copper ramp (illustration, gradients, data) | `#FFD6A8` · `#FFA87B` · `#B1582B` · `#8D3700` · `#5D0300` | Gradients, data scales, illustration accent | never white text on `#FFA87B`/`#FFD6A8` |
+| Copper scale `palette.copper.50–950` | 100 `#FEEAE0` · 300 `#FDAF8B` · 700 `#A74F21` · 900 `#6A2901` | Data scales, illustration accent, the sheen gradient | never white text on 300 or lighter |
+| Harmonics `palette.harmonic.*` | apricot `#F9D0A8` · clay `#F1C3AA` · sage `#C8E0CC` · periwinkle `#C9D5F4` · sand `#FBF4EA` | Gradient stops only | decorative: no text depends on them |
 Neutrals 0–1000 of the Copper route: `neutral-0 (near-white) #FAF6F1 #F2EEE9 #E4E1DC #D1CDC8 #A8A49F #83807B #66635E #4D4A46
 #35322E #24211D #181612 #0B0906`. Never use neutral-400 or lighter for text.
 
@@ -367,29 +369,30 @@ Neutrals 0–1000 of the Copper route: `neutral-0 (near-white) #FAF6F1 #F2EEE9 #
 6. Data visualisation: one highlighted series in copper, the rest in neutrals; sequential data uses the stepped
    copper ramp with a legend and values; never rainbow.
 
-### 7.4 Gradients (Stripe-grade, used sparingly)
-| Gradient (pending tokens) | Stops | Where |
-|---|---|---|
-| `gradient.copper.mesh` | `#8D3700` 0% · `#B1582B` 30% · `#FFA87B` 65% · `#FFD6A8` 85% · canvas 100% | The one expressive moment per page: hero plate behind the product or one section break; launch banners; slide title masters |
-| `gradient.copper.text` | `#8D3700 → #B1582B → #C96F3E`, stop offsets shifted per column | The figures in one statistics row, so one gradient flows across all of them (Stripe technique). Never labels or body |
-| `gradient.copper.edge` | `#B1582B` at 0% → 40% → 0% alpha, as a border | The single active card or diagram layer |
-| `gradient.paper.depth` | canvas → `#F2EEE9`, long vertical | Floors under renders, section-to-section depth |
-| `gradient.copper.sequential` | 5–7 steps from `#FFD6A8` to `#8D3700` | Heatmaps and data ramps only, with a legend |
-| `gradient.brand.moment` | logo orange/green/blue at 30–60% opacity as soft regions inside the copper mesh | Launches, events, anniversary, brand-film end card only |
+### 7.4 Gradients: soft harmonic fields (Stripe-grade, used where they help)
+The owner's direction: soothing, light and interesting, using colours that echo all three logo hues, never harsh or
+dark. Gradients are built from **harmonic tints** (not the exact logo hexes) as two or three soft radial fields that
+**always resolve into the canvas**. Tokens: `--aid-brand-gradient-<name>-<1..3>`; recipes in the website's
+`globals.css` (`.g-dawn`, `.g-field`, `.g-horizon`, `.g-signal`, `.g-sheen-text`).
+| Gradient | Stops (harmonics) | Feels | Where |
+|---|---|---|---|
+| `dawn` | apricot → clay → sand | Warm sunrise | Home CTA band, contact flow, warm closing moments |
+| `field` | sage → periwinkle → pale sage | Cool, calm, technical | Story stages, platform, data and connectivity sections |
+| `horizon` | periwinkle sky → pale apricot → clay ground | Open, optimistic | Proof bands, story chapters, product plates |
+| `signal` | apricot + sage + periwinkle as three soft regions | The brand, all three hues | Brand moments: a footer edge, about, launches; at most once per page |
+| `sheen` | copper 300 → 700 → 900 | Copper as metal | Text fill for one statistics row; one active edge. Never behind text |
 Rules:
-1. **One expressive gradient per page.** Everything else is quiet (text fill, edge, floor).
-2. Copper family only on everyday pages; 3–5 stops; **always resolves into canvas** at one edge so it sits in the page.
-3. **No glow, ever:** no blur halos, bloom, coloured box-shadows or radial "light source" behind a device.
-4. Text never sits on the busy part; check contrast at the lightest and darkest point (white only over
-   `#B1582B`–`#8D3700`, ink only over `#FFA87B`–`#FFD6A8`).
-5. Gradients carry meaning or material (heat, energy flowing, the headline number, copper as metal), never mood.
-6. If the mesh moves: one loop ≥20 s, drift not swirl, pauses off-screen and when the tab is hidden, a designed
-   still under reduced motion.
-7. **Static first, shader second:** a baked WebP per breakpoint (≤120 KB) renders first; the live shader
-   (Paper Shaders `MeshGradient`, Apache-2.0, ≤30 KB JS) mounts only on capable desktops after first paint.
-   Never ship copies of Stripe's reverse-engineered gradient code.
-8. Print and slides use the baked still, with flat `#B1582B` for one-colour print.
-9. Never gradients on buttons, icons, cards in a grid, or headlines; never purple, blue-violet or navy anywhere.
+1. **Up to three soft fields per page, never two adjacent**, plus at most one `signal`. Most sections stay flat paper.
+2. **Light and low-contrast:** tints at the 100–200 level only; no stop darker than the clay harmonic in a field;
+   no dark or saturated washes. If it reads as "colourful" rather than "light", it is too strong.
+3. **Always resolves into canvas** (each field fades to transparent over the canvas colour); no hard-edged boxes.
+4. **Text sits on the calm area** and stays ink on light: contrast is checked at the darkest point under the text.
+5. **No glow, ever:** no blur halos, bloom, coloured shadows or a radial "light source" behind a device.
+6. Gradients sit behind containers (stage, band, plate) with a hairline border and media radius, or as a thin edge;
+   never on buttons, icons, grid cards or headlines; never purple, violet or navy.
+7. Static CSS first. If a field ever moves: one loop ≥20 s, drift only, pauses off-screen, still under reduced motion.
+   A shader (Paper Shaders `MeshGradient`, Apache-2.0) only on capable desktops after first paint; never Stripe's code.
+8. Print and slides use a baked still of the same recipe.
 
 ---
 
@@ -512,8 +515,8 @@ Nested rule: inner radius = outer radius − padding (floor 0).
 - **Base set: Tabler** (MIT), shared by every brand on the core; only colour tokens differ. Not Lucide (the shadcn
   default and the most recognisable AI icon set).
 - Use the `Icon` component and `aidGlyphs` from `@aid/ui-react` (icons by meaning, one place to change them).
-- 24 px grid, 2 px padding, **2 px stroke** (as shipped in `@aid/ui-react`), round caps and joins, 2 px corner radius on
-  shapes ≥8 px. A finer 1.5 px stroke for large marketing icons is a proposal awaiting the owner (`LEARNINGS.md`).
+- 24 px grid, 2 px padding, **2 px stroke everywhere** (decided 2026-11-29 for one consistent system across every
+  brand and surface), round caps and joins, 2 px corner radius on shapes ≥8 px.
 - Sizes: 16 (dense tables), 20 (UI default), 24 (navigation, site lists), 32 (features, print). Touch target 44 px
   whatever the glyph size.
 - Outline by default; filled only for selected, active and status. `currentColor` only. Never colour alone.
@@ -527,29 +530,39 @@ Nested rule: inner radius = outer radius − padding (floor 0).
 
 ---
 
-## §12 Illustration: signal schematics
+## §12 Illustration: isometric line drawings and signal schematics
 
-Use illustration only for what a photo cannot show: inside a device, signal paths, how pieces connect, a whole site
-at once, a process over time. No people-illustration libraries (unDraw, Humaaans, Open Peeps, Blush, Storyset):
-they are the 2018–2023 SaaS signature and some licences forbid our use.
+Use illustration only for what a photo cannot show: inside a device, signal paths, how pieces connect, a process over
+time. No people-illustration libraries (unDraw, Humaaans, Open Peeps, Blush, Storyset): they are the 2018–2023 SaaS
+signature and some licences forbid our use. AI image models never make final illustration (they invent parts).
 
-One language (recommended in the workspace illustration study; owner decision open): **orthographic line
-schematics on the Tabler grid**. Objects are drawn as line pictograms; relationships and state are drawn as a
-schematic of signals between them. Use the `Illustration` component in `@aid/ui-react` where it fits.
-| Type | Use | Perspective |
-|---|---|---|
-| Object | Datasheets, product pages, empty states | Orthographic front or side, from the real device |
-| Exploded | Product story, scroll sequence | Along the device's own axis; parts aligned by dashed secondary lines |
-| Mechanism | How it works | Flat schematic: reading → gateway → platform → alert on a phone |
-| State | Empty, error, offline, onboarding | One object plus one signal state, one concept per drawing |
-No isometric scenes and no soft duotone blobs (both excluded by the study); a whole site is shown as a photograph.
-Construction: Tabler grid multiples; 2 px line in ink plus one secondary weight; round caps and joins;
-2 px corners; flat tints from tokens; copper accent ≤20% of a drawing and only on what the reader should look at
-first; wired links solid, radio links dashed 4/4, never glowing arcs across a sky. Labels are live SVG text:
-Archivo 500 12–14 px, sentence case, 0.75 px leader lines ending in a 3 px dot; values in the data face with units.
-People: hands or a simple silhouette only when needed; no faces, characters or mascots. Draw from a real CAD
-model, photo or site plan; one mechanism per drawing; never invent ports, antennas or screens. AI may sketch
-composition only; final art is drawn to this spec.
+### 12.1 Hardware: isometric line drawings (decided by the owner 2026-11-29)
+Service-manual line art of the real device: assembled, exploded (parts separated along the assembly axis) and
+contracted. **Generated, never hand-drawn:** one CAD model, exact hidden-line removal, every view projected.
+- **Pipeline:** the AID workspace's `apps/website/scripts/iso/draw.py` (build123d + OpenCascade, Apache-2.0; `pip install build123d
+  shapely`; runs headless in about 3 s per view). Prefer the hardware team's STEP files; without them, model the
+  device from measured dimensions (about 30 lines). With no measurements, make no drawing.
+- **Camera:** true isometric (azimuth 45°, elevation 35.264°), the same for every product, `look_at` the origin.
+- **Lines:** outline 2 px and interior 1 px in ink (`text-primary`); tangent seams dropped; hidden lines off
+  (dashed `border-strong` only in "what's inside" views). Faces paper (`surface-default`).
+- **Colour:** at most one copper part (`primary-base` line, `primary-subtle` face): the part the story is about.
+- **Exploded views:** parts move along the assembly axis in assembly order, even gaps ≥0.25 × the part's shorter
+  side, at most 6 groups; an isometric explode is a pure vertical move on screen, so it animates with a transform.
+- **Labels:** live SVG text, Archivo 12–14 px, sentence case, 0.75 px leader from the part's right-hand corner
+  ending in a dot; values in the data face with units.
+- **Output:** JSON of paths (`assembled` drawing + per-part layers with paper fills) consumed by a React component;
+  the assembled view is the exact drawing, the layered view is used while parts are apart.
+- **Motion:** step changes cross-fade between assembled and exploded (320 ms, standard easing); reduced motion
+  changes state without movement; without script the complete final state shows. For video, the HyperFrames
+  `depth-scatter-assemble` rule and the flat-to-isometric camera tilt (`logo-assemble-lockup` blueprint) give the
+  same language.
+
+### 12.2 States and UI: signal schematics
+Flat line pictograms on the Tabler grid for empty, error, offline and onboarding states and simple mechanisms
+(reading → gateway → platform → alert): one object plus one signal state, one concept per drawing, 2 px ink line,
+copper accent ≤20% and only on what the reader should look at first, wired links solid, radio links dashed, never
+glowing arcs. Use the `Illustration` component in `@aid/ui-react` where it fits. People: hands or a simple
+silhouette only when needed; no faces, characters or mascots.
 
 ---
 
@@ -557,16 +570,23 @@ composition only; final art is drawn to this spec.
 
 Every image must answer "what is happening here, and where is the AID part?" in one sentence.
 
-### 13.1 Direction (decided)
-The round-1 AI mood images and their style stand: documentary-real scenes of Indian sites, people at work in
-proper PPE, the device in context; natural light; no glowing networks. Regenerate any image whose device is not
-clearly in frame.
+### 13.1 Direction (updated 2026-11-29)
+Premium, editorial, documentary photographs, unlike ordinary stock: natural light, real texture, calm compositions
+with room for type, warm tones that sit on the paper canvas; India where it matters (roads, depots, mills, dairies,
+coasts), placeless detail elsewhere (copper wire, boards, terminals, frost). The owner judged the round-1 AI images
+not good enough for the website: AI images are for mood and composition sketches only, not shipped heroes.
+Curated set in use: AID workspace `assets/imagery/stock/aid-iot/` (with `CREDITS.md`).
 
 ### 13.2 Source order
-1. Own photos of real installs (written consent; faces and plates removed). 2. AI generation to §13.3.
-3. Paid stock with model and property releases (Adobe Stock, Getty/iStock, Shutterstock, ImagesBazaar for Indian
-people). 4. Free stock (Unsplash, Pexels, Pixabay) for textures, materials and skies only, never people at work in
-a hero. 5. Mood and reference only, never shipped: Cosmos, Savee, Are.na, Pinterest, Mobbin.
+1. **Own photography:** a short commissioned shoot of real installs (reefer at dawn, frosted cold-room door, our
+   devices fitted, a dairy chilling centre, a pharma store), with releases. The real fix for what libraries lack.
+2. **Premium libraries** with releases and distinctive looks: Stocksy, Offset, Getty Creative (India), Images
+   Bazaar (Indian people), Moment; Unsplash+ for exclusives.
+3. **Curated free photos** (Unsplash licence, Pexels licence) chosen to the bar above: no legible brands, plates or
+   signs (crop or retouch), no prominent faces without a release, one shared grade per page, credits recorded.
+4. **AI generation** (§13.3) only for sketches, moodboards and backgrounds nobody inspects.
+5. Inspiration only, never shipped: Cosmos, Savee, Are.na, Pinterest, Mobbin.
+Every photo ships as AVIF + WebP at 640/1080/1600 px (the AID workspace's `apps/website/scripts/images.py`), lazy below the fold.
 
 ### 13.3 Prompt structure
 `[shot type] of [real place, named Indian city or region] · [one action] · [the AID mechanism in frame: device,
@@ -1011,15 +1031,16 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
 - `[LEADERSHIP]` Proof: customers, numbers, certifications, locations, team size, reply-time SLA, pilot kit terms.
 - `[LEADERSHIP]` Which layers are in-house; final product names (Cortex rename); industries with real case fit.
 - `[OWNER]` Corrected logo master files (Refined construction, original colours).
-- `[OWNER]` Confirm radius scale (4/8/12) and that primary buttons are not pills.
-- `[OWNER]` Illustration language (signal schematics recommended), layout grammar, loader and polished marks: open
-  in the decision tracker.
-- `[OWNER]` 1.5 px stroke for large marketing icons (proposal); custom AID glyphs to be drawn and reviewed.
-- `[BUILD]` Write the Copper values, neutrals, gradients, section rhythm, fluid type, motion and elevation tokens into
-  the library (today they are listed here and go into `aid-pending.css`).
+- `[OWNER]` Layout grammar, loader and polished marks: open in the decision tracker.
+- `[OWNER]` Custom AID glyphs to be drawn and reviewed. `[LEADERSHIP]` STEP files for each device.
+- `[BUILD]` Move section rhythm, fluid type, story motion and elevation tokens from the website's `aid-pending.css`
+  into the library.
 - `[BUILD]` Mobbin has no IoT dashboards; capture pixels of real competitor dashboards when demos are available.
 
 ### 23.3 Changelog
+- v0.2 · 2026-11-29 · Owner approved the six v0.1 choices (corners, 2 px icons, no eyebrows, Solutions-first navigation,
+  logo colours only in the mark); harmonic gradients; isometric line drawings for hardware from CAD; premium imagery
+  sources; Copper in tokens; reference implementation in the AID workspace, `apps/website` (Home).
 - v0.1.1 · 2026-11-28 · Aligned with the 27 November work: `@aid/ui-react` as the component base, 2 px Tabler stroke,
   signal-schematic illustration, logo files from the construction script, editorial photo grammar, the "three nodes,
   one fix" story and the "Fix" loader.

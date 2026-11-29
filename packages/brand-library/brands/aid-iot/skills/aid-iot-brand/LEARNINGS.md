@@ -28,14 +28,14 @@ Process: `SKILL.md` §22.2.
 - Changes: SKILL.md §4.1, §8.4, §9.6, §15.6
 
 ### L-2026-11-28-2 · Owner to confirm the radius scale and button shape
-- Status: proposed
+- Status: approved 2026-11-29, merged in v0.2
 - Source: review of decisions
 - What happened: the owner did not answer the corner question (D3); v0.1 chose small, engineered radii.
 - Proposed rule: keep §9.6 unless the owner prefers softer media corners or pill buttons.
 - Changes: SKILL.md §9.6
 
 ### L-2026-11-28-3 · Finer icon stroke on marketing pages
-- Status: proposed
+- Status: rejected 2026-11-29 (2 px everywhere, for one consistent system)
 - Source: research 19 (icons) vs the shipped `@aid/ui-react` (Tabler at 2 px)
 - What happened: research found 2 px round outline is the Feather/Lucide/Tabler signature and proposed 1.5 px for an
   "instrument" feel; product UI already ships 2 px, and the owner wants one consistent icon system.
@@ -51,3 +51,24 @@ Process: `SKILL.md` §22.2.
   `@aid/ui-react`.
 - Proposed rule: follow what is shipped; keep differences as proposals in this log.
 - Changes: SKILL.md §5, §10, §11, §12, §15, §16
+
+### L-2026-11-29-1 · Gradients: soft harmonics of all three logo hues, not copper only
+- Status: merged in v0.2
+- Source: owner feedback on the analysis page ("too broad, too dark, not soothing"; use harmonic colours that echo
+  the brand, mixes of two or three, Stripe as reference)
+- Proposed rule: five harmonic gradients (dawn, field, horizon, signal, sheen), light 100–200 tints, up to three soft
+  fields per page, never adjacent, always resolving into canvas.
+- Changes: SKILL.md §7.1, §7.2, §7.4; tokens brand.gradient.*, palette.harmonic.*
+
+### L-2026-11-29-2 · Isometric line drawings for hardware
+- Status: merged in v0.2
+- Source: owner request (isometric exploded and contracted views, as seen in skills and video work); research 22
+- Proposed rule: CAD-generated isometric line art with exact hidden lines (build123d), one copper part, labels as live
+  text; signal schematics stay for states and UI.
+- Changes: SKILL.md §12
+
+### L-2026-11-29-3 · Imagery: premium and curated, not the round-1 AI images
+- Status: merged in v0.2
+- Source: owner feedback ("low level of images"); research 23 (22 curated free photos, premium sources)
+- Proposed rule: commissioned shoot first, premium libraries next, curated free photos to a strict bar, AI only for sketches.
+- Changes: SKILL.md §13.1, §13.2
