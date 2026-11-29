@@ -14,7 +14,7 @@ recommended "both equally, problem-picker first" is applied.)
 
 ## Product Purpose
 AID IoT designs, makes and supports connected systems (devices, firmware, software, cloud) that tell an operations
-team the minute something drifts: a cold room warming, a truck idling, a machine stopping. Success: a visitor
+team the minute something drifts: a furnace running hot, a truck idling, a machine stopping. Success: a visitor
 recognises their problem, understands how the system catches it, and tells AID the problem.
 
 ## Positioning
@@ -22,8 +22,8 @@ Problem-first partner: AID understands the problem before proposing, then builds
 every layer. Promise: "Understood first. Built to fit." Primary action: "Tell us the problem".
 
 ## Operating Context
-Indian sites, roads and weather: PUF-panel cold rooms, reefer trucks, highways with weak coverage, PEB sheds and
-factory floors with existing machines. Alerts reach people by WhatsApp and SMS; managers check dashboards on phones.
+Indian plants, roads and weather: furnace and packing lines, PEB sheds and factory floors with older machines, trucks on
+highways with weak coverage, utilities and city infrastructure. Managers check Cortex on phones.
 Buying involves a site visit, a pilot and a rollout.
 
 ## Capabilities and Constraints
@@ -36,7 +36,8 @@ Buying involves a site visit, a pilot and a rollout.
 ## Brand Commitments
 AID IoT brand library and skill are binding (`@aid/brand-library`, skill `aid-iot-brand`): Copper on warm neutrals,
 Archivo + Atkinson Hyperlegible Next, original AID mark, harmonic gradients, CAD-generated isometric line drawings,
-British English, plain language, no invented claims. Never name the parent company's other brand.
+British English, plain language, no invented claims, Make in India promoted. The sister brand is named only in one
+footer line (leadership 2.2); none of its products, visuals or claims appear.
 
 ## Evidence on Hand
 - Curated free-licence photographs: `assets/imagery/stock/aid-iot/` (credits in CREDITS.md).
