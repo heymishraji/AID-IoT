@@ -272,10 +272,10 @@ coloured or italic word.
 - **Containers:** content 80rem and wide 90rem (hero and strip), each plus the fluid page margin (16–80 px).
 - **Hero:** single column on phones; from 1024 px a 5/12 copy column beside a 7/12 stage, 64 px apart.
 - **Day strip:** six moments under the hero, 3 columns on phones and 6 from 1024 px, each a 2 px top rule.
-- **Time rail:** one vertical rail at every width, 2 px, with a faint hour tick every 48 px. On phones it sits at
-  1.1rem from the left with the time beside the node; from 1024 px it moves to 3.25rem, the time stacks over the node,
-  and moments alternate copy and visual in a 4/6 split (`flip` swaps sides). The 10:42 moment runs full width with its
-  visual below the copy.
+- **Time rail:** one vertical rail at every width, 2 px, with a faint hour tick every 48 px. Below 1024 px it sits
+  at 2rem from the left in a 4.25rem gutter and each moment's time is a pill centred on the rail; from 1024 px it
+  moves to 3.25rem, the time stacks over a ring node, and moments alternate copy and visual in a 4/6 split (`flip`
+  swaps sides). The 10:42 moment runs full width with its visual below the copy.
 - **Split sections:** "what we make" is 4/8 with a sticky heading; "how we work" is 5/6 photo and steps; the closing
   call to action is 1/1. All collapse to one column below 1024 px.
 - **Rhythm:** section padding `section-md` by default, `section-lg` for the two editorial sections; 4 px spacing
@@ -332,8 +332,8 @@ the threshold line).
 ### Cards / Containers
 - **Panel:** surface, hairline border, container radius, overlay shadow, 20 px padding; header with title (600) and a
   secondary sub-line, an optional pill at the right; footer row of icon-plus-label facts over a hairline.
-- **Stage / moment visual:** media radius, hairline border, a harmonic field background, overflow clipped; holds a
-  drawing behind and one to three panels in front.
+- **Stage / moment visual:** media radius, hairline border, a harmonic field background, overflow clipped; holds one
+  to three panels or cards, with an isometric drawing as a quiet layer where the moment is about a device.
 - **Float card:** a compact panel pinned to the lower-left of a photograph, carrying sample readings.
 - **Field card:** a large panel that overlaps the lower edge of a full-bleed photograph by 4–9rem.
 
@@ -343,8 +343,9 @@ hairline. Nav links are secondary ink at 500, 44 px tall, sunken on hover; the p
 1024 px. Below 1024 px a "Menu" button opens a full-screen sheet with 56 px rows, arrows and the primary button.
 
 ### Time rail (signature)
-A 2 px rail with hour ticks; each moment has a 14 px ring node in copper that fills when the moment is reached. A
-copper "now" marker with the current moment's time (data face, light text) travels down the rail with the scroll and
+A 2 px rail with hour ticks. From 1024 px each moment has a 14 px copper ring node that fills when the moment is
+reached; below 1024 px the node is the time itself, a canvas pill with a 1.5 px copper outline (control radius) that
+fills copper with light text when reached. A copper "now" marker with the current moment's time (data face, light text) travels down the rail with the scroll and
 is ringed in canvas so it reads over the line. Moments below the fold start slightly lowered and faded and settle in
 when reached; without script and under reduced motion every moment is complete.
 
@@ -354,7 +355,7 @@ link colour, a copper-tint reply bubble, and a success-coloured "acknowledged" l
 
 ### Isometric drawing
 CAD-generated line art: 2 px ink outline, 1 px ink interior, surface-filled faces, at most one copper part (copper
-line, copper-tint face). Used assembled as a quiet layer behind the hero stage and route, as family thumbnails, and
+line, copper-tint face). Used assembled above the route log and in the machine float card, as family thumbnails, and
 exploded at 10:42 with leader lines ending in a dot and sentence-case labels.
 
 ### Family row

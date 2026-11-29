@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T19:11:34+00:00",
+  "title": "Design System: AID IoT Website",
+  "extensions": {
+    "source": {
+      "tokens": "@aid/brand-library/dist/aid-iot/css/tokens.css",
+      "pendingTokens": "app/aid-pending.css",
+      "brandSkill": "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md",
+      "note": "Hex values in DESIGN.md front matter are resolved light-mode values; components reference --aid-* variables."
+    },
+    "colorMeta": {
+      "copper": {
+        "role": "primary",
+        "displayName": "Copper",
+        "canonical": "var(--aid-brand-color-primary-base)",
+        "tonalRamp": [
+          "#4b1a00",
+          "#6a2901",
+          "#8a3908",
+          "#a74f21",
+          "#c96a35",
+          "#fdaf8b",
+          "#ffcfb9",
+          "#feeae0"
+        ]
+      },
+      "copper-hover": {
+        "role": "primary",
+        "displayName": "Copper Hover",
+        "canonical": "var(--aid-brand-color-primary-hover)",
+        "tonalRamp": [
+          "#4b1a00",
+          "#6a2901",
+          "#8a3908",
+          "#a74f21",
+          "#c96a35",
+          "#fdaf8b",
+          "#ffcfb9",
+          "#feeae0"
+        ]
+      },
+      "copper-deep": {
+        "role": "primary",
+        "displayName": "Deep Copper",
+        "canonical": "var(--aid-brand-color-accent-base)",
+        "tonalRamp": [
+          "#4b1a00",
+          "#6a2901",
+          "#8a3908",
+          "#a74f21",
+          "#c96a35",
+          "#fdaf8b",
+          "#ffcfb9",
+          "#feeae0"
+        ]
+      },
+      "copper-tint": {
+        "role": "primary",
+        "displayName": "Copper Tint",
+        "canonical": "var(--aid-brand-color-primary-subtle)",
+        "tonalRamp": [
+          "#4b1a00",
+          "#6a2901",
+          "#8a3908",
+          "#a74f21",
+          "#c96a35",
+          "#fdaf8b",
+          "#ffcfb9",
+          "#feeae0"
+        ]
+      },
+      "on-copper": {
+        "role": "primary",
+        "displayName": "On Copper",
+        "canonical": "var(--aid-brand-color-primary-on)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "var(--aid-color-surface-canvas)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "var(--aid-color-surface-default)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Sunken",
+        "canonical": "var(--aid-color-surface-sunken)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "var(--aid-color-text-primary)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "var(--aid-color-text-secondary)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "var(--aid-color-text-muted)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "var(--aid-color-border-subtle)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "var(--aid-color-border-default)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "var(--aid-color-border-strong)",
+        "tonalRamp": [
+          "#24211d",
+          "#35322e",
+          "#4d4a46",
+          "#66635e",
+          "#83807b",
+          "#a8a49f",
+          "#d1cdc8",
+          "#f2eee9"
+        ]
+      },
+      "field-sage": {
+        "role": "secondary",
+        "displayName": "Sage Field",
+        "canonical": "var(--aid-brand-gradient-field-1)",
+        "tonalRamp": [
+          "#e3efe4",
+          "#c8e0cc"
+        ]
+      },
+      "field-sage-pale": {
+        "role": "secondary",
+        "displayName": "Pale Sage",
+        "canonical": "var(--aid-brand-gradient-field-3)",
+        "tonalRamp": [
+          "#e3efe4",
+          "#c8e0cc"
+        ]
+      },
+      "field-periwinkle": {
+        "role": "secondary",
+        "displayName": "Periwinkle Field",
+        "canonical": "var(--aid-brand-gradient-field-2)",
+        "tonalRamp": [
+          "#e3e9fa",
+          "#c9d5f4"
+        ]
+      },
+      "dawn-apricot": {
+        "role": "secondary",
+        "displayName": "Apricot Dawn",
+        "canonical": "var(--aid-brand-gradient-dawn-1)",
+        "tonalRamp": [
+          "#fce6cf",
+          "#f9d0a8"
+        ]
+      },
+      "dawn-apricot-pale": {
+        "role": "secondary",
+        "displayName": "Pale Apricot",
+        "canonical": "var(--aid-brand-gradient-horizon-2)",
+        "tonalRamp": [
+          "#fce6cf",
+          "#f9d0a8"
+        ]
+      },
+      "dawn-clay": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "var(--aid-brand-gradient-dawn-2)",
+        "tonalRamp": [
+          "#f1c3aa"
+        ]
+      },
+      "dawn-sand": {
+        "role": "secondary",
+        "displayName": "Sand",
+        "canonical": "var(--aid-brand-gradient-dawn-3)",
+        "tonalRamp": [
+          "#fbf4ea"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "var(--aid-color-feedback-danger-fg)",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#a8261b",
+          "#d12f22",
+          "#f4a39b",
+          "#fdecea"
+        ]
+      },
+      "danger-border": {
+        "role": "status",
+        "displayName": "Danger Border",
+        "canonical": "var(--aid-color-feedback-danger-border)",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#a8261b",
+          "#d12f22",
+          "#f4a39b",
+          "#fdecea"
+        ]
+      },
+      "danger-bg": {
+        "role": "status",
+        "displayName": "Danger Wash",
+        "canonical": "var(--aid-color-feedback-danger-bg)",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#a8261b",
+          "#d12f22",
+          "#f4a39b",
+          "#fdecea"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "var(--aid-color-feedback-success-fg)",
+        "tonalRamp": [
+          "#0b2a18",
+          "#16683a",
+          "#1e8a4c",
+          "#8fd0a6",
+          "#e4f4ea"
+        ]
+      },
+      "success-border": {
+        "role": "status",
+        "displayName": "Success Border",
+        "canonical": "var(--aid-color-feedback-success-border)",
+        "tonalRamp": [
+          "#0b2a18",
+          "#16683a",
+          "#1e8a4c",
+          "#8fd0a6",
+          "#e4f4ea"
+        ]
+      },
+      "success-bg": {
+        "role": "status",
+        "displayName": "Success Wash",
+        "canonical": "var(--aid-color-feedback-success-bg)",
+        "tonalRamp": [
+          "#0b2a18",
+          "#16683a",
+          "#1e8a4c",
+          "#8fd0a6",
+          "#e4f4ea"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "var(--aid-color-feedback-warning-fg)",
+        "tonalRamp": [
+          "#3a2600",
+          "#8a5a00",
+          "#b97800",
+          "#f5c76a",
+          "#fdf3dc"
+        ]
+      },
+      "warning-bg": {
+        "role": "status",
+        "displayName": "Warning Wash",
+        "canonical": "var(--aid-color-feedback-warning-bg)",
+        "tonalRamp": [
+          "#3a2600",
+          "#8a5a00",
+          "#b97800",
+          "#f5c76a",
+          "#fdf3dc"
+        ]
+      },
+      "focus-ring": {
+        "role": "status",
+        "displayName": "AID Focus Ring",
+        "canonical": "var(--aid-focus-ring-color)",
+        "tonalRamp": [
+          "#0b5fff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only (.hero-title)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (.h1)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Moment titles on the time rail and the field-card heading (.h2)."
+      },
+      "title-small": {
+        "displayName": "Title small",
+        "purpose": "Family names and work-step names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under each heading; secondary ink, max 68ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, line-height 1.6."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Panel sub-lines, captions, chips, utility bar, legal."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Every time, reading, phone number and count: Atkinson Hyperlegible Next, tabular figures, x1.045."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "var(--aid-shadow-raised)",
+        "resolved": "0 1px 2px rgb(36 33 29 / 0.06), 0 1px 1px rgb(36 33 29 / 0.04)",
+        "purpose": "A card resting on its field (route log)."
+      },
+      {
+        "name": "overlay",
+        "value": "var(--aid-shadow-overlay)",
+        "resolved": "0 12px 28px rgb(36 33 29 / 0.10), 0 2px 6px rgb(36 33 29 / 0.06)",
+        "purpose": "Every floating product surface: panels, phone, float cards, field card, report, call-to-action start card."
+      }
+    ],
+    "gradients": [
+      {
+        "name": "g-stage",
+        "recipe": "sage (14% 86%) + periwinkle (88% 12%) + apricot (72% 92%) radial fields over canvas",
+        "purpose": "Hero stage."
+      },
+      {
+        "name": "g-field",
+        "recipe": "periwinkle + sage + pale sage radial fields over canvas",
+        "purpose": "10:42 exploded-view visual."
+      },
+      {
+        "name": "g-horizon",
+        "recipe": "periwinkle top wash + clay + pale apricot radial fields over canvas",
+        "purpose": "08:30 route visual."
+      },
+      {
+        "name": "g-dawn",
+        "recipe": "apricot + clay + sand radial fields over canvas",
+        "purpose": "Closing call-to-action band."
+      },
+      {
+        "name": "mv-report",
+        "recipe": "apricot + periwinkle radial fields over canvas",
+        "purpose": "18:00 daily report visual."
+      },
+      {
+        "name": "g-signal",
+        "recipe": "apricot + sage + periwinkle as three regions",
+        "purpose": "6 px footer edge, once per page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "var(--aid-motion-duration-fast)",
+        "resolved": "120ms",
+        "purpose": "Button, link, family-row hover and arrow nudge."
+      },
+      {
+        "name": "duration-base",
+        "value": "var(--aid-motion-duration-base)",
+        "resolved": "200ms",
+        "purpose": "Rail node fill when a moment is reached."
+      },
+      {
+        "name": "easing-standard",
+        "value": "var(--aid-motion-easing-standard)",
+        "resolved": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "settle-in",
+        "value": "700ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Moment copy and visual settle from 28-44px lower and 0.25 opacity when reached. Raw value in home.css; should move to the pending story easing token."
+      },
+      {
+        "name": "explode",
+        "value": "1200ms cubic-bezier(0.16, 1, 0.3, 1), parts staggered 70ms, leaders from 300ms",
+        "purpose": "The 10:42 IIoT Bridge exploded view: parts lift along the vertical assembly axis. Raw value in home.css; should use --aid-motion-duration-story and --aid-motion-ease-story."
+      },
+      {
+        "name": "rail-now",
+        "value": "top 120ms linear, driven by scroll via requestAnimationFrame",
+        "purpose": "The copper now marker follows the reader down the time rail."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; .pre states reset to complete",
+        "purpose": "Every moment, the rail and the exploded view show complete and still."
+      },
+      {
+        "name": "active-moment",
+        "value": "scroll-driven: the last moment whose top passed mid-screen",
+        "purpose": "Sets the now marker's time and which nodes or pills are filled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "layout": {
+      "containerContent": "80rem",
+      "containerWide": "90rem",
+      "measure": "68ch",
+      "heroSplit": "5fr / 7fr from 1024px",
+      "momentSplit": "6.5rem rail / 4fr / 6fr from 1024px",
+      "railX": "2rem in a 4.25rem gutter below 1024px (time pills on the rail); 3.25rem from 1024px (ring nodes)",
+      "railTick": "every 48px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action: 'Tell us the problem'. Copper fill, 4px radius, 52px tall, arrow nudges on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Tell us the problem <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 18l6-6\"/><path d=\"M13 6l6 6\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding-inline:24px;border-radius:var(--aid-radius-control,4px);background:var(--aid-color-action-primary-bg,#a74f21);color:var(--aid-color-action-primary-fg,#fefdfc);font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);font-weight:500;text-decoration:none;border:1px solid transparent;transition:background-color 120ms cubic-bezier(0.2,0,0,1)}.ds-btn-primary svg{transition:transform 120ms cubic-bezier(0.2,0,0,1)}.ds-btn-primary:hover{background:var(--aid-color-action-primary-bg-hover,#8a3908)}.ds-btn-primary:hover svg{transform:translateX(2px)}.ds-btn-primary:focus-visible{outline:2px solid var(--aid-focus-ring-color,#0b5fff);outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary route: 'Follow a day on site'. Transparent with a strong rule border.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Follow a day on site</a>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;min-height:52px;padding-inline:24px;border-radius:var(--aid-radius-control,4px);background:transparent;color:var(--aid-color-text-primary,#24211d);border:1px solid var(--aid-color-border-strong,#83807b);font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);font-weight:500;text-decoration:none;transition:background-color 120ms cubic-bezier(0.2,0,0,1)}.ds-btn-quiet:hover{background:var(--aid-color-surface-sunken,#f2eee9)}.ds-btn-quiet:focus-visible{outline:2px solid var(--aid-focus-ring-color,#0b5fff);outline-offset:2px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Sticky header on 92% canvas with blur; secondary-ink links, sunken on hover.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-brand\">AID IoT</strong><nav><a href=\"#\">Solutions</a><a href=\"#\">Industries</a><a href=\"#\">Cortex</a><a href=\"#\">Company</a></nav><a class=\"ds-nav-cta\" href=\"#\">Tell us the problem</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;min-height:72px;padding-inline:24px;background:color-mix(in oklab,var(--aid-color-surface-canvas,#faf6f1) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--aid-color-border-subtle,#f2eee9);font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif)}.ds-nav nav{display:flex;gap:4px;margin-right:auto}.ds-nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--aid-radius-control,4px);color:var(--aid-color-text-secondary,#4d4a46);font-weight:500;font-size:0.95rem;text-decoration:none}.ds-nav nav a:hover{color:var(--aid-color-text-primary,#24211d);background:var(--aid-color-surface-sunken,#f2eee9)}.ds-nav nav a:focus-visible,.ds-nav-cta:focus-visible{outline:2px solid var(--aid-focus-ring-color,#0b5fff);outline-offset:2px}.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding-inline:24px;border-radius:var(--aid-radius-control,4px);background:var(--aid-color-action-primary-bg,#a74f21);color:var(--aid-color-action-primary-fg,#fefdfc);font-weight:500;text-decoration:none}.ds-nav-cta:hover{background:var(--aid-color-action-primary-bg-hover,#8a3908)}"
+    },
+    {
+      "name": "Problem Chip",
+      "kind": "chip",
+      "refersTo": "problem-chip",
+      "description": "Action chips in the closing call to action: pick the problem to start the contact flow.",
+      "html": "<ul class=\"ds-chips\"><li><a href=\"#\">Machines stop without warning</a></li><li><a href=\"#\">I don’t know where my vehicles are</a></li><li><a href=\"#\">Something else</a></li></ul>",
+      "css": ".ds-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ds-chips a{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border:1px solid var(--aid-color-border-strong,#83807b);border-radius:var(--aid-radius-control,4px);background:var(--aid-color-surface-default,#fefdfc);color:var(--aid-color-text-primary,#24211d);font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);font-size:0.95rem;text-decoration:none}.ds-chips a:hover{background:var(--aid-brand-color-primary-subtle,#feeae0);border-color:var(--aid-brand-color-primary-base,#a74f21)}.ds-chips a:focus-visible{outline:2px solid var(--aid-focus-ring-color,#0b5fff);outline-offset:2px}"
+    },
+    {
+      "name": "Sample Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A floating product surface with sample data: title, sub-line, status pill, data-face reading, footer facts, sample tag.",
+      "html": "<article class=\"ds-panel\"><header><div><p class=\"ds-panel-title\">Furnace 2 · Line 3</p><p class=\"ds-panel-sub\">Faridabad plant · read by IIoT Bridge</p></div><span class=\"ds-pill\">Above limit</span></header><p class=\"ds-reading\"><span class=\"ds-data ds-value\">868 °C</span> <span class=\"ds-panel-sub\">since <span class=\"ds-data\">10:42</span></span></p><footer><span>Modbus RTU</span><span>4G link</span><span class=\"ds-tag\">Sample readings</span></footer></article>",
+      "css": ".ds-panel{display:grid;gap:12px;max-width:28rem;padding:20px;background:var(--aid-color-surface-default,#fefdfc);border:1px solid var(--aid-color-border-subtle,#f2eee9);border-radius:var(--aid-radius-container,8px);box-shadow:var(--aid-shadow-overlay,0 12px 28px rgb(36 33 29 / 0.10),0 2px 6px rgb(36 33 29 / 0.06));font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);color:var(--aid-color-text-primary,#24211d)}.ds-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.ds-panel p{margin:0}.ds-panel-title{font-weight:600}.ds-panel-sub{font-size:0.875rem;color:var(--aid-color-text-secondary,#4d4a46)}.ds-pill{font-size:0.8125rem;font-weight:500;padding:2px 8px;border-radius:var(--aid-radius-indicator,2px);background:var(--aid-color-feedback-danger-bg,#fdecea);color:var(--aid-color-feedback-danger-fg,#a8261b);border:1px solid var(--aid-color-feedback-danger-border,#d12f22);white-space:nowrap}.ds-data{font-family:var(--aid-font-family-data,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-variant-numeric:tabular-nums}.ds-value{font-size:2.25rem;font-weight:600;line-height:1;color:var(--aid-color-feedback-danger-fg,#a8261b)}.ds-panel footer{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.875rem;color:var(--aid-color-text-secondary,#4d4a46);border-top:1px solid var(--aid-color-border-subtle,#f2eee9);padding-top:12px}.ds-tag{font-size:0.75rem;padding:2px 8px;border:1px dashed var(--aid-color-border-strong,#83807b);border-radius:var(--aid-radius-indicator,2px)}"
+    },
+    {
+      "name": "Time Rail",
+      "kind": "custom",
+      "refersTo": "rail-now",
+      "description": "Signature: vertical rail with hour ticks; copper ring nodes from 1024px, copper-outlined time pills below it, each filling copper when reached; a copper now marker follows the scroll.",
+      "html": "<ol class=\"ds-rail\"><li class=\"ds-rail-now\"><span>10:42</span></li><li class=\"is-reached\"><span class=\"ds-t\">08:30</span><b>Trucks leave, engines checked.</b></li><li class=\"is-reached\"><span class=\"ds-t\">10:42</span><b>A furnace runs hot, and someone knows.</b></li><li><span class=\"ds-t\">14:10</span><b>Exceptions, not noise.</b></li></ol>",
+      "css": ".ds-rail{--x:1.1rem;position:relative;list-style:none;margin:0;padding:0;display:grid;gap:40px;font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);color:var(--aid-color-text-primary,#24211d)}.ds-rail::before{content:'';position:absolute;left:var(--x);top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(to bottom,var(--aid-color-border-strong,#83807b) 0 1px,transparent 1px 48px),var(--aid-color-border-default,#e4e1dc)}.ds-rail li:not(.ds-rail-now){position:relative;display:grid;gap:4px;padding-left:calc(var(--x) * 2 + 0.75rem)}.ds-rail li:not(.ds-rail-now)::before{content:'';position:absolute;left:calc(var(--x) - 7px);top:0.2rem;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid var(--aid-brand-color-primary-base,#a74f21);background:var(--aid-color-surface-canvas,#faf6f1);transition:background-color 200ms cubic-bezier(0.2,0,0,1)}.ds-rail li.is-reached::before{background:var(--aid-brand-color-primary-base,#a74f21)}.ds-t{font-family:var(--aid-font-family-data,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-variant-numeric:tabular-nums;color:var(--aid-brand-color-accent-base,#6a2901)}.ds-rail-now{position:absolute;left:var(--x);top:55%;z-index:2;transform:translate(-50%,-50%)}.ds-rail-now span{display:inline-block;background:var(--aid-brand-color-primary-base,#a74f21);color:var(--aid-brand-color-primary-on,#fefdfc);border-radius:var(--aid-radius-control,4px);padding:2px 8px;font-size:0.875rem;font-family:var(--aid-font-family-data,'Atkinson Hyperlegible Next',system-ui,sans-serif);box-shadow:0 0 0 4px var(--aid-color-surface-canvas,#faf6f1)}"
+    },
+    {
+      "name": "Phone Alert",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Device outline with the sample alert, numbered replies, a copper-tint reply and the acknowledged line.",
+      "html": "<div class=\"ds-phone\"><i class=\"ds-notch\"></i><p class=\"ds-app\">AID Alerts</p><div class=\"ds-bubble ds-in\"><p><b>Furnace 2</b> is at <span class=\"ds-d\">868 °C</span>, above your <span class=\"ds-d\">850 °C</span> limit since <span class=\"ds-d\">10:42</span>.</p><p class=\"ds-acts\"><span>1 Acknowledge</span><span>2 Call maintenance</span></p></div><div class=\"ds-bubble ds-out\"><p>1</p></div><p class=\"ds-ok\">Sunil acknowledged · <span class=\"ds-d\">10:45</span></p></div>",
+      "css": ".ds-phone{width:15.5rem;display:grid;gap:8px;padding:20px 16px 16px;background:var(--aid-color-surface-default,#fefdfc);border:1.5px solid var(--aid-color-text-primary,#24211d);border-radius:28px;box-shadow:var(--aid-shadow-overlay,0 12px 28px rgb(36 33 29 / 0.10),0 2px 6px rgb(36 33 29 / 0.06));font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif);font-size:0.875rem;color:var(--aid-color-text-primary,#24211d)}.ds-phone p{margin:0}.ds-notch{width:64px;height:6px;border-radius:9999px;background:var(--aid-color-text-primary,#24211d);justify-self:center;margin-top:-8px}.ds-app{font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--aid-color-border-subtle,#f2eee9)}.ds-bubble{border-radius:12px;padding:8px 12px;display:grid;gap:8px;max-width:92%}.ds-in{background:var(--aid-color-surface-sunken,#f2eee9);border-top-left-radius:4px}.ds-out{background:var(--aid-brand-color-primary-subtle,#feeae0);justify-self:end;border-top-right-radius:4px}.ds-acts{display:grid;gap:2px;color:var(--aid-color-text-link,#a74f21);font-weight:500}.ds-ok{color:var(--aid-color-feedback-success-fg,#16683a);font-size:0.8125rem}.ds-d{font-family:var(--aid-font-family-data,'Atkinson Hyperlegible Next',system-ui,sans-serif);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Family Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Editorial list row for a product family: tinted thumbnail, name, job, what it includes, arrow.",
+      "html": "<ul class=\"ds-fam\"><li><a href=\"#\"><span class=\"ds-thumb\"></span><span class=\"ds-txt\"><span class=\"ds-name\">Industrial Connectivity</span><span class=\"ds-job\">Read the machines you already run, without replacing them.</span><span class=\"ds-makes\">IIoT Bridge · Ethernet Bridge · IoT Edge Lite</span></span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 18l6-6\"/><path d=\"M13 6l6 6\"/></svg></a></li></ul>",
+      "css": ".ds-fam{list-style:none;margin:0;padding:0;border-top:1px solid var(--aid-color-border-default,#e4e1dc);font-family:var(--aid-font-family-sans,Archivo,system-ui,sans-serif)}.ds-fam li{border-bottom:1px solid var(--aid-color-border-default,#e4e1dc)}.ds-fam a{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 8px;text-decoration:none;color:var(--aid-color-text-primary,#24211d);border-radius:var(--aid-radius-control,4px);transition:background-color 120ms cubic-bezier(0.2,0,0,1)}.ds-fam a:hover{background:var(--aid-color-surface-default,#fefdfc)}.ds-fam a:focus-visible{outline:2px solid var(--aid-focus-ring-color,#0b5fff);outline-offset:2px}.ds-thumb{width:6rem;aspect-ratio:4/3;border-radius:var(--aid-radius-control,4px);background:color-mix(in oklab,var(--aid-brand-gradient-field-1,#c8e0cc) 55%,var(--aid-color-surface-default,#fefdfc))}.ds-txt{display:grid;gap:2px}.ds-name{font-size:1.375rem;font-weight:600;line-height:1.25}.ds-job{color:var(--aid-color-text-secondary,#4d4a46)}.ds-makes{font-size:0.875rem;color:var(--aid-color-text-muted,#66635e)}.ds-fam svg{color:var(--aid-color-text-link,#a74f21);transition:transform 120ms cubic-bezier(0.2,0,0,1)}.ds-fam a:hover svg{transform:translateX(3px)}.ds-fam a:hover .ds-name{color:var(--aid-brand-color-primary-base,#a74f21)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One day on site",
+    "overview": "The page is a working day at one Indian operation, read from 06:00 to 18:00. Everything visual serves that reading: warm paper, ink type, a vertical time rail with hour marks, and product surfaces (a dashboard panel, a phone with an alert, a route log, a daily report) laid on soft harmonic fields so the reader sees the system at work rather than being told about it. Copper is the one signal colour: the action, the \"now\" on the time rail, and the single highlighted data series.\n\nDensity is calm and editorial at section level and dense inside product surfaces: large type and generous section rhythm outside, real-looking UI inside the panels, always labelled as sample. Depth comes from layering real objects (panel over field, phone over panel, card over photograph), tonal surfaces and hairlines, with soft warm shadows only on things that float. Illustration is generated isometric line art of the actual devices; photography is documentary, Indian, with media radius.",
+    "keyCharacteristics": [
+      "Warm paper canvas, ink text, one warm grey family.",
+      "Copper reserved for action, \"now\" and the highlighted reading.",
+      "Archivo for words, Atkinson Hyperlegible Next with tabular figures for every time, reading and number.",
+      "Layered product surfaces on soft harmonic fields that resolve into canvas.",
+      "A vertical time rail that threads the day, with a copper \"now\" mark that follows the scroll.",
+      "CAD-generated isometric line drawings in ink with one copper part.",
+      "Every demonstration labelled \"Sample\"; every unconfirmed fact a visible dashed placeholder."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Copper means \"act here\" or \"this is the moment\". It never fills a section, a card or a headline, and the hero shows one copper reading line, not a copper palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fields Behind Glass Rule",
+        "body": "Harmonic tints appear only as soft radial fields inside a bordered container with media radius (stage, moment visual, call-to-action band) or as the footer edge, always resolving into canvas. Text on them sits on a surface card, not on the tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readings Wear Atkinson Rule",
+        "body": "A number a person might act on (a time, a temperature, a voltage, a count, a phone number) is set in the data face with tabular figures, wherever it appears.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, labels, tags and buttons are sentence case; emphasis is by weight, never by a coloured or italic word.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Sideways Scroll Rule",
+        "body": "Every row restacks rather than scrolls: the strip wraps to three columns, step rows drop to one column below 640 px, exception rows move their action under the text below 480 px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Real Objects Rule",
+        "body": "Something earns a shadow only if it is a physical or UI object lying over something else (a panel over a field, a card over a photograph, a phone over a dashboard). Section blocks, family rows and step rows stay flat on hairlines.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** label every demonstration surface \"Sample\" with the dashed sample tag, and mark every unconfirmed fact with the dashed placeholder.",
+      "**Do** set every time, reading and number in the data face with tabular figures.",
+      "**Do** put harmonic fields only inside a bordered media-radius container or the footer edge, and put text on a surface card above them.",
+      "**Do** give floating product surfaces the overlay shadow and leave section-level blocks flat on hairlines.",
+      "**Do** use generated isometric drawings of real devices, ink lines with at most one copper part.",
+      "**Do** design the complete state first: moments, the exploded view and the rail must read fully with no script and under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use copper as a background, a headline colour or body text; it marks the action, \"now\" and the highlighted reading.",
+      "**Don't** put a gradient on a button, grid card, icon or headline, or make a field darker than the clay harmonic.",
+      "**Don't** add a shadow to a section, list row or flat card, and never a coloured or glowing one.",
+      "**Don't** use pill radius on buttons or action chips; both are 4 px.",
+      "**Don't** write a raw colour, size, radius or shadow in a component; add a missing value once to `aid-pending.css` as an `--aid-*` variable."
+    ]
+  }
+}

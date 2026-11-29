@@ -266,3 +266,7 @@ html { caret-color: var(--aid-brand-color-primary-base); }
   .moments { --rail-x: 2rem; }
   .moment { grid-template-columns: 4.25rem minmax(0, 1fr); }
 }
+
+/* Fix round 3: the moving mark is a dot (the node carries the time), report stacks on narrow phones */
+.rail-now span { display: block; width: 14px; height: 14px; padding: 0; border-radius: 50%; background: var(--aid-brand-color-primary-base); box-shadow: 0 0 0 4px var(--aid-color-surface-canvas), 0 0 0 6px color-mix(in oklab, var(--aid-brand-color-primary-base) 30%, transparent); }
+@media (max-width: 479px) { .report dl { grid-template-columns: 1fr; } .report dd { white-space: normal; } }

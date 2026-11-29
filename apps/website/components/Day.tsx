@@ -157,7 +157,7 @@ export function Day() {
           <p className="lead">A furnace line, a spinning hall and twelve trucks around Delhi. Small problems happen every day; here is what changes when they are caught in time.</p>
         </header>
         <ol className="moments" ref={list}>
-          <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span className="data">{MOMENTS[active].t}</span></li>
+          <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span /></li>
           {MOMENTS.map((mo, i) => (
             <li key={mo.t} data-i={i} ref={(el) => { refs.current[i] = el; }}
               className={['moment', i === 2 ? 'wide' : '', i % 2 ? 'flip' : '', pre[i] ? 'pre' : '', i <= active ? 'is-reached' : ''].join(' ')}>
