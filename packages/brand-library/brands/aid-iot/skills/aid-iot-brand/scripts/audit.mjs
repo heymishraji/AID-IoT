@@ -150,7 +150,8 @@ async function pageAudit(url) {
       res.vagueLinks = [...document.querySelectorAll('a')].filter(vis).map((a) => a.innerText.trim().toLowerCase()).filter((t) => /^(learn more|read more|click here|explore|more|get started|here)\W*$/.test(t));
       res.capsHeadings = [...document.querySelectorAll('h1,h2,h3,h4')].filter((h) => getComputedStyle(h).textTransform === 'uppercase' || (h.innerText.length > 6 && h.innerText === h.innerText.toUpperCase() && /[A-Z]/.test(h.innerText))).map((h) => h.innerText.slice(0, 40));
       res.gradientText = [...document.querySelectorAll('body *')].filter((el) => getComputedStyle(el).backgroundClip === 'text' || getComputedStyle(el).webkitBackgroundClip === 'text').length;
-      res.bodySmall = w < 640 ? [...document.querySelectorAll('p, li')].filter(vis).filter((p) => parseFloat(getComputedStyle(p).fontSize) < 16).length : 0;
+      // Product-UI mock-ups (data-aid-ui) keep UI sizes; the 16 px floor is for body text.
+      res.bodySmall = w < 640 ? [...document.querySelectorAll('p, li')].filter(vis).filter((p) => !p.closest('[data-aid-ui]') && parseFloat(getComputedStyle(p).fontSize) < 16).length : 0;
       const parse = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : null; };
       const lum = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
       const bg = (el) => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null; const c = parse(s.backgroundColor); if (c && (c[3] === undefined || c[3] > 0.95)) return c; } return [255, 255, 255]; };

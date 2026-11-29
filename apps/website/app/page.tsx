@@ -1,96 +1,87 @@
-/* Home (SKILL.md §5 Home template). Facts awaiting leadership are shown as visible placeholders (H5). */
-import { IconArrowRight, IconBrandWhatsapp, IconCircleCheck, IconPhone } from '@tabler/icons-react';
+/* Home · direction "One day at one site" (.impeccable/surfaces/app-page-tsx.md). Demonstration data is labelled
+ * "Sample"; facts awaiting leadership are visible placeholders (skill H5). */
+import { IconArrowRight, IconBrandWhatsapp, IconPhone } from '@tabler/icons-react';
 import { AidLockup } from '@aid/ui-react';
 import { SiteHeader } from '../components/SiteHeader';
-import { HowItFits } from '../components/HowItFits';
+import { HeroStage } from '../components/HeroStage';
+import { Day } from '../components/Day';
 import { Img } from '../components/Img';
+import { Drawing, type DrawingName } from '../components/Drawing';
 
 const TBC = ({ children, note = 'Placeholder: awaiting leadership confirmation' }: { children: React.ReactNode; note?: string }) => (
   <span className="tbc" title={note}>{children}</span>
 );
 
-const FAMILIES = [
-  { id: 'cold-chain', name: 'Cold Chain', job: 'Keep stock in range from cold room to delivery, and prove it.', img: 'family-cold' },
-  { id: 'fleet-mobility', name: 'Fleet & Mobility', job: 'Know where every vehicle is, and why it stopped.', img: 'family-fleet' },
-  { id: 'industrial-connectivity', name: 'Industrial Connectivity', job: 'Read the machines you already have, without replacing them.', img: 'family-factory' },
-  { id: 'connected-machines', name: 'Connected Machines', job: 'Build sensing and control into the equipment you make.', img: 'family-machines' },
-  { id: 'business-software', name: 'Business Software', job: 'Run orders, stock and invoices on the same data your devices send.', img: 'family-software' },
+const STRIP = [
+  { t: '06:00', l: 'Cold room opens' },
+  { t: '08:30', l: 'Trucks leave' },
+  { t: '10:42', l: 'Drift caught', now: true },
+  { t: '14:10', l: 'Exceptions' },
+  { t: '16:20', l: 'Line 3 stops' },
+  { t: '18:00', l: 'Day report' },
 ];
 
-const PAINS = [
-  { b: 'Food and dairy', s: 'You find out the chiller failed when the morning shift opens the door.' },
-  { b: 'Pharma distribution', s: 'An audit asks for last month’s temperatures and the logbook has gaps.' },
-  { b: 'Transport and logistics', s: 'Diesel goes missing and nobody can say on which route.' },
-  { b: 'Manufacturing', s: 'A machine stops and it takes twenty minutes to find which one.' },
+const FAMILIES: { id: string; name: string; job: string; img?: string; drawing?: DrawingName; makes: string }[] = [
+  { id: 'cold-chain', name: 'Cold Chain', job: 'Keep stock in range from cold room to delivery, and prove it.', drawing: 'sensor', makes: 'Room and probe sensors · gateway · audit reports' },
+  { id: 'fleet-mobility', name: 'Fleet & Mobility', job: 'Know where every vehicle is, and why it stopped.', drawing: 'tracker', makes: 'GPS tracker · OBD device · reefer monitoring' },
+  { id: 'industrial-connectivity', name: 'Industrial Connectivity', job: 'Read the machines you already run, without replacing them.', drawing: 'gateway', makes: 'Industrial gateway · machine dashboards' },
+  { id: 'connected-machines', name: 'Connected Machines', job: 'Build sensing and control into the equipment you make.', img: 'family-factory', makes: 'Custom electronics · firmware · your brand' },
+  { id: 'business-software', name: 'Business Software', job: 'Run orders, stock and invoices on the data your devices send.', img: 'family-software', makes: 'AID ERP · integrations' },
 ];
+
+const CHIPS = ['Stock spoils in storage or transit', 'Diesel goes missing', 'Machines stop without warning', 'I don’t know where my vehicles are', 'Something else'];
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="visually-hidden">Skip to content</a>
+      <a href="#main" className="skip">Skip to content</a>
       <SiteHeader />
       <main id="main">
-        {/* Hero: photograph leads; headline on a raised surface over its lower edge */}
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="wrap wrap--wide">
-            <div className="hero-photo">
-              <Img name="hero" alt="A quiet highway disappearing into morning fog in the hills of Meghalaya" priority />
-              <div className="reading-card" aria-label="Sample live reading">
-                <div className="row"><span>Reefer truck 14</span><span className="live">Live</span></div>
-                <div className="big data">4.2 °C</div>
-                <div className="row"><span>Route</span><b>On time</b></div>
-                <div className="row"><span>Door</span><b>Closed</b></div>
-                <div className="row"><span>Updated</span><b className="data">1 min ago</b></div>
-                <span className="sample-note">Sample reading</span>
-              </div>
-            </div>
-            <div className="hero-panel">
-              <h1 id="hero-title" className="hero-title">See the problem while you can still fix it. <span className="second">We build the system that tells you.</span></h1>
-              <p className="lead">AID IoT designs and makes sensors, gateways and software for cold chains, fleets and factories. We start by understanding your problem, then build what fits how your site works.</p>
+        <section className="hero2" aria-labelledby="hero-title">
+          <div className="wrap wrap--wide hero2-grid">
+            <div className="hero2-copy">
+              <h1 id="hero-title" className="hero-title">Catch the problem at 10:42, not at closing time.</h1>
+              <p className="lead">AID IoT builds the sensors, software and support that tell your team the minute something drifts, for cold rooms, trucks and machine lines across India.</p>
               <div className="hero-actions">
                 <a className="btn btn--primary" href="#contact">Tell us the problem <IconArrowRight size={18} stroke={2} aria-hidden /></a>
-                <a className="btn btn--quiet" href="#how-title">See how it works</a>
+                <a className="btn btn--quiet" href="#day">Follow a day on site</a>
               </div>
+              <p className="hero-note">Understood first. Built to fit.</p>
             </div>
+            <HeroStage />
+          </div>
+          <div className="wrap wrap--wide">
+            <ol className="strip" aria-label="Moments in one sample day">
+              {STRIP.map((s, i) => (
+                <li key={s.t} className={s.now ? 'is-now' : undefined}>
+                  <a href="#day"><span className="data">{s.t}</span><span>{s.l}</span></a>
+                  {i < STRIP.length - 1 && <i aria-hidden="true" />}
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* Assurance strip */}
-        <section className="section" aria-label="What you can expect">
-          <div className="wrap">
-            <ul className="assure">
-              <li><IconCircleCheck size={22} stroke={2} aria-hidden /><span><b>We see your site first</b><TBC>An engineer visits before we propose anything.</TBC></span></li>
-              <li><IconCircleCheck size={22} stroke={2} aria-hidden /><span><b>Start with a pilot</b><TBC>One site, a few devices, real readings, before you commit.</TBC></span></li>
-              <li><IconCircleCheck size={22} stroke={2} aria-hidden /><span><b>One team, every layer</b><TBC>Device, firmware, software and support from us.</TBC></span></li>
-              <li><IconCircleCheck size={22} stroke={2} aria-hidden /><span><b>A person who answers</b><TBC>Support by phone and WhatsApp, in your language.</TBC></span></li>
-            </ul>
-          </div>
-        </section>
+        <Day />
 
-        {/* Problem framing */}
-        <section className="section--lg" aria-label="Our approach">
-          <div className="wrap">
-            <p className="statement">Most connected products start with a device and look for a problem. <span>We start with yours.</span></p>
-          </div>
-        </section>
-
-        <HowItFits />
-
-        {/* Families: editorial index */}
-        <section id="solutions" className="section--lg" aria-labelledby="sol-title">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="sol-title" className="h1">Five ways we help</h2>
-              <p className="lead">Each family is a set of devices and software built on one platform, so what you add later works with what you have.</p>
-            </div>
-            <ul className="index">
+        <section id="solutions" className="section--lg makes" aria-labelledby="makes-title">
+          <div className="wrap makes-grid">
+            <header className="makes-head">
+              <h2 id="makes-title" className="h1">What we make</h2>
+              <p className="lead">Devices, software and the team behind them, on one platform. Start with one problem; what you add later works with what you have.</p>
+              <a className="link" href="#products">See all products <IconArrowRight size={18} stroke={2} aria-hidden /></a>
+            </header>
+            <ul className="families">
               {FAMILIES.map((f) => (
                 <li key={f.id}>
                   <a href={`#${f.id}`}>
-                    <Img name={f.img} alt="" thumb />
-                    <h3>{f.name}</h3>
-                    <p>{f.job}</p>
-                    <span className="go"><IconArrowRight size={20} stroke={2} aria-hidden /><span className="visually-hidden">See {f.name}</span></span>
+                    <span className="fam-visual" aria-hidden="true">{f.drawing ? <Drawing name={f.drawing} /> : <Img name={f.img!} alt="" thumb />}</span>
+                    <span className="fam-text">
+                      <span className="fam-name">{f.name}</span>
+                      <span className="fam-job">{f.job}</span>
+                      <span className="fam-makes">{f.makes}</span>
+                    </span>
+                    <IconArrowRight className="fam-go" size={22} stroke={2} aria-hidden />
                   </a>
                 </li>
               ))}
@@ -98,68 +89,52 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Places: one large beside two small */}
-        <section className="section" aria-labelledby="places-title">
+        <section className="field" aria-labelledby="field-title">
+          <div className="field-photo"><Img name="place-1" alt="Two trucks parked beside a green field with egrets in Tenkasi, Tamil Nadu" /></div>
           <div className="wrap">
-            <div className="section-head"><h2 id="places-title" className="h2">Built for Indian sites, roads and weather</h2></div>
-            <div className="photo-grid">
-              <figure><Img name="place-1" alt="Two trucks parked beside a green field with egrets in Tenkasi, Tamil Nadu" /><figcaption>On the road: trackers that keep logging through weak coverage.</figcaption></figure>
-              <figure><Img name="place-2" alt="A long, bright aisle of spinning machines in a textile mill, with a worker walking away" /><figcaption>On the floor: gateways that read the machines you already run.</figcaption></figure>
-              <figure><Img name="place-3" alt="Hands soldering a component onto a circuit board" /><figcaption>On the bench: every device starts as a board like this.</figcaption></figure>
+            <div className="field-card">
+              <h2 id="field-title" className="h2">Built for Indian roads, sites and weather.</h2>
+              <ul>
+                <li><b>Weak signal on the ghat?</b> Devices keep every reading and send them when coverage returns.</li>
+                <li><b>Nobody at a desk?</b> Alerts arrive on WhatsApp and SMS, in plain words, to the person on duty.</li>
+                <li><b>Old machines?</b> Gateways read the controllers you already have.</li>
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* Proof: honest placeholder until leadership clears stories */}
-        <section id="customers" className="section" aria-labelledby="proof-title">
-          <div className="wrap">
-            <div className="proof g-horizon">
-              <h2 id="proof-title" className="visually-hidden">What customers say</h2>
-              <p className="quote"><TBC note="Placeholder: a named customer quote, cleared for publication">“A named customer, in their words, on the problem we solved together.”</TBC></p>
-              <p className="muted"><TBC>Name, role, company, city</TBC></p>
-              <div className="chips">
-                <span className="chip"><b>↓ <TBC>[value]</TBC></b> spoilage · <TBC>period, sites</TBC></span>
-                <span className="chip"><b>↓ <TBC>[value]</TBC></b> diesel loss · <TBC>period, vehicles</TBC></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Industries */}
-        <section id="industries" className="section" aria-labelledby="ind-title">
-          <div className="wrap">
-            <div className="section-head"><h2 id="ind-title" className="h2">Problems we hear most</h2></div>
-            <ul className="pains">{PAINS.map((p) => <li key={p.b}><b>{p.b}</b><span>{p.s}</span></li>)}</ul>
-          </div>
-        </section>
-
-        {/* How we work: a real sequence, so it is numbered */}
-        <section id="company" className="section--lg" aria-labelledby="work-title">
-          <div className="wrap">
-            <div className="section-head">
+        <section id="company" className="section--lg work" aria-labelledby="work-title">
+          <div className="wrap work-grid">
+            <div className="work-photo"><Img name="place-3" alt="Hands soldering a component onto a circuit board" /></div>
+            <div>
               <h2 id="work-title" className="h1">Understood first. Built to fit.</h2>
               <p className="lead">The order we work in, whatever the problem.</p>
+              <ol className="work-steps">
+                <li><b>Understand</b><span>We listen, visit your site and agree what success looks like before proposing anything.</span></li>
+                <li><b>Pilot</b><span>A small install on one site with real readings, so you judge it on your own data. <TBC>Pilot terms to confirm.</TBC></span></li>
+                <li><b>Scale</b><span>Roll out to every site, adapt what needs adapting, and keep supporting it after go-live.</span></li>
+              </ol>
             </div>
-            <ol className="process">
-              <li><h3 className="h3">Understand</h3><p>We listen, visit and agree what success looks like before proposing anything.</p></li>
-              <li><h3 className="h3">Pilot</h3><p>A small install on one site, with real readings, so you judge it on your own data.</p></li>
-              <li><h3 className="h3">Scale</h3><p>Roll out to every site, adapt what needs adapting, and keep supporting it after go-live.</p></li>
-            </ol>
           </div>
         </section>
 
-        {/* CTA band */}
         <section id="contact" className="section" aria-labelledby="cta-title">
           <div className="wrap">
-            <div className="cta-band g-dawn">
-              <h2 id="cta-title" className="h1">Tell us the problem. We’ll tell you honestly if we can fix it.</h2>
-              <p className="lead">An engineer reads every message and replies within <TBC>[reply time]</TBC>.</p>
-              <div className="hero-actions">
-                <a className="btn btn--primary" href="#contact-flow">Tell us the problem <IconArrowRight size={18} stroke={2} aria-hidden /></a>
+            <div className="cta2 g-dawn">
+              <div className="cta2-copy">
+                <h2 id="cta-title" className="h1">Tell us about your day.</h2>
+                <p className="lead">What goes wrong, where, and how you find out today. An engineer reads every message and replies within <TBC>[reply time]</TBC>.</p>
+                <div className="contact-line">
+                  <span><IconPhone size={16} stroke={2} aria-hidden /> <TBC>[phone]</TBC></span>
+                  <span><IconBrandWhatsapp size={16} stroke={2} aria-hidden /> WhatsApp <TBC>[number]</TBC></span>
+                </div>
               </div>
-              <div className="contact-line">
-                <span><IconPhone size={16} stroke={2} aria-hidden style={{ display: 'inline', verticalAlign: '-3px' }} /> <TBC>[phone]</TBC></span>
-                <span><IconBrandWhatsapp size={16} stroke={2} aria-hidden style={{ display: 'inline', verticalAlign: '-3px' }} /> WhatsApp <TBC>[number]</TBC></span>
+              <div className="cta2-start">
+                <p className="cta2-q" id="chip-q">What’s going wrong?</p>
+                <ul className="chips2" aria-labelledby="chip-q">
+                  {CHIPS.map((c) => <li key={c}><a href={`#contact-flow?problem=${encodeURIComponent(c)}`}>{c}</a></li>)}
+                </ul>
+                <a className="btn btn--primary" href="#contact-flow">Tell us the problem <IconArrowRight size={18} stroke={2} aria-hidden /></a>
               </div>
             </div>
           </div>
@@ -169,7 +144,7 @@ export default function Home() {
       <footer className="footer">
         <div className="signal-edge g-signal" aria-hidden="true" />
         <div className="wrap footer-grid">
-          <div><AidLockup brand="aid-iot" height={26} /></div>
+          <div className="footer-brand"><AidLockup brand="aid-iot" height={26} /><p className="muted">Connected systems for cold chains, fleets and factories in India.</p></div>
           <div><h2>Solutions</h2><ul>{FAMILIES.map((f) => <li key={f.id}><a href={`#${f.id}`}>{f.name}</a></li>)}</ul></div>
           <div id="resources"><h2>Resources</h2><ul><li><a href="#datasheets">Datasheets</a></li><li><a href="#guides">Guides</a></li><li><a href="#compliance">Compliance</a></li></ul></div>
           <div id="support"><h2>Support</h2><ul><li><a href="#login">Log in</a></li><li><a href="#ticket">Raise a ticket</a></li><li><a href="#status">Device status</a></li><li><a href="#returns">Returns and repair</a></li></ul></div>
@@ -177,7 +152,7 @@ export default function Home() {
         </div>
         <div className="wrap legal">
           <span>© 2026 Inordinate Industrial Innovation Private Limited</span>
-          <span><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></span>
+          <span><a href="#privacy">Privacy</a><a href="#terms">Terms</a></span>
         </div>
       </footer>
     </>

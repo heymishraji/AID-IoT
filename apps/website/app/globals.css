@@ -87,11 +87,6 @@ img, svg { display: block; max-width: 100%; }
     radial-gradient(38% 60% at 82% 35%, var(--aid-brand-gradient-signal-3) 0%, transparent 70%),
     var(--aid-color-surface-canvas);
 }
-.g-sheen-text {
-  background: linear-gradient(90deg, var(--aid-brand-gradient-sheen-3), var(--aid-brand-gradient-sheen-2) 55%, var(--aid-brand-gradient-sheen-1));
-  background-size: var(--row-width, 100%) 100%; background-position: var(--row-offset, 0) 0;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
 
 /* ---------- Header ---------- */
 .utility { font-size: var(--aid-type-small); color: var(--aid-color-text-secondary); border-bottom: 1px solid var(--aid-color-border-subtle); }

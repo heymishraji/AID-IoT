@@ -1,3 +1,6 @@
 .next/
 out/
 *.tsbuildinfo
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/

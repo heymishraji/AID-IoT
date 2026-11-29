@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './home.css';
 
 export const metadata: Metadata = {
   title: 'AID IoT · Connected systems, understood first',

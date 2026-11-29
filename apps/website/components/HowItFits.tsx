@@ -44,8 +44,8 @@ export function HowItFits() {
     <section className="section--lg story" aria-labelledby="how-title">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="how-title" className="h1">How it fits together</h2>
-          <p className="lead">One device, one link, one decision. Here is the cold-chain version; trucks and machines follow the same three steps.</p>
+          <h2 id="how-title" className="h1">Inside the 10:42 alert.</h2>
+          <p className="lead">One sensor, one link, one person. Trucks and machine lines follow the same three steps.</p>
         </div>
         <div className="story-grid">
           <div className="story-steps">

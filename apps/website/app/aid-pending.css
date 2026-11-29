@@ -2,7 +2,7 @@
  * Defined once here as --aid-* variables; components never use raw values. Move each into the library when added. */
 :root {
   /* Fluid marketing type, 360 → 1440 px */
-  --aid-type-display-xl: clamp(2.5rem, 1.9rem + 2.7vw, 4.5rem);
+  --aid-type-display-xl: clamp(2.25rem, 1.65rem + 2.8vw, 4.5rem);
   --aid-type-display-lg: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem);
   --aid-type-heading-1: clamp(1.875rem, 1.5rem + 1.667vw, 3rem);
   --aid-type-heading-2: clamp(1.5rem, 1.208rem + 1.296vw, 2.375rem);
