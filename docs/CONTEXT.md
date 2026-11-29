@@ -1,9 +1,24 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-29 (skill v0.2, Copper in tokens, harmonic gradients, isometric drawings, first website page).
+_Last rewritten: 2026-11-29, late (Home page rebuilt with impeccable on the leadership IA; finish review: ship).
 Branch `claude/hopeful-mayer-451w4q` (contains the 27 Nov branch); not on main yet._
 
-## This session (2026-11-29): the skill builds its first page
+## This session (2026-11-29, later): Home rebuilt, IA set by leadership answers
+- Owner judged the first build a wireframe. Rebuilt with the impeccable skill (PRODUCT.md, direction contract in
+  `apps/website/.impeccable/surfaces/`, DESIGN.md + `.impeccable/design.json` derived from the build) and Mobbin research.
+- **IA v1.1** `packages/brand-library/brands/aid-iot/IA.md`: from the leadership PDF answers and the current site
+  (aid-iot.in, research 24). Families Industrial Connectivity (IIoT Bridge, lead), Fleet & Assets, Embedded
+  engineering, all on Cortex; industries logistics, manufacturing, utilities, smart cities. AidFresh, vending, visitor
+  management, ERP, store and courses leave the site. Facts to confirm are in IA.md §6.
+- **Home** ("Catch the problem at 10:42, not at closing time."): hero stage with sample furnace reading, phone alert,
+  truck card; "One day at one operation" with a time rail and moving clock (06:00 → 18:00), the IIoT Bridge exploded at
+  10:42; four family rows with CAD line drawings; field band; how we work; contact close; footer with legal name and
+  one sister-brand line. Five finish-review rounds; final disposition **ship**. Audit 0 fail at 320–1920 + reduced motion.
+- Documenter drift fixed: gradient fields cut to three, one copper fill per screen, motion timings as tokens.
+  Still open: a few raw values in `home.css` (phone radii, small font sizes), dead CSS in `globals.css`, unused
+  `HowItFits.tsx`/`iso.tsx`, and `ColdRoomChart.tsx` now draws the furnace chart (rename).
+
+## Earlier this session (2026-11-29): the skill builds its first page
 - Owner approved the six skill choices (corners 2/4/8/12, no pill buttons, no eyebrows, Solutions-first nav, logo
   colours only in the mark) and 2 px icons everywhere.
 - **Tokens:** Copper scale, warm neutrals (brand.neutral), harmonic tints (apricot, clay, sage, periwinkle, sand) and

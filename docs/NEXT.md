@@ -1,14 +1,14 @@
 # Next steps
 
-1. **Owner reviews the Home page preview** (https://claude.ai/artifact/QXQjyaDzG8pwd3oMaoT4vD): gradients, the isometric
-   Sense/Connect/Decide story, photo choices, type sizes, spacing. Corrections go into the skill's LEARNINGS.md.
-   Why: the skill learns fastest from the owner's corrections on a real page; every later template reuses these parts.
-2. **Fill the facts with leadership**: proof (named customer, numbers with periods), reply time, phone and WhatsApp,
-   pilot terms, and STEP files for each device (so drawings use real geometry).
-   Why: the page's placeholders and the illustration pipeline both wait on them.
-3. **Build the next templates with the skill: Family, Product (hardware) and the "Tell us the problem" flow.**
-   Move section rhythm, fluid type and elevation from `apps/website/app/aid-pending.css` into the library first.
-   Why: these carry most buyer journeys and the only conversion; tokens in the library keep one source of truth.
-Also: crop the Tenkasi trucks photo (small brand marks) before launch; plan a short commissioned photo shoot (reefer at
-dawn, cold-room door, our devices fitted); connect Vercel for apps/website; still open from 27 Nov: Lighthouse working
-session, logo/loader/layout-grammar approvals, map renderers, merge this branch to main, repo visibility.
+1. **Owner reviews the rebuilt Home page** (https://claude.ai/artifact/QXQjyaDzG8pwd3oMaoT4vD) on a phone and a laptop.
+   Corrections go into the skill's LEARNINGS.md.
+   Why: every later template reuses the rail, sample panels, family rows and drawings; corrections are cheapest now.
+2. **Confirm the facts in IA.md §6 with leadership**: vehicle tracker name, IIoT Bridge rename, nameable clients, GeM
+   link, pilot terms and the status-update promise, AID-Auto and the edge boards.
+   Why: the page shows these as dotted placeholders, and the Product and Customers pages cannot be written without them.
+3. **Clean up, then build the next templates: Family, Product (IIoT Bridge first) and "Tell us the problem".**
+   First move the remaining raw values into `aid-pending.css` tokens and then into the library, remove dead CSS and
+   unused components, rename ColdRoomChart.
+   Why: Family and Product carry most buyer journeys and the only conversion; clean tokens keep one source of truth.
+Also still open: connect Vercel for apps/website; logo/loader/layout-grammar approvals; merge this branch to main;
+repo visibility (public, holds defence material).

@@ -30,21 +30,21 @@
     "semantic_hash": ""
   },
   "docs/CONTEXT.md": {
-    "mtime": 1795947724.0271533,
-    "seen": 1795947729.3454292,
-    "ast_hash": "19ee087da036322058319b75efe6e2e6",
+    "mtime": 1795979974.6451206,
+    "seen": 1795979976.4619956,
+    "ast_hash": "8a2382d1503c069e7d40d7b24475ecfe",
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1795979097.6182218,
-    "seen": 1795979105.7375045,
-    "ast_hash": "ff026135f08393c1e5c9eddfa021e5b6",
+    "mtime": 1795979974.6457686,
+    "seen": 1795979976.4619975,
+    "ast_hash": "5ce858d5e4fa9896027c083c452a345e",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
-    "mtime": 1795947724.0275426,
-    "seen": 1795947729.3454318,
-    "ast_hash": "c36fabcb04ec484e7d0a534e0695a9b7",
+    "mtime": 1795979974.645352,
+    "seen": 1795979976.4619982,
+    "ast_hash": "380a5af4f875f814555d238340c58a76",
     "semantic_hash": ""
   },
   "docs/PRODUCT-FACTS.md": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1795979097.728025,
-    "seen": 1795979105.737522,
-    "ast_hash": "42a35ede96773aefd6c49b25b497808c",
+    "mtime": 1795979974.752077,
+    "seen": 1795979976.4620168,
+    "ast_hash": "8c447da409a9f12e153f403488ac8e17",
     "semantic_hash": ""
   },
   "packages/brand-library/AGENTS.md": {
@@ -1944,9 +1944,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/SiteHeader.tsx": {
-    "mtime": 1795978897.5877042,
-    "seen": 1795979105.7373347,
-    "ast_hash": "27d5b64d7da20588798c4275101273c8",
+    "mtime": 1795979681.4734612,
+    "seen": 1795979976.4617362,
+    "ast_hash": "451feb11e23a3a4b9fa694808ebdd4fc",
     "semantic_hash": ""
   },
   "apps/website/components/drawings/gateway.json": {
@@ -2262,15 +2262,15 @@
     "semantic_hash": ""
   },
   "apps/website/components/ColdRoomChart.tsx": {
-    "mtime": 1795978769.2039378,
-    "seen": 1795979105.737323,
-    "ast_hash": "91aa31e03d253d43ac9474036fb5e30c",
+    "mtime": 1795979325.8725665,
+    "seen": 1795979976.461723,
+    "ast_hash": "8e74a4b99f7642f4db901328de709aaa",
     "semantic_hash": ""
   },
   "apps/website/components/Day.tsx": {
-    "mtime": 1795978868.2388086,
-    "seen": 1795979105.7373245,
-    "ast_hash": "48c8e1db60bed383ad39a36d7acb29f9",
+    "mtime": 1795979742.289664,
+    "seen": 1795979976.461725,
+    "ast_hash": "02b6f6e52aaf0c5f1df5199e70f1f2b2",
     "semantic_hash": ""
   },
   "apps/website/components/Drawing.tsx": {
@@ -2286,9 +2286,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/HeroStage.tsx": {
-    "mtime": 1795978897.5854807,
-    "seen": 1795979105.7373285,
-    "ast_hash": "66a44e8b15ffa81fdf557392c9ffd24f",
+    "mtime": 1795979325.8721015,
+    "seen": 1795979976.4617314,
+    "ast_hash": "73142444151408b0e1dcda58d395d5d1",
     "semantic_hash": ""
   },
   "apps/website/components/drawings/board.json": {
@@ -2334,9 +2334,9 @@
     "semantic_hash": ""
   },
   "apps/website/PRODUCT.md": {
-    "mtime": 1795979097.616821,
-    "seen": 1795979105.7374806,
-    "ast_hash": "ec54f25039f6b823e18e51cfcfa4a9c8",
+    "mtime": 1795979120.0357385,
+    "seen": 1795979976.4619727,
+    "ast_hash": "27c87484a7446754da453a010f46854a",
     "semantic_hash": ""
   },
   "docs/research/24-current-site-inventory.md": {
@@ -2349,6 +2349,18 @@
     "mtime": 1795979059.3619337,
     "seen": 1795979105.7375972,
     "ast_hash": "1a5fdf614b404af4fe42153153d71cfc",
+    "semantic_hash": ""
+  },
+  "apps/website/.impeccable/design.json": {
+    "mtime": 1795979494.7724118,
+    "seen": 1795979976.4617164,
+    "ast_hash": "8ca73f83bad90b436433777d83f64ea1",
+    "semantic_hash": ""
+  },
+  "apps/website/DESIGN.md": {
+    "mtime": 1795979489.8625581,
+    "seen": 1795979976.461971,
+    "ast_hash": "3c7b9ebe2216e91df97da10068d93880",
     "semantic_hash": ""
   },
   "package-lock.json": {
