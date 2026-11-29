@@ -34,8 +34,9 @@
   /* Motion (story band and reduced-motion fade) */
   --aid-motion-duration-moderate: 320ms;
   --aid-motion-duration-story: 1200ms;
+  --aid-motion-duration-settle: 700ms;
   --aid-motion-stagger-loose: 80ms;
-  --aid-motion-ease-story: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --aid-motion-ease-story: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Elevation: warm, low shadows (light mode) */
   --aid-shadow-raised: 0 1px 2px rgb(36 33 29 / 0.06), 0 1px 1px rgb(36 33 29 / 0.04);

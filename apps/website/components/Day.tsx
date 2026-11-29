@@ -37,7 +37,7 @@ function Visual({ i, open }: { i: number; open: boolean }) {
       );
     case 1:
       return (
-        <div data-aid-ui="sample" className="mv mv-route g-horizon">
+        <div data-aid-ui="sample" className="mv mv-route">
           <div className="route-drawing" aria-hidden="true"><Drawing name="truck" /></div>
           <ol className="route" aria-label="Sample morning for truck 14">
             <li className="pass"><b>Engine check passed</b><span className="data">08:22</span><span>OBD · no fault codes · battery <span className="data">12.6 V</span></span></li>
@@ -114,6 +114,7 @@ export function Day() {
   const [pre, setPre] = useState<boolean[]>(() => MOMENTS.map(() => false)); // complete without script
   const [open, setOpen] = useState(true);
   const [now, setNow] = useState(0);
+  const [under, setUnder] = useState(-1); // the node the moving clock is passing over
   const list = useRef<HTMLOListElement | null>(null);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -142,6 +143,9 @@ export function Day() {
         let idx = 0;
         refs.current.forEach((el, k) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.5) idx = k; });
         setActive(idx);
+        // Hide that node's own time while the moving clock sits on it, so two identical times never stack.
+        const t = refs.current[idx]?.querySelector('.moment-node .data')?.getBoundingClientRect();
+        setUnder(t && Math.abs(t.top + t.height / 2 - innerHeight * 0.5) < 40 ? idx : -1);
       });
     };
     onScroll();
@@ -157,10 +161,10 @@ export function Day() {
           <p className="lead">A furnace line, a spinning hall and twelve trucks around Delhi. Small problems happen every day; here is what changes when they are caught in time.</p>
         </header>
         <ol className="moments" ref={list}>
-          <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span /></li>
+          <li className="rail-now" aria-hidden="true" style={{ top: `${now * 100}%` }}><span className="data">{MOMENTS[active].t}</span></li>
           {MOMENTS.map((mo, i) => (
             <li key={mo.t} data-i={i} ref={(el) => { refs.current[i] = el; }}
-              className={['moment', i === 2 ? 'wide' : '', i % 2 ? 'flip' : '', pre[i] ? 'pre' : '', i <= active ? 'is-reached' : ''].join(' ')}>
+              className={['moment', i === 2 ? 'wide' : '', i % 2 ? 'flip' : '', pre[i] ? 'pre' : '', i <= active ? 'is-reached' : '', i === under ? 'is-under' : ''].join(' ')}>
               <p className="moment-node"><span className="data">{mo.t}</span></p>
               <div className="moment-copy">
                 <h3 className="h2">{mo.title}</h3>

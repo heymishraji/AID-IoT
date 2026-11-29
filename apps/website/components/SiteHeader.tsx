@@ -36,7 +36,7 @@ export function SiteHeader() {
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           </nav>
-          <a className="btn btn--primary header-cta" href="#contact">Tell us the problem</a>
+          <a className="btn btn--quiet header-cta" href="#contact">Tell us the problem</a>
           <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(true)}>
             <IconMenu2 size={20} stroke={2} aria-hidden /> Menu
           </button>
