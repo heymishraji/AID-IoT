@@ -11,6 +11,9 @@ import { Faq } from '../components/home/Faq';
 import { Lead } from '../components/home/Lead';
 import { Footer } from '../components/home/Footer';
 import { Reveal } from '../components/home/Reveal';
+import { Products } from '../components/home/Products';
+import { UseCases } from '../components/home/UseCases';
+import { Story, Resources } from '../components/home/Story';
 
 /* AID IoT Home, round 4 (30 Nov 2026): the industry convention in our own style, from the owner's references.
    Order: who we are → the problem we take off your plate → solutions → how we engineer → why AID → Cortex →
@@ -25,10 +28,14 @@ export default function Home() {
         <Hero />
         <Problem />
         <Explorer />
+        <Products />
         <Stack />
         <Splits />
+        <UseCases />
         <Bento />
         <Industries />
+        <Story />
+        <Resources />
         <Cta />
         <Faq />
         <Lead />

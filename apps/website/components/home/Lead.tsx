@@ -1,26 +1,12 @@
 'use client';
 import { useState } from 'react';
 import { IconArrowRight, IconCheck } from '@tabler/icons-react';
-import bridge from '../drawings/bridge.json';
-import tracker from '../drawings/tracker.json';
-import board from '../drawings/board.json';
 import { CONTACT } from './nav';
+import { PixelGame } from './PixelGame';
 
 /* "Tell us the problem" (Zaro pattern): the lead block before the footer on every page.
    Left: the ask, with our own devices drawn as dot-matrix silhouettes (from the CAD line drawings).
    Right: a short form. No backend yet: submission shows the confirmation; wiring to email + sheet is next. */
-type D = { assembledViewBox?: number[]; viewBox: number[]; parts: { face: string }[]; assembled: { ol: string | string[] } };
-function Dots({ d, color, id, className }: { d: D; color: string; id: string; className: string }) {
-  const vb = (d.assembledViewBox ?? d.viewBox).join(' ');
-  return (
-    <svg className={className} viewBox={vb} aria-hidden focusable="false">
-      <defs><pattern id={id} width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill={color} /></pattern></defs>
-      {d.parts.map((p, i) => <path key={i} d={p.face} fill={`url(#${id})`} />)}
-      {([] as string[]).concat(d.assembled.ol).map((o, i) => <path key={`o${i}`} d={o} fill="none" stroke={color} strokeWidth="1.2" opacity=".55" />)}
-    </svg>
-  );
-}
-
 const PROBLEMS = ['Machines stop without warning', "I can't see my old machines' data", "I don't know where my vehicles are", 'I want my own product connected', 'Something else'];
 
 export function Lead() {
@@ -33,11 +19,7 @@ export function Lead() {
           <h2 id="lead-title" className="h-h2">Tell us which problem is costing you the most.</h2>
           <p className="h-lead">We look at it with you before you commit to anything. An engineer from our Delhi team replies within one working day.</p>
           <p className="lead-direct">Or call <a href={`tel:${CONTACT.tel}`} className="data">{CONTACT.phone}</a> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-          <div className="lead-art" aria-hidden>
-            <Dots d={board as unknown as D} color="var(--h-green)" id="ld-b" className="lead-dev lead-dev--board" />
-            <Dots d={bridge as unknown as D} color="var(--h-orange)" id="ld-r" className="lead-dev lead-dev--bridge" />
-            <Dots d={tracker as unknown as D} color="var(--h-blue)" id="ld-t" className="lead-dev lead-dev--tracker" />
-          </div>
+          <PixelGame />
         </div>
         <div className="lead-form-wrap">
           {sent ? (

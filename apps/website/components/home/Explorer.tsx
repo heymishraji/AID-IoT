@@ -1,5 +1,6 @@
 'use client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@aid/ui-react';
+import { Pattern } from './Pattern';
 import { IconArrowRight, IconCloudComputing, IconCpu, IconLayoutDashboard, IconRouter, IconStack2, IconTruck } from '@tabler/icons-react';
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? '';
@@ -52,6 +53,7 @@ export function Explorer() {
           </TabsList>
           {TABS.map((t) => (
             <TabsContent key={t.v} value={t.v} className="xp-stage">
+              <Pattern id={`xp-${t.v}`} tone={t.key === 'copper' ? 'ink' : (t.key as 'green' | 'orange' | 'blue')} fade="radial" size={40} className="xp-pat" />
               <div className="xp-copy">
                 <p className="xp-title"><span className={`h-key k-${t.key}`} />{t.title}</p>
                 <p>{t.line}</p>

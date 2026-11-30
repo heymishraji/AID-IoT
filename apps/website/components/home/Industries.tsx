@@ -1,6 +1,7 @@
 import { IconArrowUpRight, IconBuildingBroadcastTower, IconDroplet } from '@tabler/icons-react';
 import { Img } from '../Img';
 import { SignalLines } from './SignalLines';
+import { Pattern } from './Pattern';
 
 /* Industries on the page's one dark band (Giga pattern): a photograph, the industry, one pain line, an arrow. */
 const CARDS = [
@@ -13,6 +14,7 @@ const CARDS = [
 export function Industries() {
   return (
     <section className="ind" id="industries" aria-labelledby="ind-title">
+      <Pattern id="ind" tone="white" fade="right" size={52} className="ind-pat" />
       <div className="h-wrap h-sec">
         <div className="ind-head">
           <h2 id="ind-title" className="h-h2" data-reveal>Built for the work India runs on.</h2>

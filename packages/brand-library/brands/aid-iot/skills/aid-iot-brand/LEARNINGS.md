@@ -113,3 +113,20 @@ Process: `SKILL.md` §22.2.
   centre, icons in buttons align to optical centre). Check nested shapes, padding symmetry and spacing rhythm by eye
   at 390 and 1440 before hand-off.
 - Changes: SKILL.md §9 (shape), §21.1 (review step)
+
+### L-2026-11-30-5 · A capability grid (bento) is allowed once, where the owner chose it
+- Status: open (owner decision needed; the code audit flags H13 on Bento.tsx until then)
+- Source: owner's Mobbin references, 30 Nov 2026 (Mintlify "One platform for your entire knowledge stack" grid), used for
+  the Cortex section. §19/H13 ban "bento" because the owner rejected bento as a whole-page look on 27 Nov.
+- Proposed rule: bento as the page structure stays banned; one capability grid of 4 to 6 tiles per page is allowed
+  when each tile carries a real illustration and a plain label. The audit's H13 check is narrowed to match.
+- Changes: SKILL.md §19, H13; scripts/audit.mjs (code mode)
+
+### L-2026-11-30-6 · Brand pattern, whitespace, one interactive moment
+- Status: open (applied on the round-4 Home page)
+- Source: owner, 30 Nov 2026: one pattern used consistently and tinted per section, not everywhere; generous white
+  space so dense information breathes; each section well defined; a tiny pixel game in brand colours at the lead form.
+- Proposed rule: the AID node lattice (triangular grid from the mark's geometry) is the only pattern; at most one
+  patterned surface per viewport, always faded by a mask; section padding 5–10 rem; the lead block may carry one
+  playful element (the "Connect the three" pixel game) that never blocks the form.
+- Changes: SKILL.md §7 (pattern), §9 (rhythm), §15 (interaction)
