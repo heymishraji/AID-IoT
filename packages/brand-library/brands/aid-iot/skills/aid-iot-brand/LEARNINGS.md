@@ -103,3 +103,13 @@ Process: `SKILL.md` §22.2.
   10:42 story into the first screen; §7 chose warm cream + copper + warm greys.
 - Proposed rule: to be written after the owner picks a palette and the first-screen pattern (research 27–28).
 - Changes: SKILL.md §2.5, §5 (Home template), §7, §15 (signature moment placement)
+
+### L-2026-11-30-4 · Concentric radii and optical balance
+- Status: open (applied on the round-4 Home page; merge into §9 with the page's house style)
+- Source: owner, 30 Nov 2026: rounded buttons inside rounded cards must form concentric curves, adjusted so they look
+  optically balanced; white and negative space balanced everywhere; follow graphic design principles.
+- Proposed rule: inner radius = outer radius − gap (min 2 px); if the gap exceeds the outer radius, use the system
+  radius. Optical corrections beat arithmetic (round shapes overshoot, visual centre sits above the geometric
+  centre, icons in buttons align to optical centre). Check nested shapes, padding symmetry and spacing rhythm by eye
+  at 390 and 1440 before hand-off.
+- Changes: SKILL.md §9 (shape), §21.1 (review step)

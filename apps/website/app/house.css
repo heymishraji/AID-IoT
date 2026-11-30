@@ -47,7 +47,9 @@
   --h-sec-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
   --h-head-gap: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
 
-  /* Shape and depth */
+  /* Shape and depth. Concentric rule (owner, 30 Nov): a rounded shape nested in another takes
+     inner radius = outer radius − the gap between them (never below 2 px); when the gap is larger than the
+     outer radius, use the system radius for the inner shape. Optical balance over arithmetic: check by eye. */
   --h-r-control: var(--aid-radius-control, 4px);
   --h-r-card: 8px;
   --h-r-media: 12px;
