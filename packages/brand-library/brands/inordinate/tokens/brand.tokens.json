@@ -68,6 +68,15 @@
         "6": {
           "$value": "{palette.placeholder-ink.800}"
         }
+      },
+      "link": {
+        "base": {
+          "$value": "{palette.placeholder-ink.700}",
+          "$description": "Links on light surfaces (same as primary for this brand)."
+        },
+        "hover": {
+          "$value": "{palette.placeholder-ink.800}"
+        }
       }
     },
     "font": {

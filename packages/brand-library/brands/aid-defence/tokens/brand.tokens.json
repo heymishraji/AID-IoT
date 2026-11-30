@@ -68,6 +68,15 @@
         "6": {
           "$value": "{palette.glacier.200}"
         }
+      },
+      "link": {
+        "base": {
+          "$value": "{palette.glacier.700}",
+          "$description": "Links on light surfaces (same as primary for this brand)."
+        },
+        "hover": {
+          "$value": "{palette.glacier.800}"
+        }
       }
     },
     "font": {

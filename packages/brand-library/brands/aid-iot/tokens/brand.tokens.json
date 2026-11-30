@@ -4,68 +4,77 @@
     "color": {
       "primary": {
         "base": {
-          "$value": "{palette.copper.700}",
-          "$description": "Copper 700: actions and links on light surfaces (5.2:1 on canvas)."
+          "$value": "{palette.signal.500}",
+          "$description": "Signal orange: the one action colour (buttons). Ink text on it, 8.7:1. Never text on white."
         },
         "hover": {
-          "$value": "{palette.copper.800}"
+          "$value": "{palette.signal.600}"
         },
         "subtle": {
-          "$value": "{palette.copper.100}",
-          "$description": "Tinted copper surface (selected rows, active layer)."
+          "$value": "{palette.signal.100}",
+          "$description": "Tinted orange surface (selected rows, active tab)."
         },
         "on": {
-          "$value": "{palette.warm.0}",
-          "$description": "Text/icon on primary.base."
+          "$value": "{palette.ink.950}",
+          "$description": "Text/icon on primary.base: ink, never white."
         }
       },
       "primary-dark": {
         "base": {
-          "$value": "{palette.copper.300}"
+          "$value": "{palette.signal.400}"
         },
         "hover": {
-          "$value": "{palette.copper.200}"
+          "$value": "{palette.signal.300}"
         },
         "subtle": {
-          "$value": "{palette.copper.950}"
+          "$value": "{palette.signal.950}"
         },
         "on": {
-          "$value": "{palette.warm.1000}"
+          "$value": "{palette.ink.1000}"
         }
       },
       "accent": {
         "base": {
-          "$value": "{palette.copper.900}",
-          "$description": "Deep copper: short emphasis, chapter numerals, illustration. Never status."
+          "$value": "{palette.ink.950}",
+          "$description": "Near-black: the one dark band per page, emphasis fills. Never status."
         },
         "on": {
-          "$value": "{palette.warm.0}"
+          "$value": "{palette.ink.0}"
         },
         "dark": {
-          "$value": "{palette.copper.200}"
+          "$value": "{palette.signal.400}"
         },
         "on-dark": {
-          "$value": "{palette.warm.1000}"
+          "$value": "{palette.ink.1000}"
         }
       },
       "data-viz": {
         "1": {
-          "$value": "{palette.copper.600}"
+          "$value": "{palette.signal.500}"
         },
         "2": {
-          "$value": "{palette.warm.500}"
+          "$value": "{palette.ink.600}"
         },
         "3": {
-          "$value": "{palette.copper.300}"
+          "$value": "{palette.signal.300}"
         },
         "4": {
-          "$value": "{palette.copper.900}"
+          "$value": "{palette.ink.900}"
         },
         "5": {
-          "$value": "{palette.warm.300}"
+          "$value": "{palette.ink.300}"
         },
         "6": {
-          "$value": "{palette.copper.200}"
+          "$value": "{palette.signal.700}"
+        }
+      },
+      "link": {
+        "base": {
+          "$value": "{palette.signal.800}",
+          "$description": "Deep orange for links and orange words on light surfaces (7:1 on white)."
+        },
+        "hover": {
+          "$value": "{palette.signal.900}"
         }
       }
     },
@@ -77,62 +86,62 @@
       }
     },
     "neutral": {
-      "$description": "Brand neutral scale: warm greys for every light and dark surface, border and text role. Night mode ignores it.",
+      "$description": "Brand neutral scale: neutral greys (ink) for every light and dark surface, border and text role. Night mode ignores it.",
       "0": {
         "$type": "color",
-        "$value": "{palette.warm.0}"
+        "$value": "{palette.ink.0}"
       },
       "50": {
         "$type": "color",
-        "$value": "{palette.warm.50}"
+        "$value": "{palette.ink.50}"
       },
       "100": {
         "$type": "color",
-        "$value": "{palette.warm.100}"
+        "$value": "{palette.ink.100}"
       },
       "200": {
         "$type": "color",
-        "$value": "{palette.warm.200}"
+        "$value": "{palette.ink.200}"
       },
       "300": {
         "$type": "color",
-        "$value": "{palette.warm.300}"
+        "$value": "{palette.ink.300}"
       },
       "400": {
         "$type": "color",
-        "$value": "{palette.warm.400}"
+        "$value": "{palette.ink.400}"
       },
       "500": {
         "$type": "color",
-        "$value": "{palette.warm.500}"
+        "$value": "{palette.ink.500}"
       },
       "600": {
         "$type": "color",
-        "$value": "{palette.warm.600}"
+        "$value": "{palette.ink.600}"
       },
       "700": {
         "$type": "color",
-        "$value": "{palette.warm.700}"
+        "$value": "{palette.ink.700}"
       },
       "800": {
         "$type": "color",
-        "$value": "{palette.warm.800}"
+        "$value": "{palette.ink.800}"
       },
       "900": {
         "$type": "color",
-        "$value": "{palette.warm.900}"
+        "$value": "{palette.ink.900}"
       },
       "950": {
         "$type": "color",
-        "$value": "{palette.warm.950}"
+        "$value": "{palette.ink.950}"
       },
       "1000": {
         "$type": "color",
-        "$value": "{palette.warm.1000}"
+        "$value": "{palette.ink.1000}"
       }
     },
     "gradient": {
-      "$description": "Gradient stops (brand expression, light mode). Compose with the recipes in skills/aid-iot-brand/SKILL.md \u00a77.4. Every gradient resolves into canvas; text sits only on its calm end.",
+      "$description": "Gradient stops (brand expression, light mode). Compose with the recipes in skills/aid-iot-brand/SKILL.md §7.4. Every gradient resolves into canvas; text sits only on its calm end.",
       "dawn": {
         "1": {
           "$type": "color",

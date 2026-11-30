@@ -15,7 +15,7 @@
         "$value": "{brand.neutral.0}"
       },
       "link": {
-        "$value": "{brand.color.primary.base}"
+        "$value": "{brand.color.link.base}"
       },
       "on-action": {
         "$value": "{brand.color.primary.on}"
@@ -29,7 +29,7 @@
         "$description": "Disabled control label or value. Exempt from contrast rules; keep it legible."
       },
       "link-hover": {
-        "$value": "{brand.color.primary.hover}",
+        "$value": "{brand.color.link.hover}",
         "$description": "Link on hover and focus."
       }
     },
@@ -76,7 +76,7 @@
         "$description": "Disabled control boundary."
       },
       "selected": {
-        "$value": "{brand.color.primary.base}",
+        "$value": "{brand.color.link.base}",
         "$description": "Indicator line for the selected tab or nav item (≥3:1)."
       }
     },

@@ -68,6 +68,15 @@
         "6": {
           "$value": "{palette.fixture-lime.900}"
         }
+      },
+      "link": {
+        "base": {
+          "$value": "{palette.fixture-magenta.700}",
+          "$description": "Links on light surfaces (same as primary for this brand)."
+        },
+        "hover": {
+          "$value": "{palette.fixture-magenta.800}"
+        }
       }
     },
     "font": {
