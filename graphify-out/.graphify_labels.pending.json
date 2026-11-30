@@ -196,7 +196,15 @@
   "200": "message.tsx",
   "201": "Stack.tsx",
   "202": "sonner.tsx",
-  "203": "collapsible.tsx",
-  "204": "resizable.tsx",
-  "205": "scripts"
+  "203": "devDependencies",
+  "204": "input-otp.tsx",
+  "205": "scripts",
+  "206": "MapView.tsx",
+  "207": "dropdown-menu.tsx",
+  "208": "Lighthouse dashboard · UX audit (current staging build, v3.1.0)",
+  "209": "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)",
+  "210": "devDependencies",
+  "211": "Home page: content status and stand-ins",
+  "212": "react",
+  "213": "scripts"
 }
