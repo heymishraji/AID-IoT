@@ -12,5 +12,7 @@ read user-level skills). Each stays under its own licence. `graphify` is the pro
 | frontend-design | Anthropic | Apache-2.0 (in its folder) |
 | design-taste-frontend, redesign-existing-projects | Leonxlnx | MIT (in its folders) |
 | ponytail, ponytail-* | DietrichGebert | MIT (in their folders) |
+| frontend-design-deslop (added 2026-11-30, v1.2.2) | github.com/samber/cc-skills | MIT (here) |
+| apple-design (added 2026-11-30; the repo now carries an MIT licence) | github.com/dickwu/apple-design-skill | MIT (here) |
 
-Left out: `apple-design` (no licence found) and `brag` (origin unknown).
+Left out: `brag` (origin unknown).

@@ -3,7 +3,7 @@ name: aid-iot-brand
 description: The single source of truth for the AID IoT brand. Use it to PLAN, BUILD or REVIEW anything AID IoT - the brand website (architecture, pages, sections, copy), product UI and dashboards, components, motion, 3D, imagery, illustration, icons - in any stack (default Next.js + shadcn/ui + Tailwind). Use whenever a task mentions AID IoT, its products (GPS tracker, OBD, vehicle systems, AID Fresh cold chain, IIoT Bridge, connected machines, AID ERP) or asks for on-brand IoT work, a page plan, a brand review or a design-system decision.
 license: Proprietary. Internal use only.
 metadata:
-  status: "v0.2 - owner decisions of 2026-11-28/29; Copper, neutrals and gradients are in tokens/"
+  status: "v0.3 - finish gate added 2026-11-30; colour rules under review (L-2026-11-30-1)"
   library-version: "0.0.1"
   owner: "AID IoT product/design lead (approves every change; owns versioning)"
 ---
@@ -64,6 +64,7 @@ Default when unclear: PLAN first, then BUILD, then REVIEW your own output before
 4. Plan (§6) before drawing or coding anything bigger than one component.
 5. Build with tokens only (§1 H1), mobile first (§18).
 6. Run the automated checks (§22) and self-review (§21). Fix every hard-rule failure before hand-off.
+   Then run the **finish gate** (§21.4): deslop, impeccable, Apple design. A result is not done until it passes.
 7. End the hand-off with "Next steps" and why each is next.
 
 ### 0.3 Multi-agent recipe (large pages or a whole site)
@@ -983,6 +984,20 @@ source is one implementation, not the spec.
 Pass for hand-off: all hard rules pass, no taste score below 3, average ≥3.8. Home and flagship product pages
 target average ≥4.3.
 
+### 21.4 Finish gate: deslop, impeccable, Apple design (owner, 2026-11-30: "every time we complete a result")
+Every finished result (a page, a section, a component, a visual, a deck) passes three companion skills **in this
+order**, after §22 and §21.1–21.3, before it is shown to the owner. Each runs as its own pass, preferably by a
+separate reviewer agent on Opus, against real screenshots at 390 and 1440 px (plus the motion frames).
+| Pass | Skill (in `.claude/skills/`) | What it checks | Blocks hand-off when |
+|---|---|---|---|
+| 1 Deslop | `frontend-design-deslop` (`references/slop-checklist.md`, `divergence.md`) | The AI-default look: reflex cream/beige, centred-column reflex, hero + three cards, icon tiles, decorative glows, gradient text, timid evenly spread colour, a structure that matches the category default | Any checklist tell is present, or the result has no named signature move |
+| 2 impeccable | `impeccable` (critique / audit / polish; finish reviewer for builds) | Craft floor, hierarchy, first viewport, detector, the direction contract | Disposition is not "ship" |
+| 3 Apple design | `apple-design` (always-load set + `branding.md`, `design-principles.md`, `motion.md`) | Clarity, deference, depth, consistency, accessibility, motion with purpose | Any severity-high finding |
+Rules: the AID brand skill outranks the companions where they disagree (e.g. deslop's discovery questions are
+answered by §2 and PRODUCT.md, never put to the CEO; Apple's platform conventions translate to the web, they are
+not copied). Record each pass's verdict in the §21.3 report under "Finish gate". Fix, recapture, re-run the pass
+that failed. Findings the brand skill does not cover become proposed learnings (§22.2).
+
 ### 21.3 Report format
 ```
 REVIEW · <page or component> · <date> · skill v<version>
@@ -990,6 +1005,7 @@ Hard rules: H1 pass · H2 FAIL (secondary text on sunken band 4.1:1, /products/a
 Taste: T1 4 (two-tone headline names the spoilage problem) · T2 3 (proof and industries compete in one viewport) · …  avg 3.7
 Heuristics (severity ≥2 only): H4 consistency 3 ("Talk to sales" opens pricing) · …
 Fixes (ranked): 1 … 2 … 3 …
+Finish gate: deslop pass · impeccable ship · Apple design pass (no high findings)
 Proposed learnings: L-<date>-1 …
 Next steps: …
 ```
@@ -1044,6 +1060,9 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
 - `[BUILD]` Mobbin has no IoT dashboards; capture pixels of real competitor dashboards when demos are available.
 
 ### 23.3 Changelog
+- v0.3 · 2026-11-30 · Finish gate (§21.4): every result passes frontend-design-deslop, impeccable and apple-design
+  before hand-off. Colour and gradient rules (§7) under review after the owner judged the Home page pale
+  (LEARNINGS L-2026-11-30-1).
 - v0.2 · 2026-11-29 · Owner approved the six v0.1 choices (corners, 2 px icons, no eyebrows, Solutions-first navigation,
   logo colours only in the mark); harmonic gradients; isometric line drawings for hardware from CAD; premium imagery
   sources; Copper in tokens; reference implementation in the AID workspace, `apps/website` (Home).

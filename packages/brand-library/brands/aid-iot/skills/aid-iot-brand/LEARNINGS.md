@@ -72,3 +72,21 @@ Process: `SKILL.md` §22.2.
 - Source: owner feedback ("low level of images"); research 23 (22 curated free photos, premium sources)
 - Proposed rule: commissioned shoot first, premium libraries next, curated free photos to a strict bar, AI only for sketches.
 - Changes: SKILL.md §13.1, §13.2
+
+### L-2026-11-30-1 · The Home page reads pale with no personality: colour, hero, navigation, motion
+- Status: open (proposals shown to the owner on the direction board before any build)
+- Source: owner feedback on the shipped Home page, 30 Nov 2026: "a pale page with no personality"; the first screen
+  is "a bunch of information with no clear agenda"; "Catch the problem at 10:42, not at closing time" is not a website
+  header; the top navigation does not look good; gradients are "a slab behind images, randomly"; wants more colour as
+  single and multicolour mesh gradients taken from the logo and the brand colours, not copper alone; wants Three.js or
+  equivalent advanced techniques; the competitor, dashboard and landing-page research is not visible in the result.
+- Cause in this file: §7.3.1 (copper ≤10%), §7.4.2 (100–200 tints only, "if it reads as colourful it is too strong"),
+  §7.4.1 ("most sections stay flat paper"), §7.1 (logo hues never outside the mark), T4 ("warm neutrals only"). Together
+  they guarantee a pale page; the deslop skill also lists reflex cream/beige backgrounds as an AI tell.
+- Proposed rule: see the direction board; to be merged once the owner picks a direction.
+- Changes: SKILL.md §2 (brand statement), §4.3 (navigation), §7, §14–§15 (WebGL budget), §21.2 T4
+
+### L-2026-11-30-2 · Finish gate on every result
+- Status: merged in v0.3
+- Source: owner instruction, 30 Nov 2026: deslop every result, then check with impeccable and the Apple design skill.
+- Rule: SKILL.md §21.4.
