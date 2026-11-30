@@ -163,4 +163,4 @@ area plus a small optical factor (heavy or dense marks down, fine type up). Use 
 Trace with `scripts/trace-logo.py` (smoothing, despeckle, crop); when the source is too poor to trace cleanly, rebuild the
 mark from font outlines and simple curves and flag it for confirmation. The reel drifts slowly, pauses on hover and
 focus, fades at the edges, and becomes a still wrapping row under reduced motion. Never show a sibling brand's logo
-(Ministry of Defence belongs to AID Defence).
+(the Ministry of Defence logo belongs to the sibling brand).
