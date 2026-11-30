@@ -90,3 +90,16 @@ Process: `SKILL.md` §22.2.
 - Status: merged in v0.3
 - Source: owner instruction, 30 Nov 2026: deslop every result, then check with impeccable and the Apple design skill.
 - Rule: SKILL.md §21.4.
+
+### L-2026-11-30-3 · Follow the industry's home-page convention; no data in the first screen; a more premium palette
+- Status: open (research and palette options shown to the owner before any build)
+- Source: owner, 30 Nov 2026, after the round-3 direction board: numbers, live data and readings are not wanted when
+  someone lands; visitors want to know what AID has and offers, in one simple, clean, clear visual. "Look at Samsung
+  IoT and other brands; nobody showcases like that. Don't reinvent; follow what the industry follows, in our own style,
+  better." The background and overall look feel dull, possibly because of the palette: research premium palettes
+  (competitors, indirect competitors, landing pages, and brands with multicolour logos and how their sites use them),
+  show the options, then decide.
+- Cause in this file: §5 home template and §2.5 ("prove by demonstration") pushed sample readings, dashboards and the
+  10:42 story into the first screen; §7 chose warm cream + copper + warm greys.
+- Proposed rule: to be written after the owner picks a palette and the first-screen pattern (research 27–28).
+- Changes: SKILL.md §2.5, §5 (Home template), §7, §15 (signature moment placement)
