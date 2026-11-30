@@ -3,11 +3,12 @@
  * links), so the texture of a page is the logo, quietly repeated. One pattern everywhere; each section tints it and
  * fades it with a mask so it supports the content instead of filling it. At most one patterned surface per viewport.
  */
-type Props = { id: string; tone?: 'ink' | 'orange' | 'green' | 'blue' | 'white'; fade?: 'radial' | 'right' | 'bottom' | 'none'; size?: number; className?: string; flow?: boolean };
+type Props = { id: string; tone?: 'ink' | 'brand' | 'orange' | 'green' | 'blue' | 'white'; fade?: 'radial' | 'right' | 'bottom' | 'none'; size?: number; className?: string; flow?: boolean };
 
 const TONE: Record<NonNullable<Props['tone']>, string> = {
-  ink: 'var(--aid-palette-ink-950)', orange: 'var(--aid-color-mark-orange-500)', green: 'var(--aid-color-mark-green-500)',
-  blue: 'var(--aid-color-mark-blue-500)', white: 'var(--aid-palette-ink-0)',
+  // ink and brand follow the active brand (data-brand): text colour and the brand's primary colour.
+  ink: 'var(--aid-color-text-primary)', brand: 'var(--aid-brand-color-primary-base)', orange: 'var(--aid-color-mark-orange-500)', green: 'var(--aid-color-mark-green-500)',
+  blue: 'var(--aid-color-mark-blue-500)', white: 'var(--aid-color-surface-default)',
 };
 
 export function Pattern({ id, tone = 'ink', fade = 'radial', size = 44, className, flow = false }: Props) {

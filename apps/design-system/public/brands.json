@@ -1,0 +1,167 @@
+{
+  "name": "AID design system",
+  "summary": "Two brands on one engine. AID Defence is a version of AID IoT: shared engine, components, layout and web playbook; only the nuances differ.",
+  "howToBuild": [
+    "Read packages/brand-library/core/web/WEB-PLAYBOOK.md (shared, brand-neutral).",
+    "Read the brand skill: packages/brand-library/brands/<brand>/skills/<brand>-brand/SKILL.md (values and overrides only).",
+    "Set data-brand=\"aid-iot\" or \"aid-defence\" on <html>; tokens and components follow.",
+    "Shaders: presetsFor(brand) from '@aid/ui-react/web', roles cta, darkBand, stage, tile."
+  ],
+  "brands": {
+    "aid-iot": {
+      "name": "AID IoT"
+    },
+    "aid-defence": {
+      "name": "AID Defence",
+      "spelling": "Always \"Defence\", never \"Defense\""
+    }
+  },
+  "shared": [
+    "One engine: tokens (@aid/brand-library), components (@aid/ui-react, 59 shadcn + AID patterns), web layer (@aid/ui-react/web).",
+    "Type: Archivo (text) and Atkinson Hyperlegible Next (data). Icons: Tabler, 2 px, by meaning.",
+    "The AID mark construction (one script), in the founders' original colours, never redrawn or recoloured.",
+    "Light mode only for web and documents. British English.",
+    "Web playbook (core/web/WEB-PLAYBOOK.md): order of work, page frame, blocks, white page, concentric radii (12/8/4), space, photo finish, shader rules, pattern, motion, accessibility, finish gate.",
+    "No internal notes on a page; stand-ins live in docs/plans/<page>-content-notes.md.",
+    "WCAG 2.2 AA, 44 px targets, 16 px phone text, visible 2 px focus, every width 360 to 1920 px, reduced motion designed.",
+    "Products are real photographs or CAD renders, never AI-generated."
+  ],
+  "nuances": [
+    {
+      "slot": "Positioning",
+      "aid-iot": "IoT embedded design and development (engineering) company: ready solutions plus engineering services",
+      "aid-defence": "Established challenger that takes on hard defence requirements, clearly and discreetly",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Audience",
+      "aid-iot": "Plant, operations and fleet heads; product companies",
+      "aid-defence": "Senior non-technical officers first; evaluators, users, procurement",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Mark",
+      "aid-iot": "Round link ends",
+      "aid-defence": "Cut (Facet) link ends",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Palette",
+      "aid-iot": "White, ink #141414, Signal Orange #FF9A04; green and blue as family keys",
+      "aid-defence": "Graphite neutrals; Glacier as the one brand colour",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Action colour",
+      "aid-iot": "Signal Orange with ink text",
+      "aid-defence": "Glacier 700 with white text",
+      "status": "DECIDED / NEW"
+    },
+    {
+      "slot": "Primary CTA",
+      "aid-iot": "\"Tell us the problem\"",
+      "aid-defence": "\"Request a private briefing\"",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Voice",
+      "aid-iot": "A capable engineer who listens first, then explains the fix in plain words",
+      "aid-defence": "A senior engineer briefing a senior officer: calm, exact, brief",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Disclosure",
+      "aid-iot": "Publishes specs, products, case studies",
+      "aid-defence": "Website is tier 1 only: problem, approach, names and one-line roles; never figures, specs, units, locations, real kit",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Hero proof strip",
+      "aid-iot": "Facts (On GeM, protocols, reply time) and the collaborator reel",
+      "aid-defence": "Cleared company facts only; no logos unless cleared",
+      "status": "NEW"
+    },
+    {
+      "slot": "Partner logos",
+      "aid-iot": "Collaborator reel (six logos, one tint)",
+      "aid-defence": "Not shown unless leadership clears named partners",
+      "status": "NEW"
+    },
+    {
+      "slot": "Imagery",
+      "aid-iot": "Own and licensed photos; AI images only for scenes, never products; .aid-photo finish",
+      "aid-defence": "AI renders of situations only, never real kit or sites; .aid-photo--muted; captioned \"Illustration, not a real location\"",
+      "status": "DECIDED / NEW"
+    },
+    {
+      "slot": "Products on the page",
+      "aid-iot": "Name, role, key spec",
+      "aid-defence": "Name and one-line role; \"Request a briefing\" instead of specs",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Shader: CTA band",
+      "aid-iot": "signalMesh (Signal Orange family), ink text, ink button",
+      "aid-defence": "glacierMesh (glacier family), graphite text, glacier button",
+      "status": "NEW"
+    },
+    {
+      "slot": "Shader: dark band",
+      "aid-iot": "blackMetal on ink 1000, opacity .42, scrim",
+      "aid-defence": "graphiteMetal on graphite 1000, glacier tint, opacity .42, scrim",
+      "status": "NEW"
+    },
+    {
+      "slot": "Shader: stage and tile",
+      "aid-iot": "stageWaves(family), tileMesh in orange/blue",
+      "aid-defence": "glacier stage waves, pale glacier tile mesh",
+      "status": "NEW"
+    },
+    {
+      "slot": "Pattern",
+      "aid-iot": "Node lattice in family colours; flow once per page",
+      "aid-defence": "Node lattice in glacier or graphite; no flow",
+      "status": "NEW"
+    },
+    {
+      "slot": "Signature motion",
+      "aid-iot": "Scroll-built isometric stack; beams on diagrams",
+      "aid-defence": "\"One route, held\" (Plan, Track, Hold), once per page",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Playful element",
+      "aid-iot": "Pixel game at the lead form",
+      "aid-defence": "None",
+      "status": "NEW"
+    },
+    {
+      "slot": "Lead block",
+      "aid-iot": "\"Tell us the problem\" form with chips + pixel game",
+      "aid-defence": "Briefing request: name, organisation, role, official email, problem area; requests are verified",
+      "status": "NEW"
+    },
+    {
+      "slot": "Layout grammar",
+      "aid-iot": "Shared layout",
+      "aid-defence": "Shared layout (the earlier \"ledger\" idea is not used on web pages)",
+      "status": "NEW"
+    },
+    {
+      "slot": "Product UI",
+      "aid-iot": "Cortex",
+      "aid-defence": "Lighthouse: compact, exceptions first, protected status/symbology/classification colours, the convoy line",
+      "status": "DECIDED"
+    },
+    {
+      "slot": "Skill",
+      "aid-iot": "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md",
+      "aid-defence": "packages/brand-library/brands/aid-defence/skills/aid-defence-brand/SKILL.md",
+      "status": "DECIDED"
+    }
+  ],
+  "statusKey": {
+    "DECIDED": "in the decision log",
+    "NEW": "defined 2026-11-30 from decided material, awaiting owner approval"
+  }
+}

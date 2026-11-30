@@ -9,12 +9,13 @@ import { Components } from './pages/Components';
 import { Patterns } from './pages/Patterns';
 import { HomeBlocks, PartnerLogos, PatternPage, PhotoFinish, Shaders, WebPrinciples } from './pages/Web';
 import { ComponentDoc } from './pages/ComponentDoc';
+import { Brands } from './pages/Brands';
 import { GROUP_ORDER, REGISTRY } from './doc/registry';
 
 export const BrandContext = { current: 'aid-iot' as AidBrand };
 
 const NAV: { group: string; pages: { id: string; label: string; C: ComponentType<{ brand: AidBrand }> }[] }[] = [
-  { group: 'Get started', pages: [{ id: 'overview', label: 'Overview', C: Overview }, { id: 'using', label: 'Using the system', C: Using }] },
+  { group: 'Get started', pages: [{ id: 'overview', label: 'Overview', C: Overview }, { id: 'using', label: 'Using the system', C: Using }, { id: 'brands', label: 'Two brands, one system', C: Brands }] },
   { group: 'Brand', pages: [{ id: 'logo', label: 'Logo', C: Logo }, { id: 'loader', label: 'Loader', C: Loader }, { id: 'colour', label: 'Colour', C: Colour }, { id: 'typography', label: 'Typography', C: Typography }, { id: 'iconography', label: 'Iconography', C: Iconography }, { id: 'illustration', label: 'Illustration', C: IllustrationPage }] },
   { group: 'Foundations', pages: [{ id: 'layout', label: 'Layout and spacing', C: Layout }, { id: 'accessibility', label: 'Accessibility', C: Accessibility }] },
   { group: 'Website', pages: [{ id: 'web', label: 'Web principles', C: WebPrinciples }, { id: 'blocks', label: 'Home page blocks', C: HomeBlocks }, { id: 'shaders', label: 'Shaders', C: Shaders }, { id: 'photo-finish', label: 'Photo finish', C: PhotoFinish }, { id: 'pattern', label: 'Brand pattern', C: PatternPage }, { id: 'partner-logos', label: 'Partner logos', C: PartnerLogos }] },

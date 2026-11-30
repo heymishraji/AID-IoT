@@ -1073,6 +1073,8 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
   mark optically corrected, Next.js + shadcn, one icon system) and research 16–21.
 
 ## §24 Web page playbook (from the Home page, v0.4, 2026-11-30)
+The brand-neutral version of this playbook is `../../../../core/web/WEB-PLAYBOOK.md` (shared with the sister brand,
+which inherits it and changes only its own nuances). This section is the same playbook with AID IoT's values filled in.
 The Home page is the reference build. Every further web page (solution, product, industry, company, contact) is built
 from the same parts in the same order of work. Owner decisions behind this section: LEARNINGS L-2026-11-30-1 to -10.
 
@@ -1113,7 +1115,7 @@ game) · footer. One primary action per view, always "Tell us the problem" unles
 ### 24.4 Visual layer (one source: `@aid/ui-react/web` + `web.css`)
 - Photo finish: wrap every photograph in `.aid-photo` (grade, static grain, edge shade). Text on a photo gets its own
   scrim; text sits above the grain (L-8).
-- Shaders: use `SHADER_PRESETS` only (`signalMesh` light CTA, `blackMetal` dark band on ink 1000 at .42 with a scrim,
+- Shaders: use `presetsFor('aid-iot')` (roles cta, darkBand, stage, tile) or `SHADER_PRESETS` only (`signalMesh` light CTA, `blackMetal` dark band on ink 1000 at .42 with a scrim,
   `stageWaves(family)`, `tileMesh`). Retired: multi-hue strips and waves behind text (finish pass, L-11). Calm but rich, one hue family per surface; never orange blended with green or
   blue; ink text on light presets, white text plus scrim on dark (L-7). New preset = owner approval + add it there.
 - Pattern: `<Pattern>` (node lattice), tinted per section, faded, at most one per viewport; `flow` once per page.

@@ -1,0 +1,49 @@
+# AID design system
+
+> Two brands on one engine. AID Defence is a version of AID IoT: shared engine, components, layout and web playbook; only the nuances differ.
+
+## How to build a page
+- Read packages/brand-library/core/web/WEB-PLAYBOOK.md (shared, brand-neutral).
+- Read the brand skill: packages/brand-library/brands/<brand>/skills/<brand>-brand/SKILL.md (values and overrides only).
+- Set data-brand="aid-iot" or "aid-defence" on <html>; tokens and components follow.
+- Shaders: presetsFor(brand) from '@aid/ui-react/web', roles cta, darkBand, stage, tile.
+
+## Shared by both brands
+- One engine: tokens (@aid/brand-library), components (@aid/ui-react, 59 shadcn + AID patterns), web layer (@aid/ui-react/web).
+- Type: Archivo (text) and Atkinson Hyperlegible Next (data). Icons: Tabler, 2 px, by meaning.
+- The AID mark construction (one script), in the founders' original colours, never redrawn or recoloured.
+- Light mode only for web and documents. British English.
+- Web playbook (core/web/WEB-PLAYBOOK.md): order of work, page frame, blocks, white page, concentric radii (12/8/4), space, photo finish, shader rules, pattern, motion, accessibility, finish gate.
+- No internal notes on a page; stand-ins live in docs/plans/<page>-content-notes.md.
+- WCAG 2.2 AA, 44 px targets, 16 px phone text, visible 2 px focus, every width 360 to 1920 px, reduced motion designed.
+- Products are real photographs or CAD renders, never AI-generated.
+
+## Nuances (AID IoT | AID Defence | status)
+- Positioning: AID IoT: IoT embedded design and development (engineering) company: ready solutions plus engineering services | AID Defence: Established challenger that takes on hard defence requirements, clearly and discreetly | DECIDED
+- Audience: AID IoT: Plant, operations and fleet heads; product companies | AID Defence: Senior non-technical officers first; evaluators, users, procurement | DECIDED
+- Mark: AID IoT: Round link ends | AID Defence: Cut (Facet) link ends | DECIDED
+- Palette: AID IoT: White, ink #141414, Signal Orange #FF9A04; green and blue as family keys | AID Defence: Graphite neutrals; Glacier as the one brand colour | DECIDED
+- Action colour: AID IoT: Signal Orange with ink text | AID Defence: Glacier 700 with white text | DECIDED / NEW
+- Primary CTA: AID IoT: "Tell us the problem" | AID Defence: "Request a private briefing" | DECIDED
+- Voice: AID IoT: A capable engineer who listens first, then explains the fix in plain words | AID Defence: A senior engineer briefing a senior officer: calm, exact, brief | DECIDED
+- Disclosure: AID IoT: Publishes specs, products, case studies | AID Defence: Website is tier 1 only: problem, approach, names and one-line roles; never figures, specs, units, locations, real kit | DECIDED
+- Hero proof strip: AID IoT: Facts (On GeM, protocols, reply time) and the collaborator reel | AID Defence: Cleared company facts only; no logos unless cleared | NEW
+- Partner logos: AID IoT: Collaborator reel (six logos, one tint) | AID Defence: Not shown unless leadership clears named partners | NEW
+- Imagery: AID IoT: Own and licensed photos; AI images only for scenes, never products; .aid-photo finish | AID Defence: AI renders of situations only, never real kit or sites; .aid-photo--muted; captioned "Illustration, not a real location" | DECIDED / NEW
+- Products on the page: AID IoT: Name, role, key spec | AID Defence: Name and one-line role; "Request a briefing" instead of specs | DECIDED
+- Shader: CTA band: AID IoT: signalMesh (Signal Orange family), ink text, ink button | AID Defence: glacierMesh (glacier family), graphite text, glacier button | NEW
+- Shader: dark band: AID IoT: blackMetal on ink 1000, opacity .42, scrim | AID Defence: graphiteMetal on graphite 1000, glacier tint, opacity .42, scrim | NEW
+- Shader: stage and tile: AID IoT: stageWaves(family), tileMesh in orange/blue | AID Defence: glacier stage waves, pale glacier tile mesh | NEW
+- Pattern: AID IoT: Node lattice in family colours; flow once per page | AID Defence: Node lattice in glacier or graphite; no flow | NEW
+- Signature motion: AID IoT: Scroll-built isometric stack; beams on diagrams | AID Defence: "One route, held" (Plan, Track, Hold), once per page | DECIDED
+- Playful element: AID IoT: Pixel game at the lead form | AID Defence: None | NEW
+- Lead block: AID IoT: "Tell us the problem" form with chips + pixel game | AID Defence: Briefing request: name, organisation, role, official email, problem area; requests are verified | NEW
+- Layout grammar: AID IoT: Shared layout | AID Defence: Shared layout (the earlier "ledger" idea is not used on web pages) | NEW
+- Product UI: AID IoT: Cortex | AID Defence: Lighthouse: compact, exceptions first, protected status/symbology/classification colours, the convoy line | DECIDED
+- Skill: AID IoT: packages/brand-library/brands/aid-iot/skills/aid-iot-brand/SKILL.md | AID Defence: packages/brand-library/brands/aid-defence/skills/aid-defence-brand/SKILL.md | DECIDED
+
+## Site map (hash routes)
+- #/brands: two brands, one system
+- #/web, #/blocks, #/shaders, #/photo-finish, #/pattern, #/partner-logos: website layer
+- #/components/<slug>: one page per component with code
+- #/logo: marks and applications for both brands
