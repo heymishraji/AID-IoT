@@ -38,3 +38,11 @@ scroll) → Linear stack/Atlas · 8 industries cards → Giga · 9 customer stor
 → Zaro · 12 footer → Sequence/Notion. Order: wireframe → style tile → build → gate → owner review → skill.
 Needed: the eight references in one Mobbin collection (four links do not open via the API), references for stats,
 team and testimonials, image 1 (design lab) first, headline choice, client-logo permission.
+
+## Design system site in shadcn's format (owner, 30 Nov)
+Rebuild apps/design-system (today a Vite site, 7 pages) as a Next.js + MDX docs site like ui.shadcn.com/docs/components,
+both brands. Per component: Preview|Code with copy, install command, examples, live states, props, accessibility,
+do/don't, Figma. Groups: Get started, Foundations, ~40 Components, 18 Website sections, Patterns, Templates. Doubles as a
+shadcn registry (`npx shadcn add https://<ds>/r/<item>.json`). Figma: brand-library Figma tokens as variables, "Copy for
+Figma" SVG per preview, html.to.design page import; Code Connect later. Built in the same pass as Home: each component
+made in @aid/ui-react, documented, then used.
