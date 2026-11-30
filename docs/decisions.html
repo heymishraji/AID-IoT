@@ -43,19 +43,37 @@ td.rej{color:var(--muted)}
 </style>
 <main>
   <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="label">AID brand system · last decision 2026-11-29</span>
+    <span class="label">AID brand system · last decision 2026-11-30</span>
     <h1>Decision tracker</h1>
     <p class="muted">Every brand and design decision, with the reason and what was rejected, plus the decisions still open. Generated from <code>docs/DECISIONS.md</code>.</p>
     <div class="counts">
-      <div class="count you"><span class="label">Waiting on you</span><b>21</b></div>
+      <div class="count you"><span class="label">Waiting on you</span><b>23</b></div>
       <div class="count lead"><span class="label">Waiting on leadership</span><b>6</b></div>
-      <div class="count done"><span class="label">Decided</span><b>88</b></div>
+      <div class="count done"><span class="label">Decided</span><b>90</b></div>
     </div>
   </header>
 
   <section class="you">
     <div><h2>Waiting on you</h2><p class="muted">Decide these as the work reaches them.</p></div>
     <div class="grid">
+      <article class="card">
+        <span class="area">Identity</span>
+        <h3>AID IoT website palette (owner found cream + copper dull): A White and Signal Orange, B Deep Green, C Logo Tints on White, D Copper refined; blue/navy excluded (AID Defence owns blue)</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>A (white, near-black ink and band, logo orange as the one action with dark text, green and blue as family keys)</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>research 28; palette board https://claude.ai/artifact/VWA27F2JG4rBqTESwiwECc</code></dd>
+        </dl>
+      </article>
+      <article class="card">
+        <span class="area">Website</span>
+        <h3>Home first screen follows the industry convention: category headline + one real photograph + one action, then four &quot;what we make&quot; tiles; no data, readings or dashboards in the first screen</h3>
+        <dl>
+          <dt>Recommendation</dt><dd>Adopt; headline &quot;Industrial IoT, designed and made in India.&quot;</dd>
+          <dt>Decides</dt><dd>Brand owner</dd>
+          <dt>Evidence</dt><dd><code>research 27 (0 of 22 sites lead with data)</code></dd>
+        </dl>
+      </article>
       <article class="card">
         <span class="area">Naming</span>
         <h3>Give Lighthouse a descriptor to avoid Google Lighthouse and the DG of Lighthouses?</h3>
@@ -311,6 +329,8 @@ td.rej{color:var(--muted)}
     <div class="tbl"><table>
       <thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Rejected</th></tr></thead>
       <tbody>
+        <tr><td class="date">2026-11-30</td><td>The round-2 Home page (pale cream, data-led first screen, &quot;Catch the problem at 10:42&quot;) is withdrawn; its time-rail story may return lower on the page</td><td>owner: pale, no personality, data is not what visitors want first</td><td class="rej">research 25, 27</td></tr>
+        <tr><td class="date">2026-11-30</td><td>Finish gate: every finished result passes frontend-design-deslop, impeccable and apple-design before it is shown (brand skill v0.3 §21.4); both skills installed in .claude/skills (MIT)</td><td>owner instruction</td><td class="rej">showing work that has not passed all three rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>Website restraint rules: at most three gradient fields per page, one copper fill per screen (header button is quiet), story motion uses tokens</td><td>documenter drift check against brand skill §7.4 and H1</td><td class="rej">decorative fields on every panel rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>Home page direction: &quot;one day at one operation&quot; (06:00–18:00 time rail with a moving clock, IIoT Bridge exploded at 10:42), all data labelled sample</td><td>owner judged the first build a wireframe; built with the impeccable skill and Mobbin research; finish review passed after five rounds</td><td class="rej">generic SaaS hero, bento and feature grids rejected</td></tr>
         <tr><td class="date">2026-11-29</td><td>Site-wide information architecture written (packages/brand-library/brands/aid-iot/IA.md) from the leadership answers, the current-site inventory (research 24) and the Mobbin and competitor research</td><td>the owner asked for IA and hierarchy before more design</td><td class="rej">page-by-page improvisation rejected</td></tr>

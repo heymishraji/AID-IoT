@@ -1,9 +1,24 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-29, late (Home page rebuilt with impeccable on the leadership IA; finish review: ship).
+_Last rewritten: 2026-11-30 (Home rethink: industry convention for the first screen; four palette options awaiting the owner).
 Branch `claude/hopeful-mayer-451w4q` (contains the 27 Nov branch); not on main yet._
 
-## This session (2026-11-29, later): Home rebuilt, IA set by leadership answers
+## This session (2026-11-30): rethink after the owner rejected the pale, data-led Home
+- Owner: the shipped Home is pale with no personality; the first screen should say what AID has and offers, in one
+  clean visual, as the industry does (Samsung and others); no numbers or live data on landing; the palette is dull.
+- **Process:** installed `frontend-design-deslop` and `apple-design` (MIT) in `.claude/skills/`; brand skill v0.3 adds
+  the finish gate (§21.4): deslop, impeccable, Apple design on every result. LEARNINGS L-2026-11-30-1..3.
+- **Research:** 25 (old research mapped to sections; what the page ignored), 26 (mesh gradients, three.js, Magic UI,
+  21st.dev), 27 (22 IoT/tech home pages: 0 lead with data; photo + category headline + offer tiles), 28 (41 sites'
+  colours; why cream + copper is dull; six multicolour-logo strategies).
+- **Round-3 direction board** (live three.js IIoT Bridge from our CAD, logo-hue mesh field) was superseded by the
+  owner's convention feedback before publishing; its pieces (field shader, CAD → GLB → three.js, studio renders) remain
+  in `apps/website/scripts/iso/bridge_glb.py` and the session scratchpad.
+- **Palette board:** https://claude.ai/artifact/VWA27F2JG4rBqTESwiwECc: A White and Signal Orange (recommended),
+  B Deep Green, C Logo Tints on White, D Copper refined, each on the same conventional home slice; blue excluded
+  because AID Defence owns it. Waiting on the owner's choice; nothing rebuilt yet.
+
+## Earlier (2026-11-29, later): Home rebuilt, IA set by leadership answers
 - Owner judged the first build a wireframe. Rebuilt with the impeccable skill (PRODUCT.md, direction contract in
   `apps/website/.impeccable/surfaces/`, DESIGN.md + `.impeccable/design.json` derived from the build) and Mobbin research.
 - **IA v1.1** `packages/brand-library/brands/aid-iot/IA.md`: from the leadership PDF answers and the current site

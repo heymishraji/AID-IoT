@@ -89,7 +89,7 @@
   "93": "Research 11 — Lighthouse command software: dashboard, ops design systems, maps, icons, React delivery",
   "94": "compilerOptions",
   "95": "AGENTS.md · @aid/ui-react (v0.2.0)",
-  "96": "Lighthouse dashboard · UX audit (current staging build, v3.1.0)",
+  "96": "1. Insights by home-page section",
   "97": "vercel.json",
   "98": "AGENTS.md · Lighthouse app (v0.1.0, concept)",
   "99": "Lighthouse (AID Defence) · platform UI",
@@ -110,7 +110,7 @@
   "114": "decisions-page.mjs",
   "115": "design-system/vercel.json",
   "116": "[0.0.1] - 2026-10-27",
-  "117": "Developer handoff · Lighthouse UI (concept v0.2)",
+  "117": "Web inspirations for the AID IoT home page redesign (research, 2026-11-30)",
   "118": "AGENTS.md · AID design system site (v0.1.0)",
   "119": "design-system/vite.config.ts",
   "120": "logo/README.md",
@@ -155,7 +155,7 @@
   "159": "23 — Imagery sources for the AID IoT website",
   "160": "AGENTS.md · AID IoT website",
   "161": "Changelog · @aid/website",
-  "162": "§22 Automation and the learning loop",
+  "162": "Synthesis",
   "163": "next-env.d.ts",
   "164": "website/README.md",
   "165": "CREDITS.md",
@@ -169,5 +169,7 @@
   "173": "AID IoT · Information architecture (v1.1, 29 November 2026)",
   "174": "HeroStage.tsx",
   "175": "Home (apps/website, route /)",
-  "176": "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)"
+  "176": "Lighthouse map · Ola Maps and Google Maps (spec draft for the session)",
+  "177": "Colour research for AID IoT: evidence for a more premium light palette",
+  "178": "metrics.py"
 }
