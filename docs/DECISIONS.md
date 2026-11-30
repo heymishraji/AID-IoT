@@ -133,22 +133,9 @@ Source for the decision tracker page (`npm run decisions` → docs/decisions.htm
 2026-11-30 · Positioning on the website: AID IoT is an IoT embedded design and development company, an engineering team with its own ready solutions (IIoT Bridge, vehicle tracking, Cortex) that also designs solutions around a client's problem; never presented as a manufacturer · owner · "manufacturing company" framing (factory-floor hero, "made" as the lead claim) rejected
 2026-11-30 · The design system site is rebuilt in shadcn's docs format (every component with preview, code, states, props, accessibility, do/don't, Figma) and doubles as a shadcn registry; built in the same pass as the Home page · owner request; plan "The design system site" · rebuilding components per project rejected
 
-- **2026-11-30 · Website content, imagery, shaders and logos (owner).**
-  Internal notes (credits, "to be confirmed", "sample") never appear on pages; they live in `docs/plans/<page>-content-notes.md`.
-  Every photo gets the `.h-photo` finish (grade, static grain, edge shade); text on photos gets its own scrim.
-  Shaders stay calm but brand-rich, one hue family per surface: Signal Orange mesh on the light CTA, black liquid metal on the dark industries band.
-  Partner logos: one tint, equal optical weight, clean one-colour vectors, in a slow reel; Ministry of Defence stays off AID IoT.
-  The final zip will also hold the design system and all research for both AID IoT and AID Defence; the design system is shown before the finish pass and the zip.
-- **2026-11-30 · Home finish gate and design system v0.2.**
-  The Home page passed the finish gate (audits at 0 fail; deslop, impeccable and Apple design reviews applied; report in docs/reviews/home-finish-gate-2026-11-30.md).
-  The web layer (pattern, shader presets, partner logos, photo finish) moved into @aid/ui-react/web so the website and design system share one source.
-  Shader presets brandStrip and tileWaves retired (multi-hue blend; waves behind text). Focus is a solid 2 px outline in the link colour on every component.
-  Design system v0.2: one page per component with code, website section, logo applications for both brands.
-  Still open with the owner: one capability grid (bento) per page (L-2026-11-30-5).
-- **2026-11-30 · AID Defence is a version of AID IoT; reference zip built (owner).**
-  Owner: "AID Defence is basically another version of AID IoT; most nuances remain the same; only the Defence nuances change."
-  The web playbook moved to the shared core (core/web/WEB-PLAYBOOK.md); each brand skill fills its slots and lists overrides.
-  AID Defence nuances defined (skill v0.1): Facet mark, Graphite & Glacier, Glacier 700 action with white text, "Request a private briefing", tier-1 disclosure, muted captioned AI illustrations, no partner logos unless cleared, glacier/graphite shader presets, no pattern flow, no game, briefing request form, shared layout (the "ledger" grammar is not used on web pages).
-  Items marked NEW in the skill and in BRANDS.md await the owner's approval.
-  Reference zip (AID-Design-Reference-2026-11-30.zip) built by scripts/build-reference.py: skills, design system, Home page, code, assets, research for both brands.
-
+2026-11-30 · Internal notes (credits, "to be confirmed", "sample") never appear on pages; they live in docs/plans/<page>-content-notes.md · owner · visible placeholders rejected
+2026-11-30 · Every photo gets the photo finish (grade, static grain, edge shade) and text on photos gets its own scrim; shaders are calm but brand-rich, one hue family per surface (Signal Orange mesh CTA, black liquid-metal industries band) · owner · pale multi-hue meshes rejected (dull, khaki)
+2026-11-30 · Partner logos: one tint, equal optical weight, clean one-colour vectors, in a slow reel; Ministry of Defence stays off AID IoT · owner · mixed-colour bitmap logos rejected
+2026-11-30 · Home page passed the finish gate (audits 0 fail; deslop, impeccable, Apple design applied; docs/reviews/home-finish-gate-2026-11-30.md); web layer moved to @aid/ui-react/web; presets brandStrip and tileWaves retired; visible 2 px focus everywhere · finish gate · 
+2026-11-30 · AID Defence is a version of AID IoT: shared web playbook in core/web/WEB-PLAYBOOK.md; the AID Defence skill (v0.1) lists only its nuances, those marked NEW await approval; the web "ledger" grammar is not used · owner · a separate Defence design system rejected
+2026-11-30 · Reference zip (skills, design system, Home page, code, assets, research for both brands) built by scripts/build-reference.py and delivered · owner said "build zip" · 
