@@ -1,0 +1,100 @@
+/*
+ * AID IoT house style v1 (Home page, 30 Nov 2026). Every value reads a brand-library token; this file only names the
+ * website roles (bands, display sizes, section rhythm) so pages stay consistent. Values settle here first, then move
+ * into the brand library once the owner approves the page. Never put a raw colour in a component: use these.
+ */
+:root {
+  /* Colour roles */
+  --h-white: var(--aid-palette-ink-0);
+  --h-canvas: var(--aid-color-surface-canvas);
+  --h-card: var(--aid-palette-ink-100);            /* warm-grey card / stage */
+  --h-card-2: var(--aid-palette-ink-50);
+  --h-line: var(--aid-palette-ink-200);
+  --h-line-strong: var(--aid-palette-ink-300);
+  --h-ink: var(--aid-palette-ink-950);             /* text and the one dark band */
+  --h-ink-2: var(--aid-palette-ink-700);
+  --h-ink-3: var(--aid-palette-ink-600);
+  --h-band: var(--aid-brand-color-accent-base);
+  --h-band-2: var(--aid-palette-ink-900);
+  --h-band-line: var(--aid-palette-ink-800);
+  --h-on-band: var(--aid-palette-ink-0);
+  --h-on-band-2: var(--aid-palette-ink-300);
+  --h-action: var(--aid-color-action-primary-bg);
+  --h-action-hover: var(--aid-color-action-primary-bg-hover);
+  --h-on-action: var(--aid-color-action-primary-fg);
+  --h-link: var(--aid-color-text-link);
+  --h-orange: var(--aid-color-mark-orange-500);    /* family: Fleet and Assets */
+  --h-green: var(--aid-color-mark-green-500);      /* family: Industrial Connectivity */
+  --h-blue: var(--aid-color-mark-blue-500);        /* family: Cortex platform */
+  --h-copper: var(--aid-palette-signal-800);       /* family: Engineering services */
+  --h-tint-orange: var(--aid-palette-signal-100);
+
+  /* Type: display scale (one line can own a screen) and reading sizes */
+  --h-display: clamp(2.5rem, 1.55rem + 4.1vw, 5rem);
+  --h-h2: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);
+  --h-h3: clamp(1.375rem, 1.2rem + .7vw, 1.75rem);
+  --h-h4: 1.1875rem;
+  --h-lead: clamp(1.0625rem, 1rem + .35vw, 1.25rem);
+  --h-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+  --h-small: .9375rem;
+  --h-label: .8125rem;
+  --h-track: -0.02em;
+
+  /* Space: one scale; section rhythm is generous on purpose */
+  --h-gutter: clamp(1rem, .4rem + 2.6vw, 2.5rem);
+  --h-max: 80rem;
+  --h-sec: clamp(4.5rem, 2.8rem + 6.5vw, 9rem);
+  --h-sec-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --h-head-gap: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+
+  /* Shape and depth */
+  --h-r-control: var(--aid-radius-control, 4px);
+  --h-r-card: 8px;
+  --h-r-media: 12px;
+  --h-shadow-float: 0 1px 2px rgb(20 20 20 / .06), 0 12px 32px -12px rgb(20 20 20 / .18);
+
+  /* Motion */
+  --h-ease: cubic-bezier(.2, .7, .2, 1);
+  --h-enter: 520ms;
+}
+
+/* ---------- Layout primitives ---------- */
+.h-wrap { width: 100%; max-width: calc(var(--h-max) + 2 * var(--h-gutter)); margin-inline: auto; padding-inline: max(var(--h-gutter), env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+.h-sec { padding-block: var(--h-sec); }
+.h-sec--sm { padding-block: var(--h-sec-sm); }
+.h-head { display: grid; gap: 1rem; max-width: 48rem; margin-bottom: var(--h-head-gap); }
+.h-head--center { margin-inline: auto; text-align: center; justify-items: center; }
+.h-kicker-icon { width: 40px; height: 40px; display: grid; place-items: center; color: var(--h-ink); }
+.h-h2 { font-size: var(--h-h2); line-height: 1.06; letter-spacing: var(--h-track); }
+.h-h3 { font-size: var(--h-h3); line-height: 1.2; letter-spacing: -0.01em; }
+.h-lead { font-size: var(--h-lead); line-height: 1.55; color: var(--h-ink-2); max-width: 40rem; }
+.h-muted { color: var(--h-ink-3); }
+.h-two { color: var(--h-ink-3); } /* second half of a two-tone heading */
+
+/* ---------- Buttons (three levels) ---------- */
+.h-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; border-radius: var(--h-r-control); font: 500 1rem/1 var(--aid-font-family-sans); text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color 160ms var(--h-ease), border-color 160ms var(--h-ease), color 160ms var(--h-ease); }
+.h-btn svg { transition: transform 160ms var(--h-ease); }
+.h-btn:hover svg { transform: translateX(2px); }
+.h-btn--primary { background: var(--h-action); color: var(--h-on-action); }
+.h-btn--primary:hover { background: var(--h-action-hover); }
+.h-btn--ink { background: var(--h-ink); color: var(--h-white); }
+.h-btn--ink:hover { background: var(--aid-palette-ink-800); }
+.h-btn--secondary { background: var(--h-white); color: var(--h-ink); border-color: var(--h-line-strong); }
+.h-btn--secondary:hover { border-color: var(--h-ink); }
+.h-btn--on-band { background: transparent; color: var(--h-on-band); border-color: rgb(255 255 255 / .32); }
+.h-btn--on-band:hover { border-color: var(--h-on-band); }
+.h-btn--sm { min-height: 44px; padding: 0 1rem; font-size: .9375rem; }
+.h-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--h-ink); font-weight: 600; font-size: var(--h-small); text-decoration: none; }
+.h-link svg { transition: transform 160ms var(--h-ease); }
+.h-link:hover { color: var(--h-link); }
+.h-link:hover svg { transform: translateX(3px); }
+.h-key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+/* ---------- Enter motion: rise 12 px and fade, once ---------- */
+[data-reveal] { opacity: 1; transform: none; }
+.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(12px); }
+.js [data-reveal] { transition: opacity var(--h-enter) var(--h-ease), transform var(--h-enter) var(--h-ease); transition-delay: calc(var(--i, 0) * 60ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}
