@@ -1,7 +1,7 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-30 (end of day: Home page finished through the finish gate; design system v0.2 with every
-component; waiting on the owner's review, then "build zip"). Branch `claude/hopeful-mayer-451w4q`; not on main yet._
+_Last rewritten: 2026-11-30 (end of day: Home page through the finish gate; AID Defence nuances defined; design system
+v0.3 with both brands; reference zip built and delivered). Branch `claude/hopeful-mayer-451w4q`; not on main yet._
 
 ## Where we are
 - **AID IoT Home page** (apps/website, Next.js 14 static export + Tailwind v4 + @aid/ui-react): 16 sections built on
@@ -25,6 +25,14 @@ component; waiting on the owner's review, then "build zip"). Branch `claude/hope
   react-resizable-panels pinned to v3 (React 18). Focus: solid 2 px outline in the link colour on every component.
 - **Skill aid-iot-brand v0.4**: §24 web page playbook (order of work, page frame, blocks, visual layer, motion, done
   means); LEARNINGS L-2026-11-30-1 to -11. The design-system site and skill are what further pages build from.
+
+## AID Defence (2026-11-30)
+- Owner: AID Defence is a version of AID IoT; only Defence nuances change. Shared playbook: `packages/brand-library/core/web/WEB-PLAYBOOK.md`.
+- AID Defence skill v0.1 (`brands/aid-defence/skills/aid-defence-brand/SKILL.md`): the nuance table (DECIDED vs NEW awaiting approval).
+- Web layer: `presetsFor('aid-iot' | 'aid-defence')` (roles cta, darkBand, stage, tile), DEFENCE_HEX, pattern tones follow
+  data-brand, `.aid-photo--muted`. Design system v0.3: "Two brands, one system" page; website pages switch with the brand;
+  `brands.json` and `llms.txt` for agents (generated from `apps/design-system/src/doc/brands.ts`).
+- Reference zip: `scripts/build-reference.py <dir>` (start-here docs in `scripts/reference/`); 1,071 files, 50 MB.
 
 ## Owner decisions this session (all logged in DECISIONS.md)
 - Palette A: white page, ink #141414, Signal Orange #FF9A04 as the only action colour with ink text; green and blue as

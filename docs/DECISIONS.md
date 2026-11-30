@@ -145,4 +145,10 @@ Source for the decision tracker page (`npm run decisions` → docs/decisions.htm
   Shader presets brandStrip and tileWaves retired (multi-hue blend; waves behind text). Focus is a solid 2 px outline in the link colour on every component.
   Design system v0.2: one page per component with code, website section, logo applications for both brands.
   Still open with the owner: one capability grid (bento) per page (L-2026-11-30-5).
+- **2026-11-30 · AID Defence is a version of AID IoT; reference zip built (owner).**
+  Owner: "AID Defence is basically another version of AID IoT; most nuances remain the same; only the Defence nuances change."
+  The web playbook moved to the shared core (core/web/WEB-PLAYBOOK.md); each brand skill fills its slots and lists overrides.
+  AID Defence nuances defined (skill v0.1): Facet mark, Graphite & Glacier, Glacier 700 action with white text, "Request a private briefing", tier-1 disclosure, muted captioned AI illustrations, no partner logos unless cleared, glacier/graphite shader presets, no pattern flow, no game, briefing request form, shared layout (the "ledger" grammar is not used on web pages).
+  Items marked NEW in the skill and in BRANDS.md await the owner's approval.
+  Reference zip (AID-Design-Reference-2026-11-30.zip) built by scripts/build-reference.py: skills, design system, Home page, code, assets, research for both brands.
 
