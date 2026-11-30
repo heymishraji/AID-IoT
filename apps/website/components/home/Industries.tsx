@@ -1,8 +1,7 @@
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { Img } from '../Img';
 import { Pattern } from './Pattern';
-import { Shade } from './Shade';
-import { C, mix } from './shade-colors';
+import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
 /* Industries on the page's one dark band (Giga pattern): a photograph, the industry, one pain line, an arrow. */
 const CARDS = [
@@ -14,9 +13,8 @@ const CARDS = [
 
 export function Industries() {
   return (
-    <section className="ind h-grain" id="industries" aria-labelledby="ind-title">
-      <Shade kind="LiquidMetal" className="ind-shade" fallback={`linear-gradient(160deg, ${C.ink9}, ${C.ink} 60%)`}
-        params={{ colorBack: C.ink, colorTint: mix(C.orange, C.white, .55), shape: 'none', scale: 3.2, repetition: 2.2, softness: .5, shiftRed: .1, shiftBlue: .1, distortion: .1, contour: .35, angle: 70, speed: .12 }} />
+    <section className="ind aid-grain" id="industries" aria-labelledby="ind-title">
+      <Shade preset={SHADER_PRESETS.blackMetal} className="ind-shade" />
       <div className="ind-scrim" aria-hidden />
       <div className="h-wrap h-sec">
         <div className="ind-head">
@@ -27,7 +25,7 @@ export function Industries() {
           {CARDS.map((c, i) => (
             <li key={c.t} data-reveal style={{ ['--i' as string]: i }}>
               <a className="ind-card" href="#industries">
-                <div className="ind-media h-photo">
+                <div className="ind-media aid-photo">
                   <Img name={c.img} alt={c.alt} />
                 </div>
                 <div className="ind-body">

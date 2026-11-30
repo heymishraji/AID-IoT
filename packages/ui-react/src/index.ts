@@ -66,3 +66,9 @@ export * from './brand';
 export * from './illustrations/Illustration';
 export * from './illustrations/StyleStudy';
 export * from './brand-geometry';
+// Web layer (pages and sites): brand pattern, shader presets and wrapper, partner logos. Styles: "@aid/ui-react/web.css".
+export * from './web/colours';
+export * from './web/shader-presets';
+export * from './web/shade';
+export * from './web/pattern';
+export * from './web/partner-logos';

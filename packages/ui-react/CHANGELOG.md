@@ -1,4 +1,8 @@
-# Changelog · @aid/ui-react
+# Changelog
+
+## 0.3.0 · 2026-11-30
+- Web layer on its own entry (`@aid/ui-react/web`, `web.css`): Pattern, Shade + SHADER_PRESETS (signalMesh, blackMetal, stageWaves, tileMesh, tileWaves, brandStrip), PartnerLogoReel + PARTNER_LOGOS, photo finish and grain CSS.
+- react-resizable-panels pinned to 3.0.6 (React 18); react-is added for charts. · @aid/ui-react
 
 ## [0.1.0] · 2026-11-27 (unreleased; the brand owner cuts releases)
 ### Added

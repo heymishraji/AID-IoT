@@ -541,32 +541,14 @@
 /* Round 6: text and controls sit above the photo grain, so they stay crisp. */
 .hero-copy, .hero-credit, .st-logo { z-index: 2; }
 
-/* Round 7: collaborator reel. One tint for every logo; slow drift; edges fade; pauses on hover and focus. */
-.lr { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: 1.75rem; border-bottom: 1px solid var(--h-line); }
-.lr-title { font-size: var(--h-small); font-weight: 500; color: var(--h-ink-2); }
-.lr-view { overflow: hidden; border-radius: var(--h-r-control); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.lr-view:focus-visible { outline: 2px solid var(--h-ink); outline-offset: 4px; }
-.lr-track { display: flex; width: max-content; animation: lr-drift 42s linear infinite; }
-.lr-view:hover .lr-track, .lr-view:focus-within .lr-track { animation-play-state: paused; }
-.lr-row { display: flex; align-items: center; gap: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); list-style: none; margin: 0; padding: 0 clamp(1.25rem, 1rem + 1.25vw, 2.25rem); }
-.lr-row li { display: grid; place-items: center; min-height: 56px; }
-.lr-logo { display: block; background: var(--h-ink-2); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; opacity: .78; transition: opacity 200ms var(--h-ease), background-color 200ms var(--h-ease); }
-.lr-row li:hover .lr-logo { opacity: 1; background: var(--h-ink); }
-@keyframes lr-drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .lr-track { animation: none; width: auto; }
-  .lr-track .lr-row[aria-hidden] { display: none; }
-  .lr-row { flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
-  .lr-view { -webkit-mask-image: none; mask-image: none; }
-}
-@media (max-width: 1023px) { .lr { grid-template-columns: 1fr; gap: 1rem; } }
+/* Round 7: collaborator reel styles live in @aid/ui-react/web.css. */
+.hero-reel { border-bottom: 1px solid var(--h-line); }
 
 /* Story: real numbers from the published case study, set as figures. */
 .st-sum { font-size: var(--h-lead); line-height: 1.55; color: var(--h-ink-2); }
 .st-facts dd { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: var(--h-track); line-height: 1.1; }
 /* CTA: brand grain gradient, with a soft white wash behind the headline so ink text and the orange button stay crisp. */
 .cta-wash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(42% 40% at 50% 36%, rgb(255 255 255 / .38), rgb(255 255 255 / 0) 100%); }
-.lr-logo { opacity: 1; }
 /* Industries: black liquid metal (owner, 2026-11-30: "black and metallic"). The metal is dimmed and a scrim darkens
    the headline area, so white text never sits on a bright highlight. */
 .ind { background: var(--h-ink, #141414); }

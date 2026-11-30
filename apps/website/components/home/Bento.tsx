@@ -1,7 +1,6 @@
 import { IconArrowRight, IconBell, IconDeviceMobile, IconFileAnalytics, IconPlugConnected, IconRefresh, IconUsers } from '@tabler/icons-react';
 import { SignalLines } from './SignalLines';
-import { Shade } from './Shade';
-import { C, mix } from './shade-colors';
+import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
 /* Cortex platform as a bento grid (Mintlify pattern): six things Cortex does, each with a small honest illustration. */
 export function Bento() {
@@ -14,8 +13,7 @@ export function Bento() {
         </div>
         <div className="bn-grid">
           <article className="bn-tile bn-a" data-reveal>
-            <Shade kind="MeshGradient" className="bn-shade" fallback={C.card2}
-              params={{ colors: [C.card2, mix(C.orange, C.white, .84), mix(C.blue, C.white, .88), C.card2], distortion: .45, swirl: .12, speed: .08 }} />
+            <Shade preset={SHADER_PRESETS.tileMesh} className="bn-shade" />
             <div data-aid-ui="illustration" className="bn-art">
               <div className="bn-alert"><IconBell size={18} stroke={2} aria-hidden /><div><b>Furnace 2 is above its limit</b><span>Assigned to the shift supervisor</span></div></div>
             </div>
@@ -38,8 +36,7 @@ export function Bento() {
             <h3><IconPlugConnected size={18} stroke={2} aria-hidden />Connects to your systems</h3>
           </article>
           <article className="bn-tile bn-f" data-reveal>
-            <Shade kind="Waves" className="bn-shade" fallback={C.card2}
-              params={{ colorBack: C.card2, colorFront: mix(C.orange, C.card2, .72), frequency: .3, amplitude: .25, spacing: 1, proportion: .1, softness: .4, shape: .2, rotation: 0, speed: .1 }} />
+            <Shade preset={SHADER_PRESETS.tileWaves} className="bn-shade" />
             <div data-aid-ui="illustration" className="bn-art bn-apps" aria-hidden>{['Web', 'Android', 'Windows'].map((r) => <span key={r}><IconDeviceMobile size={16} stroke={2} />{r}</span>)}</div>
             <h3><IconDeviceMobile size={18} stroke={2} aria-hidden />On the web, Android and Windows, or inside your own app</h3>
           </article>

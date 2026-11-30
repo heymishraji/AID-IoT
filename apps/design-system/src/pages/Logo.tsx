@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AidLockup, AidMark, MARK_COLOURS, MARK_GEOMETRY, cn, type AidBrand } from '../doc/ui';
 import { DoDont, H3, Note, P, Page, Preview, Section, Spec } from '../doc/Doc';
 import original from '../original-mark.png';
+import { LogoApplications } from './Applications';
 
 const name = (b: AidBrand) => (b === 'aid-iot' ? 'AID IoT' : 'AID Defence');
 
@@ -63,6 +64,10 @@ export function Logo({ brand }: { brand: AidBrand }) {
           ['Wordmark', '"AID" in Archivo Bold', '"IoT" in Archivo Regular, sentence case', '"DEFENCE" in Archivo SemiBold capitals, tracked +12 %'],
           ['Character', 'Three signals meeting at a fix (NavIC triangulation)', 'Open, friendly, systems that connect', 'Closed, faceted, engineered: the arc-reactor read'],
         ]} />
+      </Section>
+
+      <Section id="applications" title="Applications: both brands" why="App icon, favicon, brand icon, on a product and on a T-shirt, for AID IoT and AID Defence together, so the family and the difference read side by side.">
+        <LogoApplications />
       </Section>
 
       <Section id="construction" title="Construction" why="Every measurement comes from one script, so the two marks cannot drift apart. Change the construction, run it, and every file and component updates.">

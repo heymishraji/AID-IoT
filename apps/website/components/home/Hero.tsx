@@ -1,6 +1,6 @@
 import { IconArrowRight, IconBuildingFactory2, IconCertificate, IconPlugConnected, IconWifi, IconMail } from '@tabler/icons-react';
 import { Img } from '../Img';
-import { LogoReel } from './LogoReel';
+import { PartnerLogoReel } from '@aid/ui-react/web';
 
 /* Annotations sit on the real parts of the photo. The SVG uses the image's own 16:10 box with the same
    "slice" cropping as object-fit: cover, so labels stay on their parts at every width. */
@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="h-wrap">
-        <div className="hero-card h-photo">
+        <div className="hero-card aid-photo">
           <Img name="hero" alt="An engineer testing a prototype circuit board at a lab bench, an oscilloscope behind her" priority />
           <svg className="hero-notes" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false">
             {NOTES.map((n) => (
@@ -47,7 +47,7 @@ export function Hero() {
             <li><IconMail size={20} stroke={2} aria-hidden />Reply in one working day</li>
           </ul>
         </div>
-        <LogoReel />
+        <PartnerLogoReel className="hero-reel" />
       </div>
     </section>
   );

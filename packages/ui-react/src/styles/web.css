@@ -1,0 +1,38 @@
+/* AID web layer: styles for the web components in src/web (photo finish, grain, partner reel). Import after theme.css.
+   Colours come only from brand tokens (--aid-*). Light mode only. */
+
+/* ---- Photo finish (owner, 2026-11-30): no flat photos. Every photograph sits in .aid-photo, which adds a gentle grade,
+   fine static film grain (soft-light) and a soft edge shade. Text on a photo always gets its own scrim, and text sits
+   above the grain (z-index 2). .aid-grain puts the same grain on a shader section. */
+.aid-photo, .aid-grain { position: relative; isolation: isolate; }
+.aid-photo img { filter: saturate(.9) contrast(1.04); }
+.aid-photo::after, .aid-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 100% at 50% 45%, transparent 60%, color-mix(in srgb, var(--aid-palette-ink-1000, #0a0a0a) 16%, transparent) 100%);
+  background-size: 220px 220px, 100% 100%;
+  mix-blend-mode: soft-light; opacity: .55;
+}
+.aid-grain > * { position: relative; z-index: 2; }
+.aid-grain > [aria-hidden] { position: absolute; z-index: 0; }
+
+/* ---- Partner logo reel */
+.aid-reel { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: 1.75rem; }
+.aid-reel-title { font-size: .9375rem; font-weight: 500; color: var(--aid-palette-ink-700); }
+.aid-reel-view { overflow: hidden; border-radius: 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.aid-reel-view:focus-visible { outline: 2px solid var(--aid-palette-ink-950); outline-offset: 4px; }
+.aid-reel-track { display: flex; width: max-content; animation: aid-reel-drift 42s linear infinite; }
+.aid-reel-view:hover .aid-reel-track, .aid-reel-view:focus-within .aid-reel-track { animation-play-state: paused; }
+.aid-reel-row { display: flex; align-items: center; gap: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); list-style: none; margin: 0; padding: 0 clamp(1.25rem, 1rem + 1.25vw, 2.25rem); }
+.aid-reel-row li { display: grid; place-items: center; min-height: 56px; }
+.aid-reel-logo { display: block; color: var(--aid-palette-ink-700); transition: color 200ms ease; }
+.aid-reel-row li:hover .aid-reel-logo { color: var(--aid-palette-ink-950); }
+@keyframes aid-reel-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .aid-reel-track { animation: none; width: auto; }
+  .aid-reel-row[aria-hidden] { display: none; }
+  .aid-reel-row { flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
+  .aid-reel-view { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 1023px) { .aid-reel { grid-template-columns: 1fr; gap: 1rem; } }

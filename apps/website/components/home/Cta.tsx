@@ -1,14 +1,12 @@
 import { Pattern } from './Pattern';
-import { Shade } from './Shade';
-import { C, mix } from './shade-colors';
 import { IconArrowRight, IconChevronRight, IconCpu, IconStack2 } from '@tabler/icons-react';
+import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
 /* Closing call to action (Mintlify pattern): one line, two buttons, then two small doors. */
 export function Cta() {
   return (
-    <section className="cta h-sec h-grain" aria-labelledby="cta-title">
-      <Shade kind="MeshGradient" className="cta-shade" fallback={`linear-gradient(135deg, ${C.signal200}, ${C.orange} 55%, ${C.signal300})`}
-        params={{ colors: [C.signal300, C.orange, C.signal100, C.signal400, C.signal50], distortion: .8, swirl: .35, speed: .1 }} />
+    <section className="cta h-sec aid-grain" aria-labelledby="cta-title">
+      <Shade preset={SHADER_PRESETS.signalMesh} className="cta-shade" />
       <div className="cta-wash" aria-hidden />
       <Pattern id="cta" tone="ink" fade="radial" size={44} className="cta-pat" />
       <div className="h-wrap">

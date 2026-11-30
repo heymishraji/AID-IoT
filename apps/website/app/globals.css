@@ -3,6 +3,7 @@
 @import "@aid/brand-library/dist/aid-iot/css/tokens.css";
 @import "@aid/brand-library/dist/aid-iot/tailwind/theme.css";
 @import "@aid/ui-react/theme.css";
+@import "@aid/ui-react/web.css";
 @import "./house.css";
 @source "../../../packages/ui-react/src";
 

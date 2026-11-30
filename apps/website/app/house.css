@@ -101,23 +101,4 @@
   * { scroll-behavior: auto !important; }
 }
 
-/* ---- Photo finish (owner, 2026-11-30): no flat photos. Every photograph sits in .h-photo, which adds
-   1. a gentle grade: a touch less saturation, a touch more contrast, so photos from different sources read as one set;
-   2. fine film grain: static SVG noise in soft-light at low strength, felt more than seen (no moving grain: calm);
-   3. a soft inner shade at the edges that seats the photo in its rounded frame.
-   Text on a photo always gets its own scrim (see .hero-scrim) under the grain, so contrast is set by the scrim,
-   never by the photo. Grain sits above the scrim but at 8% soft-light it moves text contrast by under 1%. */
-.h-photo { position: relative; isolation: isolate; }
-.h-photo img { filter: saturate(.9) contrast(1.04); }
-.h-photo::after, .h-grain::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 100% at 50% 45%, transparent 60%, rgb(10 10 10 / .16) 100%);
-  background-size: 220px 220px, 100% 100%;
-  mix-blend-mode: soft-light; opacity: .55;
-}
-
-/* .h-grain: the same fine grain on a shader section, so shaders and photos share one texture. */
-.h-grain { position: relative; isolation: isolate; }
-.h-grain > .h-wrap, .h-grain > .h-sec { position: relative; z-index: 2; }
+/* Photo finish, grain and partner reel styles live in @aid/ui-react/web.css (one source with the design system). */

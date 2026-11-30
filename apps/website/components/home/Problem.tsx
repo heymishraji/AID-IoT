@@ -1,6 +1,5 @@
 import { IconCheck } from '@tabler/icons-react';
-import { Shade } from './Shade';
-import { C, mix } from './shade-colors';
+import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
 const JOBS = [
   { t: 'Hardware design', d: 'Circuits, boards and enclosures built for your conditions.' },
@@ -17,8 +16,7 @@ export function Problem() {
           <h2 id="prob-title" className="h-h2" data-reveal>Four jobs stand between your idea and a <span className="h-two">connected product.</span></h2>
           <p className="h-lead" data-reveal style={{ ['--i' as string]: 1 }}>Each one usually means another vendor, another contract and another handover. We do all four, so your team stays on the work only it can do.</p>
           <figure className="prob-card" data-reveal style={{ ['--i' as string]: 2 }}>
-            <Shade kind="MeshGradient" className="prob-shade" fallback={`linear-gradient(90deg, ${C.green}, ${C.orange}, ${C.blue})`}
-              params={{ colors: [C.green, C.orange, C.blue, mix(C.orange, C.white, .4)], distortion: .6, swirl: .3, speed: .12 }} />
+            <Shade preset={SHADER_PRESETS.brandStrip} className="prob-shade" />
             <p className="prob-big data">4<span> layers</span></p>
             <p className="prob-card-t">One team</p>
             <blockquote>Circuit, firmware, cloud and app are designed together by one team in Delhi, so they work together in the field.</blockquote>

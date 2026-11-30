@@ -7,21 +7,30 @@ import { Loader } from './pages/Loader';
 import { Accessibility, Colour, Iconography, IllustrationPage, Layout, Typography } from './pages/Foundations';
 import { Components } from './pages/Components';
 import { Patterns } from './pages/Patterns';
+import { HomeBlocks, PartnerLogos, PatternPage, PhotoFinish, Shaders, WebPrinciples } from './pages/Web';
+import { ComponentDoc } from './pages/ComponentDoc';
+import { GROUP_ORDER, REGISTRY } from './doc/registry';
 
-export const BrandContext = { current: 'aid-defence' as AidBrand };
+export const BrandContext = { current: 'aid-iot' as AidBrand };
 
 const NAV: { group: string; pages: { id: string; label: string; C: ComponentType<{ brand: AidBrand }> }[] }[] = [
   { group: 'Get started', pages: [{ id: 'overview', label: 'Overview', C: Overview }, { id: 'using', label: 'Using the system', C: Using }] },
   { group: 'Brand', pages: [{ id: 'logo', label: 'Logo', C: Logo }, { id: 'loader', label: 'Loader', C: Loader }, { id: 'colour', label: 'Colour', C: Colour }, { id: 'typography', label: 'Typography', C: Typography }, { id: 'iconography', label: 'Iconography', C: Iconography }, { id: 'illustration', label: 'Illustration', C: IllustrationPage }] },
   { group: 'Foundations', pages: [{ id: 'layout', label: 'Layout and spacing', C: Layout }, { id: 'accessibility', label: 'Accessibility', C: Accessibility }] },
-  { group: 'Components', pages: [{ id: 'components', label: 'Components', C: Components }, { id: 'patterns', label: 'Operations patterns', C: Patterns }] },
+  { group: 'Website', pages: [{ id: 'web', label: 'Web principles', C: WebPrinciples }, { id: 'blocks', label: 'Home page blocks', C: HomeBlocks }, { id: 'shaders', label: 'Shaders', C: Shaders }, { id: 'photo-finish', label: 'Photo finish', C: PhotoFinish }, { id: 'pattern', label: 'Brand pattern', C: PatternPage }, { id: 'partner-logos', label: 'Partner logos', C: PartnerLogos }] },
+  { group: 'Components', pages: [{ id: 'components', label: 'Choosing a component', C: Components }, { id: 'patterns', label: 'Operations patterns', C: Patterns }] },
+  // One page per component, from src/examples (shadcn docs format). Grouped by meta.group.
+  ...GROUP_ORDER.map((group) => ({
+    group,
+    pages: REGISTRY.filter((e) => e.meta.group === group).map((e) => ({ id: `components/${e.slug}`, label: e.meta.title, C: () => <ComponentDoc entry={e} /> })),
+  })).filter((g) => g.pages.length),
 ];
 const ALL = NAV.flatMap((g) => g.pages);
-const route = () => { const id = location.hash.replace(/^#\/?/, '').split('/')[0] || 'overview'; return ALL.some((p) => p.id === id) ? id : 'overview'; };
+const route = () => { const h = location.hash.replace(/^#\/?/, ''); const id = h.startsWith('components/') ? h.split('/').slice(0, 2).join('/') : h.split('/')[0] || 'overview'; return ALL.some((p) => p.id === id) ? id : 'overview'; };
 
 export function App() {
   const [page, setPage] = useState(route);
-  const [brand, setBrand] = useState<AidBrand>('aid-defence');
+  const [brand, setBrand] = useState<AidBrand>('aid-iot');
   const [menu, setMenu] = useState(false);
   useEffect(() => { const on = () => { setPage(route()); setMenu(false); window.scrollTo(0, 0); }; addEventListener('hashchange', on); return () => removeEventListener('hashchange', on); }, []);
   useEffect(() => { document.documentElement.dataset.brand = brand; BrandContext.current = brand; }, [brand]);
@@ -55,7 +64,7 @@ export function App() {
               </ul>
             </div>
           ))}
-          <p className="px-3 text-xs text-muted-foreground">v0.1 draft for review · 27 Nov 2026</p>
+          <p className="px-3 text-xs text-muted-foreground">v0.2 · 30 Nov 2026 · 59 components</p>
         </nav>
         <main id="content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><Current brand={brand} /></main>
       </div>
