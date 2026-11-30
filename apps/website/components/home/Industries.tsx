@@ -14,9 +14,10 @@ const CARDS = [
 
 export function Industries() {
   return (
-    <section className="ind" id="industries" aria-labelledby="ind-title">
-      <Shade kind="MeshGradient" className="ind-shade" fallback={C.ink}
-        params={{ colors: [C.ink, C.ink9, mix(C.orange, C.ink, .82), C.ink], distortion: .4, swirl: .1, speed: .06 }} />
+    <section className="ind h-grain" id="industries" aria-labelledby="ind-title">
+      <Shade kind="LiquidMetal" className="ind-shade" fallback={`linear-gradient(160deg, ${C.ink9}, ${C.ink} 60%)`}
+        params={{ colorBack: C.ink, colorTint: mix(C.orange, C.white, .55), shape: 'none', scale: 3.2, repetition: 2.2, softness: .5, shiftRed: .1, shiftBlue: .1, distortion: .1, contour: .35, angle: 70, speed: .12 }} />
+      <div className="ind-scrim" aria-hidden />
       <div className="h-wrap h-sec">
         <div className="ind-head">
           <h2 id="ind-title" className="h-h2" data-reveal>Built for the work India runs on.</h2>

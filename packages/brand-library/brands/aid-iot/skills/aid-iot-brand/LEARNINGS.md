@@ -137,9 +137,30 @@ Rule: speed 0.06 to 0.12; low distortion and swirl; behind text, every shader co
 surface it sits on (light sections: brand colours mixed 78 to 88% towards white; dark band: ink tones with one faint
 orange glow). No busy dithering or high-contrast waves behind text. Reduced motion renders a still frame.
 Do: CTA mesh in pale logo tints. Don't: the earlier warp dithering on the industries band (too busy).
+Update (owner, same day): "calm" must not mean dull. Pale multi-hue meshes read as dull, and orange blended into green
+goes khaki. Use one hue family per surface: the light CTA is a Signal Orange mesh (signal 50 to 500, no other hue) with
+ink text and an ink primary button; the dark industries band is black liquid metal (LiquidMetal, ink base, faint warm
+tint, dimmed to .55 under a dark scrim). Never blend orange with green or blue directly.
 
 ## L-2026-11-30-8 No flat photos
 Owner: photos should carry a minute texture so they feel premium, and any text on a photo must stay clearly legible.
 Rule: every photograph sits in `.h-photo`, which adds a gentle grade (saturate .9, contrast 1.04), static fine film grain
 (SVG noise, soft-light) and a soft edge shade. Text on a photo always gets its own gradient scrim, and text and controls
 sit above the grain. No animated grain (not calm).
+
+## L-2026-11-30-9 Internal notes never appear on a page
+Owner: "information which is for us to consume and understand" (image credits, "to be confirmed", "sample",
+"placeholder", "client logo goes here", "replaces this once cleared") belongs in the documents, never on the page.
+Rule: pages carry only what a visitor should read. Stand-ins and open questions go in `docs/plans/<page>-content-notes.md`.
+Where a real fact is missing, use the best published fact we already have (for example the case study on the current
+site) or leave the element out; never a visible placeholder.
+
+## L-2026-11-30-10 Partner logos: one tint, one optical weight, clean vectors
+Owner: all partner logos in similar optical proportions, consistent, with flawless SVGs that never break visually; many
+logos go in a horizontal reel.
+Rule: each logo is a one-colour SVG (fill currentColor) shown through a CSS mask in one ink tint. Sizes are set by equal
+area plus a small optical factor (heavy or dense marks down, fine type up). Use the primary mark (drop tiny tag lines).
+Trace with `scripts/trace-logo.py` (smoothing, despeckle, crop); when the source is too poor to trace cleanly, rebuild the
+mark from font outlines and simple curves and flag it for confirmation. The reel drifts slowly, pauses on hover and
+focus, fades at the edges, and becomes a still wrapping row under reduced motion. Never show a sibling brand's logo
+(Ministry of Defence belongs to AID Defence).

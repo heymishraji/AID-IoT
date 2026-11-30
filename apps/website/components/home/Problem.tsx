@@ -22,7 +22,6 @@ export function Problem() {
             <p className="prob-big data">4<span> layers</span></p>
             <p className="prob-card-t">One team</p>
             <blockquote>Circuit, firmware, cloud and app are designed together by one team in Delhi, so they work together in the field.</blockquote>
-            <figcaption>A client quote replaces this card once cleared.</figcaption>
           </figure>
         </div>
         <ol className="prob-list">

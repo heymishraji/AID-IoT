@@ -4,12 +4,12 @@ import { Pattern } from './Pattern';
 const BASE = process.env.NEXT_PUBLIC_BASE ?? '';
 
 /* Products grid (PayPal family cards, as a template): every product on the current site that leadership kept,
-   with the specs the current site states. Names marked "to be confirmed" wait for leadership. */
+   with the specs the current site states. Open naming questions are tracked in docs/plans/home-content-notes.md. */
 const ITEMS = [
   { name: 'IIoT Bridge', job: 'Industrial protocol gateway', spec: 'Modbus · RS-485 · RS-232 · 12–24 V DC', img: 'p-bridge', key: 'green', fam: 'Industrial Connectivity' },
   { name: 'Ethernet Bridge', job: 'Headless gateway for the control panel', spec: 'Ethernet · 7–24 V · 4 MB on-board log', img: 'p-gateway', key: 'green', fam: 'Industrial Connectivity' },
   { name: 'IoT Edge Lite', job: 'Edge board for integrators and equipment makers', spec: '240 MHz dual-core · 12–40 V · 27 GPIO', img: 'p-board', key: 'green', fam: 'Industrial Connectivity' },
-  { name: 'Vehicle tracker', job: 'GPS and NavIC tracking for every vehicle', spec: 'Name to be confirmed', img: 'p-tracker', key: 'orange', fam: 'Fleet and Assets' },
+  { name: 'Vehicle tracker', job: 'Live tracking, route history and emergency alerts', spec: 'GPS and NavIC · geofencing · live alerts', img: 'p-tracker', key: 'orange', fam: 'Fleet and Assets' },
   { name: 'OBD device', job: 'Engine health from the diagnostics port', spec: 'Plugs into the OBD port', img: 'p-obd', key: 'orange', fam: 'Fleet and Assets' },
   { name: 'GNSS tracker', job: 'Battery-powered, with its own modem and GNSS', spec: 'In development', img: 'p-sensor', key: 'orange', fam: 'Fleet and Assets', soon: true },
   { name: 'Ultrasonic cleaner controller', job: 'A controller we designed and built for a client', spec: 'Engineering project', key: 'copper', fam: 'Engineering services' },
@@ -54,7 +54,6 @@ export function Products() {
             </a>
           </li>
         </ul>
-        <small className="xp-src">Product images are drawn from our CAD models; studio photographs replace them.</small>
       </div>
     </section>
   );

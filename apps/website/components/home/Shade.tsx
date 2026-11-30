@@ -17,6 +17,7 @@ const SHADERS = {
   Dithering: load('Dithering'),
   Waves: load('Waves'),
   GrainGradient: load('GrainGradient'),
+  LiquidMetal: load('LiquidMetal'),
 };
 type Kind = keyof typeof SHADERS;
 

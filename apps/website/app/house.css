@@ -109,7 +109,7 @@
    never by the photo. Grain sits above the scrim but at 8% soft-light it moves text contrast by under 1%. */
 .h-photo { position: relative; isolation: isolate; }
 .h-photo img { filter: saturate(.9) contrast(1.04); }
-.h-photo::after {
+.h-photo::after, .h-grain::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -117,3 +117,7 @@
   background-size: 220px 220px, 100% 100%;
   mix-blend-mode: soft-light; opacity: .55;
 }
+
+/* .h-grain: the same fine grain on a shader section, so shaders and photos share one texture. */
+.h-grain { position: relative; isolation: isolate; }
+.h-grain > .h-wrap, .h-grain > .h-sec { position: relative; z-index: 2; }

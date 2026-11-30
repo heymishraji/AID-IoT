@@ -3,24 +3,23 @@ import { Img } from '../Img';
 import { Pattern } from './Pattern';
 
 /* Customer story (Zendesk split) and resources (card grid). Both are templates: the founders confirm which client
-   can be named and which guides exist; until then every unconfirmed line says so plainly. */
+   can be named and which guides exist. Internal status lives in docs/plans/home-content-notes.md, never on the page.
+   The story below is the AID ERP case study the current site already publishes, with the client unnamed. */
 export function Story() {
   return (
     <section className="h-sec st" id="customers" aria-labelledby="st-title">
       <div className="h-wrap st-grid">
         <div className="st-media h-photo" data-reveal>
           <Img name="ind-cold" alt="Racks of palletised goods in a warehouse aisle" />
-          <span className="st-logo">Client logo</span>
         </div>
         <div className="st-copy" data-reveal style={{ ['--i' as string]: 1 }}>
-          <p className="st-who">Customer story · client to be confirmed</p>
-          <h2 id="st-title" className="h-h3 st-h">How a warehouse team stopped finding out about problems at the end of the day.</h2>
-          <blockquote>“The client’s own words go here once they approve them: what changed for their team, in one or two sentences.”</blockquote>
-          <p className="st-by">Name, role, company</p>
+          <p className="st-who">Customer story · Multi-site enterprise</p>
+          <h2 id="st-title" className="h-h3 st-h">How a five-branch business brought stock variance to zero in two weeks.</h2>
+          <p className="st-sum">Stock counts drifted between branches, attendance was kept by hand and the books lagged behind. We put AID ERP in every branch, with scanners, label printers and tablets on the floor.</p>
           <dl className="st-facts">
-            <div><dt>Problem</dt><dd>To be confirmed</dd></div>
-            <div><dt>What we built</dt><dd>To be confirmed</dd></div>
-            <div><dt>Result</dt><dd>To be confirmed</dd></div>
+            <div><dt>Stock managed</dt><dd>5,000+ SKUs</dd></div>
+            <div><dt>Branches</dt><dd>5</dd></div>
+            <div><dt>Stock variance</dt><dd>0%</dd></div>
           </dl>
           <a className="h-link" href="#customers">Read the story <IconArrowRight size={16} stroke={2} aria-hidden /></a>
         </div>
@@ -42,7 +41,7 @@ export function Resources() {
         <div className="pr-head">
           <div className="h-head" style={{ marginBottom: 0 }}>
             <h2 id="rs-title" className="h-h2" data-reveal>Learn before you buy.</h2>
-            <p className="h-lead" data-reveal style={{ ['--i' as string]: 1 }}>Datasheets and plain-language guides from our engineers. Titles shown are planned.</p>
+            <p className="h-lead" data-reveal style={{ ['--i' as string]: 1 }}>Datasheets and plain-language guides from our engineers.</p>
           </div>
           <a className="h-btn h-btn--secondary h-btn--sm" href="#resources">All resources <IconArrowRight size={16} stroke={2} aria-hidden /></a>
         </div>

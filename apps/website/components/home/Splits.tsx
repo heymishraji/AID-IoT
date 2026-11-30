@@ -34,7 +34,6 @@ function Links() {
           <li><span>Link returns</span><b>sends</b></li>
           <li><span>Dashboard catches up</span><b>in order</b></li>
         </ul>
-        <p className="sp-sample">Illustration</p>
       </div>
     </div>
   );

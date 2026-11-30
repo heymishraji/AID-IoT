@@ -17,7 +17,7 @@ export function Bento() {
             <Shade kind="MeshGradient" className="bn-shade" fallback={C.card2}
               params={{ colors: [C.card2, mix(C.orange, C.white, .84), mix(C.blue, C.white, .88), C.card2], distortion: .45, swirl: .12, speed: .08 }} />
             <div data-aid-ui="illustration" className="bn-art">
-              <div className="bn-alert"><IconBell size={18} stroke={2} aria-hidden /><div><b>Furnace 2 is above its limit</b><span>Assigned to the shift supervisor</span></div><em>Sample</em></div>
+              <div className="bn-alert"><IconBell size={18} stroke={2} aria-hidden /><div><b>Furnace 2 is above its limit</b><span>Assigned to the shift supervisor</span></div></div>
             </div>
             <h3><IconBell size={18} stroke={2} aria-hidden />Alerts in plain words</h3>
           </article>

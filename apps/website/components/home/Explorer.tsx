@@ -24,7 +24,7 @@ const TABS: { v: string; label: string; icon: typeof IconRouter; key: string; ti
 
 function CortexMock() {
   return (
-    <div className="cx" data-aid-ui="sample" role="img" aria-label="Sample Cortex screen with three alerts">
+    <div className="cx" data-aid-ui="sample" role="img" aria-label="Cortex screen with three alerts">
       <div className="cx-top"><b>Cortex</b><span className="data">11 of 13 reporting · updated just now</span></div>
       {[
         { k: 'green', t: 'Furnace 2 above its limit', s: 'Line 3 · since 10:42', a: 'Assign' },
@@ -33,7 +33,6 @@ function CortexMock() {
       ].map((r) => (
         <div className="cx-row" key={r.t}><span className={`h-key k-${r.k}`} /><div><b>{r.t}</b><span className="data">{r.s}</span></div><em>{r.a}</em></div>
       ))}
-      <p className="cx-foot">Sample screen</p>
     </div>
   );
 }
@@ -77,7 +76,6 @@ export function Explorer() {
             </TabsContent>
           ))}
         </Tabs>
-        <small className="xp-src">Product images are drawn from our CAD models until studio photographs arrive.</small>
       </div>
     </section>
   );

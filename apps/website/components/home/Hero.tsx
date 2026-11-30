@@ -1,5 +1,6 @@
 import { IconArrowRight, IconBuildingFactory2, IconCertificate, IconPlugConnected, IconWifi, IconMail } from '@tabler/icons-react';
 import { Img } from '../Img';
+import { LogoReel } from './LogoReel';
 
 /* Annotations sit on the real parts of the photo. The SVG uses the image's own 16:10 box with the same
    "slice" cropping as object-fit: cover, so labels stay on their parts at every width. */
@@ -35,10 +36,9 @@ export function Hero() {
               <a className="h-btn h-btn--on-band" href="#explore">Explore solutions</a>
             </div>
           </div>
-          <small className="hero-credit">Image made with Figma AI; our own lab shoot replaces it</small>
         </div>
         <div className="trust">
-          <p className="trust-lead">Built for Indian industry. <span>Client logos appear here once cleared.</span></p>
+          <p className="trust-lead">Built for Indian industry.</p>
           <ul>
             <li><IconBuildingFactory2 size={20} stroke={2} aria-hidden />Designed and assembled in India</li>
             <li><IconCertificate size={20} stroke={2} aria-hidden />On GeM</li>
@@ -47,6 +47,7 @@ export function Hero() {
             <li><IconMail size={20} stroke={2} aria-hidden />Reply in one working day</li>
           </ul>
         </div>
+        <LogoReel />
       </div>
     </section>
   );
