@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { BRAND_HEX as H, mixHex } from '@aid/ui-react/web';
 
 /*
  * "Connect the three": a tiny pixel game in the brand colours, beside the enquiry form.
@@ -8,12 +9,14 @@ import { useEffect, useRef, useState } from 'react';
  */
 const COLS = 40, ROWS = 24;
 type Key = 'furnace' | 'truck' | 'cortex';
+// Pixel colours come from the brand values (canvas cannot read CSS variables): dark, base and light of each logo colour.
 const PAL: Record<string, string> = {
-  k: '#141414', w: '#FFFFFF', s: '#CFCFCB', l: '#E6E6E3',
-  g: '#1E6B35', G: '#37A955', H: '#9BD4AA',
-  o: '#B86C00', O: '#FF9A04', P: '#FFC56E',
-  b: '#1F4FA8', B: '#4586F3', C: '#A2C2F9',
+  k: H.ink, w: H.white, s: mixHex(H.ink, H.white, 0.8), l: mixHex(H.ink, H.white, 0.9),
+  g: mixHex(H.green, H.ink, 0.45), G: H.green, H: mixHex(H.green, H.white, 0.55),
+  o: mixHex(H.orange, H.ink, 0.3), O: H.orange, P: mixHex(H.orange, H.white, 0.55),
+  b: mixHex(H.blue, H.ink, 0.4), B: H.blue, C: mixHex(H.blue, H.white, 0.55),
 };
+const BG = mixHex(H.ink, H.white, 0.955), DOT = PAL.l, LAMP = mixHex(H.ink, H.white, 0.5);
 const SPRITES: Record<string, { x: number; y: number; rows: string[] }> = {
   furnace: { x: 3, y: 3, rows: [' ggggggg ', 'gGGGGGGGg', 'gGkkkkkGg', 'gGkOPOkGg', 'gGkPOPkGg', 'gGkkkkkGg', 'gGGGGGGGg', ' g     g '] },
   truck: { x: 2, y: 15, rows: ['      oooo ', '      oPPo ', 'oooooooPPOo', 'oOOOOOoOOOo', 'oOOOOOoOOOo', 'ooooooooooo', ' kk     kk '] },
@@ -51,18 +54,18 @@ export function PixelGame() {
     const c = cv.current; if (!c) return;
     const ctx = c.getContext('2d'); if (!ctx) return;
     const cell = 10; c.width = COLS * cell; c.height = ROWS * cell;
-    ctx.fillStyle = '#F4F4F2'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#E6E6E3';
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = DOT;
     for (let x = 0; x < COLS; x += 2) for (let y = 0; y < ROWS; y += 2) ctx.fillRect(x * cell + 4, y * cell + 4, 2, 2);
     const px = (x: number, y: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x * cell, y * cell, cell, cell); };
     (Object.keys(WIRES) as Key[]).forEach((k) => {
       const w = WIRES[k]; const n = Math.round(w.path.length * done[k]);
-      w.path.forEach(([x, y], i) => { if (i < n) px(x, y, w.color); else if ((x + y) % 2 === 0) px(x, y, '#E6E6E3'); });
+      w.path.forEach(([x, y], i) => { if (i < n) px(x, y, w.color); else if ((x + y) % 2 === 0) px(x, y, DOT); });
     });
     Object.values(SPRITES).forEach((s) => s.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== ' ') px(s.x + x, s.y + y, PAL[ch]); })));
     if (all) MARK.forEach(([x, y, ch]) => px(x, y, PAL[ch]));
     // lit status lamps on the bridge
-    (['furnace', 'truck', 'cortex'] as Key[]).forEach((k, i) => px(17 + i * 2, 14, done[k] >= 1 ? WIRES[k].color : '#83827E'));
+    (['furnace', 'truck', 'cortex'] as Key[]).forEach((k, i) => px(17 + i * 2, 14, done[k] >= 1 ? WIRES[k].color : LAMP));
   }, [done, all]);
 
   const connect = (k: Key) => {

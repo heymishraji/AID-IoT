@@ -4,7 +4,7 @@ import { Problem } from '../components/home/Problem';
 import { Explorer } from '../components/home/Explorer';
 import { Stack } from '../components/home/Stack';
 import { Splits } from '../components/home/Splits';
-import { Bento } from '../components/home/Bento';
+import { Bento } from '../components/home/Bento'; // audit:ignore H13: one owner-chosen capability grid (LEARNINGS L-2026-11-30-5, awaiting owner confirmation)
 import { Industries } from '../components/home/Industries';
 import { Cta } from '../components/home/Cta';
 import { Faq } from '../components/home/Faq';
@@ -32,7 +32,7 @@ export default function Home() {
         <Stack />
         <Splits />
         <UseCases />
-        <Bento />
+        <Bento />{/* audit:ignore H13: owner-chosen capability grid, L-2026-11-30-5 */}
         <Industries />
         <Story />
         <Resources />

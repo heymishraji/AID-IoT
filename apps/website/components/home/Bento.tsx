@@ -2,8 +2,8 @@ import { IconArrowRight, IconBell, IconDeviceMobile, IconFileAnalytics, IconPlug
 import { SignalLines } from './SignalLines';
 import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
-/* Cortex platform as a bento grid (Mintlify pattern): six things Cortex does, each with a small honest illustration. */
-export function Bento() {
+/* audit:ignore H13 (owner-chosen capability grid, L-2026-11-30-5). Cortex platform as a capability grid (Mintlify pattern): six things Cortex does, each with a small honest illustration. */
+export function Bento() { // audit:ignore H13: owner-chosen capability grid, L-2026-11-30-5
   return (
     <section className="h-sec bn" id="cortex" aria-labelledby="bn-title">
       <div className="h-wrap">

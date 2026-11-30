@@ -19,7 +19,7 @@
 
 /* ---- Partner logo reel */
 .aid-reel { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: 1.75rem; }
-.aid-reel-title { font-size: .9375rem; font-weight: 500; color: var(--aid-palette-ink-700); }
+.aid-reel-title { font-size: 1rem; font-weight: 500; color: var(--aid-palette-ink-700); }
 .aid-reel-view { overflow: hidden; border-radius: 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .aid-reel-view:focus-visible { outline: 2px solid var(--aid-palette-ink-950); outline-offset: 4px; }
 .aid-reel-track { display: flex; width: max-content; animation: aid-reel-drift 42s linear infinite; }

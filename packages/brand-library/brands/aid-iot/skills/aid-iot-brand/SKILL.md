@@ -3,7 +3,7 @@ name: aid-iot-brand
 description: The single source of truth for the AID IoT brand. Use it to PLAN, BUILD or REVIEW anything AID IoT - the brand website (architecture, pages, sections, copy), product UI and dashboards, components, motion, 3D, imagery, illustration, icons - in any stack (default Next.js + shadcn/ui + Tailwind). Use whenever a task mentions AID IoT, its products (GPS tracker, OBD, vehicle systems, AID Fresh cold chain, IIoT Bridge, connected machines, AID ERP) or asks for on-brand IoT work, a page plan, a brand review or a design-system decision.
 license: Proprietary. Internal use only.
 metadata:
-  status: "v0.3 - finish gate added 2026-11-30; colour rules under review (L-2026-11-30-1)"
+  status: "v0.4 - web page playbook (§24) from the Home page, 2026-11-30"
   library-version: "0.0.1"
   owner: "AID IoT product/design lead (approves every change; owns versioning)"
 ---
@@ -1071,3 +1071,63 @@ Decisions log in the AID workspace: `docs/DECISIONS.md`.
   one fix" story and the "Fix" loader.
 - v0.1 · 2026-11-28 · First full skill: replaces the stub. Built from owner decisions (Copper, light only, original
   mark optically corrected, Next.js + shadcn, one icon system) and research 16–21.
+
+## §24 Web page playbook (from the Home page, v0.4, 2026-11-30)
+The Home page is the reference build. Every further web page (solution, product, industry, company, contact) is built
+from the same parts in the same order of work. Owner decisions behind this section: LEARNINGS L-2026-11-30-1 to -10.
+
+### 24.1 Order of work (do not skip)
+1. Plan: the page's one job, its visitor, its one primary action; pick blocks from 24.3 before inventing new ones.
+2. Content: real facts only (current site, founders, datasheets). Open questions and stand-ins go to
+   `docs/plans/<page>-content-notes.md`, never onto the page (L-9).
+3. Imagery: own photos first; then licensed stock; then AI images (never of our products: products are photos or CAD
+   renders). Every photo gets the photo finish (24.4).
+4. Build with `@aid/ui-react` (components) and `@aid/ui-react/web` (pattern, shaders, partner logos); house roles in
+   `house.css` (`--h-*`) map to brand tokens. No raw colours (audit H1).
+5. Check every width 360 to 1920 px: no sideways scroll; 16 px phone text; 44 px targets; reduced motion.
+6. Finish gate (§21.4): `audit.mjs page|code|copy` at zero fails, then deslop, impeccable and Apple design reviews on
+   real screenshots at 390 and 1440 px; fix, recapture, re-run what failed.
+7. Document: new rules go to LEARNINGS.md; the design system's Home blocks page gets new captures.
+
+### 24.2 Page frame (every page)
+Header with mega menus (Remote pattern) · the page's sections · "Tell us the problem" lead block (Zaro form + pixel
+game) · footer. One primary action per view, always "Tell us the problem" unless the page's job is narrower.
+
+### 24.3 Blocks (code: apps/website/components/home; captures: design system › Home page blocks)
+| Block | Job | Use on |
+|---|---|---|
+| Hero (photo card + trust row + partner reel) | Say what we are, with one real photo, two actions, proof | Every top-level page; product pages use the product render instead |
+| Problem list | The jobs we take off the client's hands | Solution and industry pages |
+| Solution explorer (tabs on a stage) | Compare options without leaving the page | Home, solution hubs |
+| Products grid | Each product with its key spec, plus "ask us to adapt" | Home, family pages |
+| Isometric stack (scroll build) | The layers one team designs | Home, engineering services |
+| Splits (text + honest diagram) | Three reasons, each shown | Any page needing proof of how |
+| Use-case grid (pattern flow) | Where it already works | Product pages |
+| Capability grid (one per page at most) | What a platform does | Cortex, platform pages (L-5 awaiting owner) |
+| Industries (the one dark band) | Pick your industry | Home, solution hubs |
+| Customer story (numbers) | One real outcome | Home, industry pages |
+| Resources | Learn before you buy | Any page |
+| CTA (Signal Orange band, two doors) | Ready solution or engineering | Every page, before the FAQ |
+| FAQ | The questions that stop an enquiry | Every page |
+
+### 24.4 Visual layer (one source: `@aid/ui-react/web` + `web.css`)
+- Photo finish: wrap every photograph in `.aid-photo` (grade, static grain, edge shade). Text on a photo gets its own
+  scrim; text sits above the grain (L-8).
+- Shaders: use `SHADER_PRESETS` only (`signalMesh` light CTA, `blackMetal` dark band, `stageWaves(family)`,
+  `tileMesh`/`tileWaves`, `brandStrip`). Calm but rich, one hue family per surface; never orange blended with green or
+  blue; ink text on light presets, white text plus scrim on dark (L-7). New preset = owner approval + add it there.
+- Pattern: `<Pattern>` (node lattice), tinted per section, faded, at most one per viewport; `flow` once per page.
+- Partner logos: `<PartnerLogoReel>`; one tint, equal optical weight, clean vectors (`scripts/trace-logo.py`); never a
+  sibling brand's logo (L-10).
+- Colour per page: white page; Signal Orange for the one action; the page's family colour (green connectivity, orange
+  fleet, blue Cortex, ink services) tints its pattern, stage waves and keys. One dark band per page.
+- Shape: concentric radii (media 12, card 8, control 4; inner = outer minus padding). Section padding 5 to 10 rem.
+
+### 24.5 Motion
+`data-reveal` once per element as it enters; the scroll-built stack on desktop only; beams on diagrams; pattern flow
+once per page; the partner reel; shaders at speed 0.06 to 0.12. Reduced motion: everything visible at rest, loops
+paused, shaders as a still frame, the reel as a wrapping row.
+
+### 24.6 Done means
+Audits at zero fails · three finish passes recorded (§21.3 "Finish gate") · no internal notes on the page · content
+notes file updated · design system blocks recaptured · LEARNINGS updated · committed and pushed.

@@ -8,11 +8,22 @@ import { PARTNER_LOGOS, type PartnerLogo } from './partner-logos.data';
  */
 const AREA = 5200; // px² per logo before correction
 
+const dims = (logo: PartnerLogo, area: number) => { const r = logo.w / logo.h; const h = Math.sqrt(area / r) * logo.k; return { width: Math.round(h * r), height: Math.round(h) }; };
+
+/** One logo, drawn from its own path. Use for grids; the reel uses symbols so each path ships once. */
 export function PartnerLogoMark({ logo, area = AREA }: { logo: PartnerLogo; area?: number }) {
-  const r = logo.w / logo.h; const h = Math.sqrt(area / r) * logo.k;
   return (
-    <svg viewBox={`0 0 ${logo.w} ${logo.h}`} width={Math.round(h * r)} height={Math.round(h)} role="img" aria-label={logo.name} className="aid-reel-logo">
+    <svg viewBox={`0 0 ${logo.w} ${logo.h}`} {...dims(logo, area)} role="img" aria-label={logo.name} className="aid-reel-logo">
       <path fill="currentColor" fillRule="evenodd" d={logo.d} />
+    </svg>
+  );
+}
+
+/* Each path is defined once as a <symbol>; both reel rows <use> it, so the page carries every path only once. */
+function Symbols({ logos }: { logos: PartnerLogo[] }) {
+  return (
+    <svg width="0" height="0" aria-hidden focusable="false" style={{ position: 'absolute' }}>
+      {logos.map((l) => <symbol key={l.id} id={`aid-partner-${l.id}`} viewBox={`0 0 ${l.w} ${l.h}`}><path fill="currentColor" fillRule="evenodd" d={l.d} /></symbol>)}
     </svg>
   );
 }
@@ -20,7 +31,13 @@ export function PartnerLogoMark({ logo, area = AREA }: { logo: PartnerLogo; area
 function Row({ logos, hidden }: { logos: PartnerLogo[]; hidden?: boolean }) {
   return (
     <ul className="aid-reel-row" aria-hidden={hidden || undefined}>
-      {logos.map((l) => <li key={l.id}>{hidden ? <span aria-hidden><PartnerLogoMark logo={l} /></span> : <PartnerLogoMark logo={l} />}</li>)}
+      {logos.map((l) => (
+        <li key={l.id}>
+          <svg {...dims(l, AREA)} className="aid-reel-logo" role={hidden ? undefined : 'img'} aria-label={hidden ? undefined : l.name} aria-hidden={hidden || undefined}>
+            <use href={`#aid-partner-${l.id}`} />
+          </svg>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -28,6 +45,7 @@ function Row({ logos, hidden }: { logos: PartnerLogo[]; hidden?: boolean }) {
 export function PartnerLogoReel({ title = 'Our collaborators', logos = PARTNER_LOGOS, className }: { title?: string; logos?: PartnerLogo[]; className?: string }) {
   return (
     <div className={['aid-reel', className].filter(Boolean).join(' ')}>
+      <Symbols logos={logos} />
       <p className="aid-reel-title">{title}</p>
       <div className="aid-reel-view" tabIndex={0} role="region" aria-label={title}>
         <div className="aid-reel-track"><Row logos={logos} /><Row logos={logos} hidden /></div>

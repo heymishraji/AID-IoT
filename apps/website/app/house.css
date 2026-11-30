@@ -53,7 +53,7 @@
   --h-r-control: var(--aid-radius-control, 4px);
   --h-r-card: 8px;
   --h-r-media: 12px;
-  --h-shadow-float: 0 1px 2px rgb(20 20 20 / .06), 0 12px 32px -12px rgb(20 20 20 / .18);
+  --h-shadow-float: 0 1px 2px color-mix(in srgb, var(--aid-palette-ink-950) 6%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--aid-palette-ink-950) 18%, transparent);
 
   /* Motion */
   --h-ease: cubic-bezier(.2, .7, .2, 1);
@@ -83,7 +83,7 @@
 .h-btn--ink:hover { background: var(--aid-palette-ink-800); }
 .h-btn--secondary { background: var(--h-white); color: var(--h-ink); border-color: var(--h-line-strong); }
 .h-btn--secondary:hover { border-color: var(--h-ink); }
-.h-btn--on-band { background: transparent; color: var(--h-on-band); border-color: rgb(255 255 255 / .32); }
+.h-btn--on-band { background: transparent; color: var(--h-on-band); border-color: color-mix(in srgb, var(--aid-palette-ink-0) 32%, transparent); }
 .h-btn--on-band:hover { border-color: var(--h-on-band); }
 .h-btn--sm { min-height: 44px; padding: 0 1rem; font-size: .9375rem; }
 .h-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--h-ink); font-weight: 600; font-size: var(--h-small); text-decoration: none; }
