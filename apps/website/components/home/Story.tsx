@@ -17,7 +17,7 @@ export function Story() {
           <h2 id="st-title" className="h-h3 st-h">How a five-branch business brought stock variance to zero in two weeks.</h2>
           <p className="st-sum">Stock counts drifted between branches, attendance was kept by hand and the books lagged behind. We put AID ERP in every branch, with scanners, label printers and tablets on the floor.</p>
           <dl className="st-facts">
-            <div><dt>Stock managed</dt><dd>5,000+ SKUs</dd></div>
+            <div><dt>Stock managed</dt><dd>5,000+<small> SKUs</small></dd></div>
             <div><dt>Branches</dt><dd>5</dd></div>
             <div><dt>Stock variance</dt><dd>0%</dd></div>
           </dl>

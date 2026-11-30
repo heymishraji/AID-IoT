@@ -18,7 +18,7 @@ export function Lead() {
         <div className="lead-ask">
           <h2 id="lead-title" className="h-h2">Tell us which problem is costing you the most.</h2>
           <p className="h-lead">We look at it with you before you commit to anything. An engineer from our Delhi team replies within one working day.</p>
-          <p className="lead-direct">Or call <a href={`tel:${CONTACT.tel}`} className="data">{CONTACT.phone}</a> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          <p className="lead-direct">Or call <a href={`tel:${CONTACT.tel}`} className="tnum">{CONTACT.phone}</a> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
           <PixelGame />
         </div>
         <div className="lead-form-wrap">
@@ -26,7 +26,7 @@ export function Lead() {
             <div className="lead-done" role="status">
               <span className="lead-done-ic"><IconCheck size={26} stroke={2.2} aria-hidden /></span>
               <h3 className="h-h3">Thank you. We have your problem.</h3>
-              <p>An engineer will reply within one working day, usually by phone. If it is urgent, call <span className="data">{CONTACT.phone}</span>.</p>
+              <p>An engineer will reply within one working day, usually by phone. If it is urgent, call <span className="tnum">{CONTACT.phone}</span>.</p>
             </div>
           ) : (
             <form className="lead-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>

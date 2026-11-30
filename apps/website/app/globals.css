@@ -11,7 +11,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;
-  background: var(--aid-color-surface-canvas);
+  background: var(--aid-palette-ink-0);
   color: var(--aid-color-text-primary);
   font-family: var(--aid-font-family-sans);
   font-size: var(--h-body);

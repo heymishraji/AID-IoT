@@ -164,3 +164,15 @@ Trace with `scripts/trace-logo.py` (smoothing, despeckle, crop); when the source
 mark from font outlines and simple curves and flag it for confirmation. The reel drifts slowly, pauses on hover and
 focus, fades at the edges, and becomes a still wrapping row under reduced motion. Never show a sibling brand's logo
 (the Ministry of Defence logo belongs to the sibling brand).
+
+## L-2026-11-30-11 Finish pass findings that become rules
+Source: the Home page finish gate (deslop, impeccable, Apple design; docs/reviews/home-finish-gate-2026-11-30.md in
+the workspace). Status: applied on the Home page; proposed for merge into §16 and §18.
+- Focus is always visible: a solid 2 px outline in the link colour on every component, white on dark surfaces.
+  shadcn's 50% ring alone measured 1.4:1, which fails WCAG 1.4.11.
+- Text over a moving shader is measured at the shader's brightest point, not its average; add a scrim until 4.5:1 holds.
+- "White page" means body and section backgrounds are white; grey is only for cards and stages.
+- Product renders sit in a contained media box (grid row minmax(0, 1fr), overflow hidden, object-fit contain).
+- Cards in a row share rows (subgrid), so titles, text and links line up whatever the copy length.
+- Numeric ranges are written "12 to 24 V" (plain language, and no dash ambiguity).
+- No multi-hue shader strips and no waves behind text; presets brandStrip and tileWaves are retired.

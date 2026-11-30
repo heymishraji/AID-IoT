@@ -567,3 +567,58 @@
 /* CTA doors: same rows in both cards, so titles, text and links line up whatever the text length. */
 .cta-doors > div { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
 .cta-doors .cta-link { align-self: end; }
+
+/* ================= Round 8: finish pass (deslop, impeccable, Apple design reviews, 2026-11-30) ================= */
+/* White page (owner decision): sections sit on white; grey is for cards and stages only. */
+:root { --h-canvas: var(--h-white); }
+/* Products: the render stays inside its box (it overflowed and covered the text). */
+.pr-media { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+.pr-media img { width: 100%; height: 100%; max-width: 80%; max-height: none; object-fit: contain; }
+/* Problem card: card radius, one edge treatment, Signal Orange top rule instead of the shader strip. */
+.prob-card { border-radius: var(--h-r-card); box-shadow: none; padding-top: 1.5rem; border-top: 3px solid var(--h-action); }
+/* Story figures on one line; unit set smaller. */
+.st-facts dd { white-space: nowrap; }
+.st-facts dd small { font-size: .55em; font-weight: 500; color: var(--h-ink-2); letter-spacing: 0; }
+/* CTA doors are cards: card radius. */
+.cta-doors > div { border-radius: var(--h-r-card); }
+/* Explorer: two columns with a clear reading order: copy, notes, then the "not on this list" card; render on the right. */
+.xp-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "copy visual" "notes visual" "float visual"; align-items: start; row-gap: 1.75rem; min-height: 0; }
+.xp-copy { grid-area: copy; } .xp-visual { grid-area: visual; align-self: center; } .xp-notes { grid-area: notes; align-self: start; }
+.xp-float { grid-area: float; position: relative; left: auto; right: auto; bottom: auto; justify-self: start; }
+.xp-note { padding-left: 1.25rem; }
+@media (max-width: 767px) {
+  .xp-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "visual" "notes" "float"; padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .xp-float { position: static; max-width: none; justify-self: stretch; }
+}
+/* Bento: tighter tiles, labels aligned with their bars, no dead space on phones. */
+.bn-tile { min-height: 13rem; }
+.bn-art { text-align: left; }
+@media (max-width: 767px) { .bn-tile { min-height: auto; } .bn-art { padding-block: 1.5rem; } }
+/* Industries: reads black (the metal at lower strength on the deepest ink). */
+.ind { background: var(--aid-palette-ink-1000); }
+.ind-shade { opacity: .42; }
+/* Hero on phones: keep the photo visible above the copy; keep the "Coming next" label. */
+@media (max-width: 767px) {
+  .hero-card picture img { object-position: 60% 30%; }
+  .hero-scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--aid-palette-ink-1000) 0%, transparent) 0%, color-mix(in srgb, var(--aid-palette-ink-1000) 20%, transparent) 38%, color-mix(in srgb, var(--aid-palette-ink-1000) 86%, transparent) 72%); }
+  .hero-pill span { display: inline-block; }
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Round 8 (Apple design review) */
+/* Industries: lead text white and a deeper scrim mid-stop, so it holds 4.5:1 even when a metal highlight passes. */
+.ind .h-lead { color: var(--h-on-band); }
+.ind-scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--aid-palette-ink-1000) 72%, transparent) 0%, color-mix(in srgb, var(--aid-palette-ink-1000) 60%, transparent) 45%, color-mix(in srgb, var(--aid-palette-ink-1000) 55%, transparent) 100%); }
+/* Focus on dark surfaces: white outline (the deep-orange ring is 2.8:1 on ink). */
+.hero-card :focus-visible, .ind :focus-visible { outline-color: var(--aid-palette-ink-0); }
+/* Lead form fields: the same 2 px focus outline as everything else. */
+.lead-field input:focus-visible, .lead-field textarea:focus-visible { outline: 2px solid var(--h-link); outline-offset: 2px; }
+/* Phone and email links: 44 px targets. */
+.lead-direct a, .ft-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Hero pill on phones: keep "Coming next" and let it wrap. */
+@media (max-width: 767px) { .hero-pill { white-space: normal; flex-wrap: wrap; row-gap: .35rem; padding-block: .4rem; } }
+/* CTA doors: subgrid so title, text and link rows line up across both cards. */
+.cta-doors { grid-template-rows: repeat(4, auto); }
+.cta-doors > div { grid-row: span 4; grid-template-rows: subgrid; }
+/* Small labels never below 12 px. */
+.sp-panel-t, .pr-tag, .sp-hub .data, .sp-log .data, .sp-log b { font-size: max(.75rem, 12px); }

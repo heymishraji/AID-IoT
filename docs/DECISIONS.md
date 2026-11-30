@@ -139,3 +139,10 @@ Source for the decision tracker page (`npm run decisions` → docs/decisions.htm
   Shaders stay calm but brand-rich, one hue family per surface: Signal Orange mesh on the light CTA, black liquid metal on the dark industries band.
   Partner logos: one tint, equal optical weight, clean one-colour vectors, in a slow reel; Ministry of Defence stays off AID IoT.
   The final zip will also hold the design system and all research for both AID IoT and AID Defence; the design system is shown before the finish pass and the zip.
+- **2026-11-30 · Home finish gate and design system v0.2.**
+  The Home page passed the finish gate (audits at 0 fail; deslop, impeccable and Apple design reviews applied; report in docs/reviews/home-finish-gate-2026-11-30.md).
+  The web layer (pattern, shader presets, partner logos, photo finish) moved into @aid/ui-react/web so the website and design system share one source.
+  Shader presets brandStrip and tileWaves retired (multi-hue blend; waves behind text). Focus is a solid 2 px outline in the link colour on every component.
+  Design system v0.2: one page per component with code, website section, logo applications for both brands.
+  Still open with the owner: one capability grid (bento) per page (L-2026-11-30-5).
+

@@ -1113,8 +1113,8 @@ game) · footer. One primary action per view, always "Tell us the problem" unles
 ### 24.4 Visual layer (one source: `@aid/ui-react/web` + `web.css`)
 - Photo finish: wrap every photograph in `.aid-photo` (grade, static grain, edge shade). Text on a photo gets its own
   scrim; text sits above the grain (L-8).
-- Shaders: use `SHADER_PRESETS` only (`signalMesh` light CTA, `blackMetal` dark band, `stageWaves(family)`,
-  `tileMesh`/`tileWaves`, `brandStrip`). Calm but rich, one hue family per surface; never orange blended with green or
+- Shaders: use `SHADER_PRESETS` only (`signalMesh` light CTA, `blackMetal` dark band on ink 1000 at .42 with a scrim,
+  `stageWaves(family)`, `tileMesh`). Retired: multi-hue strips and waves behind text (finish pass, L-11). Calm but rich, one hue family per surface; never orange blended with green or
   blue; ink text on light presets, white text plus scrim on dark (L-7). New preset = owner approval + add it there.
 - Pattern: `<Pattern>` (node lattice), tinted per section, faded, at most one per viewport; `flow` once per page.
 - Partner logos: `<PartnerLogoReel>`; one tint, equal optical weight, clean vectors (`scripts/trace-logo.py`); never a
@@ -1122,6 +1122,10 @@ game) · footer. One primary action per view, always "Tell us the problem" unles
 - Colour per page: white page; Signal Orange for the one action; the page's family colour (green connectivity, orange
   fleet, blue Cortex, ink services) tints its pattern, stage waves and keys. One dark band per page.
 - Shape: concentric radii (media 12, card 8, control 4; inner = outer minus padding). Section padding 5 to 10 rem.
+
+- Accessibility details the finish pass caught (L-11): every focusable element shows a solid 2 px outline in the link
+  colour (white on dark surfaces); text on a moving shader keeps 4.5:1 at the shader's brightest point; contact links
+  are 44 px targets; a row of cards shares rows (CSS subgrid) so their links line up; product renders are contained.
 
 ### 24.5 Motion
 `data-reveal` once per element as it enters; the scroll-built stack on desktop only; beams on diagrams; pattern flow

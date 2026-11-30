@@ -32,7 +32,7 @@
   --destructive: var(--aid-color-feedback-danger-fg);
   --border: var(--aid-brand-neutral-200);
   --input: var(--aid-brand-neutral-300);
-  --ring: var(--aid-brand-color-data-viz-1);
+  --ring: var(--aid-color-text-link); /* AID: focus must reach 3:1 (WCAG 1.4.11); the link colour does, data-viz-1 did not */
 
   /* Charts: the brand's data-viz roles; state colours are never used as series colours. Brand roles only in this file. */
   --chart-1: var(--aid-brand-color-data-viz-1);
@@ -159,3 +159,7 @@
 [data-slot="sheet-content"] > button:last-child { display: grid; place-items: center; width: 2rem; height: 2rem; top: 0.75rem; right: 0.75rem; border-radius: calc(var(--radius) - 2px); }
 /* Card titles are headings in our pages (h2/h3 via role); keep shadcn's look. */
 [data-slot="card-title"][role="heading"] { font-size: 1rem; }
+
+/* AID: a solid 2 px focus outline on every component, in addition to shadcn's soft ring (which is 50% alpha and
+   too faint on its own: WCAG 1.4.11 needs 3:1 for focus indicators). */
+[data-slot]:focus-visible { outline: 2px solid var(--aid-color-text-link); outline-offset: 2px; }

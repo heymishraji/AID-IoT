@@ -1,119 +1,67 @@
 # Context — AID brand system + design system
 
-_Last rewritten: 2026-11-30 (Home rethink: industry convention for the first screen; four palette options awaiting the owner).
-Branch `claude/hopeful-mayer-451w4q` (contains the 27 Nov branch); not on main yet._
+_Last rewritten: 2026-11-30 (end of day: Home page finished through the finish gate; design system v0.2 with every
+component; waiting on the owner's review, then "build zip"). Branch `claude/hopeful-mayer-451w4q`; not on main yet._
 
-## This session (2026-11-30): rethink after the owner rejected the pale, data-led Home
-- Owner: the shipped Home is pale with no personality; the first screen should say what AID has and offers, in one
-  clean visual, as the industry does (Samsung and others); no numbers or live data on landing; the palette is dull.
-- **Process:** installed `frontend-design-deslop` and `apple-design` (MIT) in `.claude/skills/`; brand skill v0.3 adds
-  the finish gate (§21.4): deslop, impeccable, Apple design on every result. LEARNINGS L-2026-11-30-1..3.
-- **Research:** 25 (old research mapped to sections; what the page ignored), 26 (mesh gradients, three.js, Magic UI,
-  21st.dev), 27 (22 IoT/tech home pages: 0 lead with data; photo + category headline + offer tiles), 28 (41 sites'
-  colours; why cream + copper is dull; six multicolour-logo strategies).
-- **Round-3 direction board** (live three.js IIoT Bridge from our CAD, logo-hue mesh field) was superseded by the
-  owner's convention feedback before publishing; its pieces (field shader, CAD → GLB → three.js, studio renders) remain
-  in `apps/website/scripts/iso/bridge_glb.py` and the session scratchpad.
-- **Palette board:** https://claude.ai/artifact/VWA27F2JG4rBqTESwiwECc: A White and Signal Orange (recommended),
-  B Deep Green, C Logo Tints on White, D Copper refined, each on the same conventional home slice; blue excluded
-  because AID Defence owns it. Waiting on the owner's choice; nothing rebuilt yet.
+## Where we are
+- **AID IoT Home page** (apps/website, Next.js 14 static export + Tailwind v4 + @aid/ui-react): 16 sections built on
+  the owner's references (Mobbin collection "AID IOT Reference by Ankit"): header with mega menus (Remote), hero photo
+  card + trust row + collaborator reel (Amperos), problem list, solution explorer, products, isometric scroll stack,
+  splits, use cases, Cortex capability grid, industries (black liquid-metal band), customer story, resources,
+  Signal Orange CTA, FAQ, lead form with pixel game, footer.
+  Preview: https://claude.ai/artifact/QXQjyaDzG8pwd3oMaoT4vD (v7). First load 123 KB.
+- **Finish gate passed** (2026-11-30): audits page/code/copy at 0 fail; deslop, impeccable and Apple design reviews
+  (Opus, separate passes) applied. Report: `docs/reviews/home-finish-gate-2026-11-30.md`. Deferred with reasons there.
+- **Design system v0.2** (apps/design-system, Vite): https://claude.ai/artifact/Mq4y8UNQW5u6ZfuRNiV5p5
+  - One page per component (59 shadcn + AID patterns), shadcn docs format: Preview/Code tabs, copy; generated from
+    `src/examples/*.tsx` (module + `?raw`, so code shown = code running).
+  - Website section: web principles, Home page blocks (captures at 1440/390), shaders, photo finish, brand pattern,
+    partner logos.
+  - Logo › Applications: AID IoT and AID Defence as app icon, favicon, brand icon, on a product, on a T-shirt.
+  - Not yet: copy-to-Figma (components are copyable as code only).
+- **@aid/ui-react 0.3**: web layer on its own entry `@aid/ui-react/web` + `web.css`: Pattern (node lattice), Shade +
+  SHADER_PRESETS (signalMesh, blackMetal, stageWaves(family), tileMesh), PartnerLogoReel + PARTNER_LOGOS, photo finish
+  (`.aid-photo`) and grain (`.aid-grain`). Website and design system both use it (one source).
+  react-resizable-panels pinned to v3 (React 18). Focus: solid 2 px outline in the link colour on every component.
+- **Skill aid-iot-brand v0.4**: §24 web page playbook (order of work, page frame, blocks, visual layer, motion, done
+  means); LEARNINGS L-2026-11-30-1 to -11. The design-system site and skill are what further pages build from.
 
-## Earlier (2026-11-29, later): Home rebuilt, IA set by leadership answers
-- Owner judged the first build a wireframe. Rebuilt with the impeccable skill (PRODUCT.md, direction contract in
-  `apps/website/.impeccable/surfaces/`, DESIGN.md + `.impeccable/design.json` derived from the build) and Mobbin research.
-- **IA v1.1** `packages/brand-library/brands/aid-iot/IA.md`: from the leadership PDF answers and the current site
-  (aid-iot.in, research 24). Families Industrial Connectivity (IIoT Bridge, lead), Fleet & Assets, Embedded
-  engineering, all on Cortex; industries logistics, manufacturing, utilities, smart cities. AidFresh, vending, visitor
-  management, ERP, store and courses leave the site. Facts to confirm are in IA.md §6.
-- **Home** ("Catch the problem at 10:42, not at closing time."): hero stage with sample furnace reading, phone alert,
-  truck card; "One day at one operation" with a time rail and moving clock (06:00 → 18:00), the IIoT Bridge exploded at
-  10:42; four family rows with CAD line drawings; field band; how we work; contact close; footer with legal name and
-  one sister-brand line. Five finish-review rounds; final disposition **ship**. Audit 0 fail at 320–1920 + reduced motion.
-- Documenter drift fixed: gradient fields cut to three, one copper fill per screen, motion timings as tokens.
-  Still open: a few raw values in `home.css` (phone radii, small font sizes), dead CSS in `globals.css`, unused
-  `HowItFits.tsx`/`iso.tsx`, and `ColdRoomChart.tsx` now draws the furnace chart (rename).
+## Owner decisions this session (all logged in DECISIONS.md)
+- Palette A: white page, ink #141414, Signal Orange #FF9A04 as the only action colour with ink text; green and blue as
+  family keys. First screen follows industry convention (category headline, one real photo, actions; no data).
+- Positioning: an IoT embedded design and development (engineering) company, not a manufacturer.
+- Shaders calm but brand-rich, one hue family per surface: Signal Orange mesh on the light CTA; black liquid metal on the
+  industries band. Every photo gets the grain finish; text on photos gets a scrim.
+- Internal notes never on pages: status lives in `docs/plans/home-content-notes.md`.
+- Partner logos: one tint, equal optical weight, clean vectors, slow reel; Ministry of Defence stays off AID IoT.
+- Products never AI-generated (photos or CAD renders). Light mode only.
+- Final zip (on "build zip" only): skill, design system, pages and code, all assets, and all research for both AID IoT
+  and AID Defence websites.
 
-## Earlier this session (2026-11-29): the skill builds its first page
-- Owner approved the six skill choices (corners 2/4/8/12, no pill buttons, no eyebrows, Solutions-first nav, logo
-  colours only in the mark) and 2 px icons everywhere.
-- **Tokens:** Copper scale, warm neutrals (brand.neutral), harmonic tints (apricot, clay, sage, periwinkle, sand) and
-  five gradient recipes (dawn, field, horizon, signal, sheen) are in `brands/aid-iot/tokens/`; mark colours moved to
-  core `color.mark.*`. All contrast and isolation checks pass.
-- **Skill v0.2** (`.../skills/aid-iot-brand/SKILL.md`): soft harmonic gradients (owner found copper-only harsh),
-  CAD-generated isometric line drawings for hardware (research 22, build123d), premium imagery sources and a
-  stricter bar (research 23; owner judged the round-1 AI images not good enough).
-- **apps/website** (Next.js 14 static export + Tailwind v4 + @aid/ui-react): Home page built with the skill. Passes
-  the skill audit at 320–1920 px, reduced motion, code and copy; 117 KB first-load JS. Isometric story generated by
-  `apps/website/scripts/iso/draw.py`; photos by `scripts/images.py` from nine curated free-licence photos
-  (`assets/imagery/stock/aid-iot/`, CREDITS.md). Preview: https://claude.ai/artifact/QXQjyaDzG8pwd3oMaoT4vD
-- Facts awaiting leadership are visible placeholders on the page (proof, reply time, phone, pilot terms).
+## Imagery and assets
+- Figma AI images (owner's credits, Figma file `Tk7xJsXiet6wzeP14ZIMdy`): hero lab, utilities, smart cities
+  (`assets/imagery/generated/figma/`). Stock: `assets/imagery/stock/` (CREDITS.md). Products: CAD studio renders.
+- Partner logos: sources in `assets/partners/source/`; traced with `scripts/trace-logo.py`; Precision rebuilt as a
+  clean vector (ask Precision for theirs).
 
-## This session (2026-11-28): the AID IoT brand skill
-- Owner answered the skill questionnaire (`docs/brand/SKILL-QUESTIONS.md`): Copper for AID IoT; AID IoT mark = the
-  original drawing in its original colours, optically corrected; light mode only for every output; one big skill file
-  as the single source of truth; plan, build and review modes; hard rules block hand-off; Next.js + shadcn; one icon
-  system for every brand; the owner approves every UX/UI skill change.
-- **Research 16–21** (six parallel agents): 16 Mobbin reference study (58 refs saved to the owner's Mobbin collection
-  "AID IoT — brand skill references"), 17 heuristic UX audit of 15 direct and indirect competitors (Nielsen + brand
-  lenses, 34 rules), 18 creative elements (66, from 21st.dev and others) and Stripe-style copper gradients,
-  19 AI slop checklist + illustration + imagery + icons, 20 motion/3D/performance (libraries measured), 21 design
-  systems, stack and site architecture.
-- **The skill**: `packages/brand-library/brands/aid-iot/skills/aid-iot-brand/` = `SKILL.md` (v0.1.1, 23 sections,
-  13 hard rules, taste rubric), `LEARNINGS.md` (owner-approved loop, merged back into SKILL.md), `scripts/audit.mjs`
-  (copy, code, and page checks at 8 widths + reduced motion; tested on planted faults). Linked at
-  `.claude/skills/aid-iot-brand`; ships in the aid-iot export. Aligned with @aid/ui-react (2 px Tabler, signal
-  schematics) after merging the 27 Nov branch.
-- **Analysis page** (heuristic evaluation, nuances, creative patterns, choices needing a yes):
-  https://claude.ai/artifact/MgDamuSKBTYyTzFUBomgUP
-
-## Previous session (2026-11-27), round 2
-
-## This session (2026-11-27), round 2
-- Owner rejected the v0.1 concept (dark chrome in light mode, generic, not grounded). Round 2, light mode only:
-  - **UX brief** `docs/studies/lighthouse-dashboard/UX-BRIEF.md`: the dashboard's job, five personas, every element
-    of the current app questioned (keep / change / remove, why), data → insight → visual, hierarchy.
-  - **Research** (docs/research/): 12 dashboard references (Mobbin heuristic evaluations incl. Vercel, Jira,
-    YouTube Studio; component inventory vs shadcn), 13 design-system choice (shadcn/ui), 14 illustration styles,
-    15 map providers (Ola Maps is MapLibre underneath; Google needs Map ID + deck.gl). Map spec:
-    `docs/studies/lighthouse-dashboard/MAP-SPEC.md`.
-  - **@aid/ui-react v0.2**: shadcn/ui (Radix, Tailwind v4, 22 components via the CLI, Tabler icons) themed from the
-    brand library by `src/styles/theme.css` (brand roles only); AID patterns (StatCard, StatusBar, StatusDot,
-    StateBadge, Freshness, MilestoneTrack, Timeline, ScheduleTimeline); AidMark, AidLockup, AidLoader, Spinner;
-    illustrations (style A working set + style study).
-  - **Lighthouse v0.2** (`apps/lighthouse`): verdict line, four question cards, MapLibre map (bundled Natural Earth
-    basemap, Ola/Google switch), alerts with acknowledge/undo, active journeys with milestone tracks, schedule,
-    needs attention, journey side panel with actions. Pages for the brief, research, audit, illustration styles,
-    map providers, design system, handoff (`apps/lighthouse/HANDOFF.md`).
-  - **Impeccable**: current staging app 13/40; v0.2 23/40 before fixes; fixes applied (state colours, acknowledged ≠
-    resolved, iPad layout, focus return, landmarks, contrast, targets). Detector: dashboard clean except MapLibre
-    third-party text.
-  - **Logos**: `scripts/aid-mark.py` generates both marks from one construction in the founders' colours: AID IoT
-    round ends, AID Defence cut ends ("arc reactor"); small masters, mono, reverse. Original kept as
-    `aid-iot-mark-original.svg`. Awaiting approval.
-  - **Design system site** (`apps/design-system`): Material-style docs, brand switch; Logo page (family, construction,
-    polish, lockups, colour versions, clear space, applications, subtlety, misuse, files), Loader ("Fix" + when to use
-    what), colour, type, icons, illustration, layout, accessibility, components (need → component), patterns.
-- Brand library: Graphite & Glacier for AID Defence; brand.neutral; chrome tokens; typed tokens; 531 contrast pairs pass.
+## Open with the owner
+- L-2026-11-30-5: one capability grid (bento) per page allowed? Kept on Home with a visible audit ignore.
+- Confirm the six collaborator relationships and the AID ERP case study (client name, quote, permission).
+- Deferred review notes (use-case icon tiles, splits' dotted cards, resource thumbnails): structure is owner-approved.
+- Vercel connection; leadership facts (IA.md §6); logo approvals; merge to main; repo visibility.
 
 ## Links
-- Lighthouse preview: https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU · Design system site: https://claude.ai/artifact/Vxau8djczeamKHUiqzPoZG
-- Responsive rule: every screen checked at 360/390/768/1024/1280/1440/1920 (both apps pass; scan script in the session only).
-- Decision tracker: https://claude.ai/artifact/XJfR1n8t9czc79kuS1ARhA · Vercel: not connected yet (owner).
-
-## State and confirmed
-- Research 01–23. Type decided (Archivo + Atkinson Hyperlegible Next). AID Defence palette decided. Logos polished,
-  pending approval. AID IoT colour route = Copper (in tokens since 2026-11-29). Leadership questionnaire pending:
-  https://claude.ai/artifact/HH6YJ7DN16ZXoF9GUJSr7w
-- House of brands; "AID Defence"; British English; light mode only for every brand and output (2026-11-28).
-- Repo is public (open decision). Figma MCP is not connected in cloud sessions (vehicle imagery drawn as SVG instead).
+- Home preview: https://claude.ai/artifact/QXQjyaDzG8pwd3oMaoT4vD · Design system: https://claude.ai/artifact/Mq4y8UNQW5u6ZfuRNiV5p5
+- Decision tracker: https://claude.ai/artifact/XJfR1n8t9czc79kuS1ARhA · Lighthouse: https://claude.ai/artifact/6meXki1aqQyD1Yn6tTwcNU
+- Website plan: `docs/plans/website-plan.md` · research 01–28 in `docs/research/`.
 
 ## Where things live
 - npm workspaces: `packages/brand-library`, `packages/ui-react`, `apps/lighthouse`, `apps/design-system`, `apps/website`.
-- Commands: `npm run build`, `npm run check` (library checks + type checks), `npm run dev` (Lighthouse),
-  `npm run dev:ds` (site), `npm run decisions`, `python3 scripts/aid-mark.py` (logos).
-- Lighthouse tracker: `docs/projects/lighthouse/` (keep filled copies out of the public repo).
+- Commands: `npm run build`, `npm run check`, `npm run dev:ds`, `npm run decisions`; website preview build
+  `AID_PREVIEW=1 npx next build` in apps/website; audits `node packages/brand-library/brands/aid-iot/skills/aid-iot-brand/scripts/audit.mjs page|code|copy`.
+- Previous history (27–29 Nov: Lighthouse v0.2, logos, skill v0.1–v0.3, palette research): git log and DECISIONS.md.
 
 ## Known gaps
-- Live Ola/Google tiles need API keys (next build step); production map spec in MAP-SPEC.
-- Lockups are live text; outlined SVG/PDF for print not yet made.
-- Bundle sizes: Lighthouse ~1.9 MB (MapLibre, Recharts) — code-split later.
+- Pages linked from the Home page (Log in, About, product and industry pages) do not exist yet.
+- Design system bundle is large (one 900 KB+ chunk); code-split later. Lighthouse ~1.9 MB.
+- Live Ola/Google map tiles need API keys; lockups are live text (no outlined print files yet).

@@ -1,4 +1,4 @@
-import { IconArrowUpRight } from '@tabler/icons-react';
+import { IconArrowRight } from '@tabler/icons-react';
 import { Img } from '../Img';
 import { Pattern } from './Pattern';
 import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
@@ -29,7 +29,7 @@ export function Industries() {
                   <Img name={c.img} alt={c.alt} />
                 </div>
                 <div className="ind-body">
-                  <b>{c.t}<IconArrowUpRight size={18} stroke={2} aria-hidden /></b>
+                  <b>{c.t}<IconArrowRight size={18} stroke={2} aria-hidden /></b>
                   <p>{c.d}</p>
                 </div>
               </a>

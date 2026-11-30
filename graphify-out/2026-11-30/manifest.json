@@ -36,15 +36,15 @@
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1796020553.7583528,
-    "seen": 1796028647.7530942,
-    "ast_hash": "4c2caaef63b758f0142812bb85b04d91",
+    "mtime": 1796029781.99745,
+    "seen": 1796029800.8815236,
+    "ast_hash": "473b09f9b4535dc23c873bfe45013666",
     "semantic_hash": ""
   },
   "docs/NEXT.md": {
-    "mtime": 1796014239.8672,
-    "seen": 1796014252.4787412,
-    "ast_hash": "630a534bf93eca8e9af2ef572228e7a1",
+    "mtime": 1796029781.9654925,
+    "seen": 1796029800.881526,
+    "ast_hash": "e490510fffc81ad2e410b6de7ce7fade",
     "semantic_hash": ""
   },
   "docs/PRODUCT-FACTS.md": {
@@ -198,8 +198,8 @@
     "semantic_hash": ""
   },
   "docs/decisions.html": {
-    "mtime": 1796020554.08478,
-    "seen": 1796028647.7531161,
+    "mtime": 1796029782.1509361,
+    "seen": 1796029800.8815744,
     "ast_hash": "a4d74ba7c6d4871fd6bec0525a424a07",
     "semantic_hash": ""
   },
@@ -1914,9 +1914,9 @@
     "semantic_hash": ""
   },
   "packages/brand-library/brands/aid-iot/skills/aid-iot-brand/LEARNINGS.md": {
-    "mtime": 1796028635.2108681,
-    "seen": 1796028647.7532034,
-    "ast_hash": "dff4d9f24502d9c784a8e2244d1dbd98",
+    "mtime": 1796029769.121486,
+    "seen": 1796029800.8818533,
+    "ast_hash": "da8cf41f90ae82815593e03cf21dbb6e",
     "semantic_hash": ""
   },
   "apps/website/app/layout.tsx": {
@@ -2208,21 +2208,21 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Bento.tsx": {
-    "mtime": 1796028421.1396208,
-    "seen": 1796028647.7528496,
-    "ast_hash": "7f26ae86302f1832d9a52f5faac4b5be",
+    "mtime": 1796028870.9505847,
+    "seen": 1796029800.8810775,
+    "ast_hash": "275a2085b475f1eafb4b8da6ad11cb0d",
     "semantic_hash": ""
   },
   "apps/website/components/home/Cta.tsx": {
-    "mtime": 1796028421.1401122,
-    "seen": 1796028647.7528512,
-    "ast_hash": "a4922d5d18093936475286b86902ce61",
+    "mtime": 1796029388.0804572,
+    "seen": 1796029800.881081,
+    "ast_hash": "4be7f62e1a515a5610731a4fb39e974e",
     "semantic_hash": ""
   },
   "apps/website/components/home/Explorer.tsx": {
-    "mtime": 1796028421.139799,
-    "seen": 1796028647.7528524,
-    "ast_hash": "5863e982a5c34d8b3e24f9af344c4c0a",
+    "mtime": 1796028870.9518251,
+    "seen": 1796029800.881084,
+    "ast_hash": "221cbdcbae25db77fe52f633bb5998da",
     "semantic_hash": ""
   },
   "apps/website/components/home/Faq.tsx": {
@@ -2244,15 +2244,15 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Hero.tsx": {
-    "mtime": 1796028421.1385396,
-    "seen": 1796028647.7528563,
-    "ast_hash": "c8103b0a5971ceb980b6765ff5232033",
+    "mtime": 1796028870.94991,
+    "seen": 1796029800.881094,
+    "ast_hash": "06a296c754026aa0e81e237c252f6a62",
     "semantic_hash": ""
   },
   "apps/website/components/home/Industries.tsx": {
-    "mtime": 1796028554.6265712,
-    "seen": 1796028647.7528574,
-    "ast_hash": "bb3e14bca236b96198fd7168fb480f3c",
+    "mtime": 1796029605.2395205,
+    "seen": 1796029800.8810964,
+    "ast_hash": "fc2b831ea03772758eb956ed17494f90",
     "semantic_hash": ""
   },
   "apps/website/components/home/Lead.tsx": {
@@ -2274,15 +2274,15 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Problem.tsx": {
-    "mtime": 1796028421.1399672,
-    "seen": 1796028647.7528622,
-    "ast_hash": "b87140329c7504ce51f1f9cb65a527c8",
+    "mtime": 1796028870.950295,
+    "seen": 1796029800.8811111,
+    "ast_hash": "b8210d8955ca037cf72a5f7d4f7ec992",
     "semantic_hash": ""
   },
   "apps/website/components/home/Products.tsx": {
-    "mtime": 1796024732.366877,
-    "seen": 1796028647.7528634,
-    "ast_hash": "bbc1894e3feca9923153d98979d15e11",
+    "mtime": 1796028870.9523008,
+    "seen": 1796029800.8811133,
+    "ast_hash": "cb67079c70892c21b120f1a34639c24b",
     "semantic_hash": ""
   },
   "apps/website/components/home/Reveal.tsx": {
@@ -2292,9 +2292,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Shade.tsx": {
-    "mtime": 1796028421.1402485,
-    "seen": 1796028647.7528656,
-    "ast_hash": "9ff364384a8fc24c851ea123c8de3285",
+    "mtime": 1796029498.7898176,
+    "seen": 1796029800.8811183,
+    "ast_hash": "7bd4d12f4c4b55402656d8b80b966474",
     "semantic_hash": ""
   },
   "apps/website/components/home/SignalLines.tsx": {
@@ -2304,9 +2304,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Splits.tsx": {
-    "mtime": 1796028059.6521306,
-    "seen": 1796028647.7528677,
-    "ast_hash": "5191f102d549723466299cf8dd355c73",
+    "mtime": 1796028870.9509609,
+    "seen": 1796029800.8811233,
+    "ast_hash": "90b5d92dd523652d36a1b09a6f9731e0",
     "semantic_hash": ""
   },
   "apps/website/components/home/Stack.tsx": {
@@ -2316,9 +2316,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/Story.tsx": {
-    "mtime": 1796028421.1389232,
-    "seen": 1796028647.75287,
-    "ast_hash": "40311b0919ebf2068d85acfb7a6755ad",
+    "mtime": 1796028870.9525852,
+    "seen": 1796029800.8811276,
+    "ast_hash": "db7a3f81da55eedaaf892dfcd314bcb3",
     "semantic_hash": ""
   },
   "apps/website/components/home/UseCases.tsx": {
@@ -2334,9 +2334,9 @@
     "semantic_hash": ""
   },
   "apps/website/components/home/shade-colors.ts": {
-    "mtime": 1796028087.4896686,
-    "seen": 1796028647.7528734,
-    "ast_hash": "70d3094cfb70e97661ce5bf99c34ae19",
+    "mtime": 1796029392.0993721,
+    "seen": 1796029800.881135,
+    "ast_hash": "00c1a955b0c8acc0cb532fc64c362ac9",
     "semantic_hash": ""
   },
   "packages/ui-react/src/components/ui/accordion.tsx": {
@@ -2943,6 +2943,96 @@
     "mtime": 1796028371.1508524,
     "seen": 1796028647.7533178,
     "ast_hash": "3259fc353042e1740ade9d1f255ad843",
+    "semantic_hash": ""
+  },
+  "apps/website/components/home/LogoReel.tsx": {
+    "mtime": 1796029098.8826318,
+    "seen": 1796029800.8811023,
+    "ast_hash": "d1c300f4f35254e00e90771dadf80012",
+    "semantic_hash": ""
+  },
+  "scripts/trace-logo.py": {
+    "mtime": 1796028981.1548886,
+    "seen": 1796029800.8814266,
+    "ast_hash": "cda2da7501330523ef10b3a09365508b",
+    "semantic_hash": ""
+  },
+  "docs/plans/home-content-notes.md": {
+    "mtime": 1796029769.1229355,
+    "seen": 1796029800.881577,
+    "ast_hash": "7d9a4163139a339dc5a08dc508658cd2",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/bigbasket.svg": {
+    "mtime": 1796029077.3982031,
+    "seen": 1796029800.8820927,
+    "ast_hash": "5fe7e56ae668059e0dcade67dea4c937",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/iit-delhi.svg": {
+    "mtime": 1796029077.398513,
+    "seen": 1796029800.8820956,
+    "ast_hash": "a00151930acf344a8ae7883adf5d6214",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/iit-jammu.svg": {
+    "mtime": 1796029077.3989096,
+    "seen": 1796029800.882098,
+    "ast_hash": "dc32cfd26bcc8bccf352019f518dd3e9",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/jetone.svg": {
+    "mtime": 1796029077.3997552,
+    "seen": 1796029800.8821,
+    "ast_hash": "a035a8e880083688aa93a6f0c5c6634f",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/khub.svg": {
+    "mtime": 1796029077.4000182,
+    "seen": 1796029800.8821023,
+    "ast_hash": "b12ba336c611921ed08a7a0fd872ce38",
+    "semantic_hash": ""
+  },
+  "apps/website/public/logos/partners/precision.svg": {
+    "mtime": 1796029077.4004154,
+    "seen": 1796029800.882105,
+    "ast_hash": "0789d67467b791eb4e402f9ccb557b94",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/KHub_logo-in.png": {
+    "mtime": 1796028870.9163952,
+    "seen": 1796029800.8821776,
+    "ast_hash": "da73de8419e42533e947c1b4d196ec3b",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/bigbasket-logo.png": {
+    "mtime": 1796028870.9163122,
+    "seen": 1796029800.8821802,
+    "ast_hash": "80b8566a8651a02542c2f83e20ca13c4",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/iitdelhilogo-delzjmyf.png": {
+    "mtime": 1796028870.9162018,
+    "seen": 1796029800.8821821,
+    "ast_hash": "0fa9e545d9ac85e118f490889ecbc336",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/iitjammulogo-dobgza5p.png": {
+    "mtime": 1796028870.9161608,
+    "seen": 1796029800.8821843,
+    "ast_hash": "5f5994023c219e376c076ed383fd2404",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/jetone-logo.png": {
+    "mtime": 1796028870.9163644,
+    "seen": 1796029800.8821862,
+    "ast_hash": "b98ea0b06279150f433373be9b0b6dbc",
+    "semantic_hash": ""
+  },
+  "assets/partners/source/precision-logo.png": {
+    "mtime": 1796028870.9160628,
+    "seen": 1796029800.882188,
+    "ast_hash": "8071a3cf1b163c093e28f2c75a7e3aad",
     "semantic_hash": ""
   },
   "package-lock.json": {

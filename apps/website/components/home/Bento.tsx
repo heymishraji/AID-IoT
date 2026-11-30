@@ -1,4 +1,4 @@
-import { IconArrowRight, IconBell, IconDeviceMobile, IconFileAnalytics, IconPlugConnected, IconRefresh, IconUsers } from '@tabler/icons-react';
+import { IconArrowRight, IconBell, IconDeviceDesktop, IconDeviceMobile, IconFileAnalytics, IconPlugConnected, IconRefresh, IconUsers, IconWorld } from '@tabler/icons-react';
 import { SignalLines } from './SignalLines';
 import { Shade, SHADER_PRESETS } from '@aid/ui-react/web';
 
@@ -36,8 +36,8 @@ export function Bento() { // audit:ignore H13: owner-chosen capability grid, L-2
             <h3><IconPlugConnected size={18} stroke={2} aria-hidden />Connects to your systems</h3>
           </article>
           <article className="bn-tile bn-f" data-reveal>
-            <Shade preset={SHADER_PRESETS.tileWaves} className="bn-shade" />
-            <div data-aid-ui="illustration" className="bn-art bn-apps" aria-hidden>{['Web', 'Android', 'Windows'].map((r) => <span key={r}><IconDeviceMobile size={16} stroke={2} />{r}</span>)}</div>
+            <Shade preset={SHADER_PRESETS.tileMesh} className="bn-shade" />
+            <div data-aid-ui="illustration" className="bn-art bn-apps" aria-hidden>{([['Web', IconWorld], ['Android', IconDeviceMobile], ['Windows', IconDeviceDesktop]] as const).map(([r, I]) => <span key={r}><I size={16} stroke={2} />{r}</span>)}</div>
             <h3><IconDeviceMobile size={18} stroke={2} aria-hidden />On the web, Android and Windows, or inside your own app</h3>
           </article>
         </div>

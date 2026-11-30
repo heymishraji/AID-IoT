@@ -152,7 +152,8 @@ async function pageAudit(url) {
       res.gradientText = [...document.querySelectorAll('body *')].filter((el) => getComputedStyle(el).backgroundClip === 'text' || getComputedStyle(el).webkitBackgroundClip === 'text').length;
       // Product-UI mock-ups (data-aid-ui) keep UI sizes; the 16 px floor is for body text.
       res.bodySmall = w < 640 ? [...document.querySelectorAll('p, li')].filter(vis).filter((p) => !p.closest('[data-aid-ui]') && parseFloat(getComputedStyle(p).fontSize) < 16).length : 0;
-      const parse = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : null; };
+      // Browsers report color-mix() results as color(srgb r g b / a) with channels 0 to 1; rgb() uses 0 to 255.
+      const parse = (c) => { const m = c.match(/[\d.]+/g); if (!m) return null; const v = m.slice(0, 4).map(Number); return c.startsWith('color(srgb') ? [v[0] * 255, v[1] * 255, v[2] * 255, v[3]] : v; };
       const lum = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
       const bg = (el) => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none') return null; const c = parse(s.backgroundColor); if (c && (c[3] === undefined || c[3] > 0.95)) return c; } return [255, 255, 255]; };
       res.lowContrast = [];

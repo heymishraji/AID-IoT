@@ -64,7 +64,7 @@ export function Explorer() {
                 {t.img ? <img src={`${BASE}/images/${t.img}`} alt={t.alt} loading="lazy" decoding="async" /> : <CortexMock />}
               </div>
               <ul className="xp-notes" aria-label={`${t.title}: key points`}>
-                {t.notes.map((n) => <li key={n.t} className={`xp-note ${n.pos}`}><span className="xp-note-k">Note</span>{n.t}</li>)}
+                {t.notes.map((n) => <li key={n.t} className={`xp-note ${n.pos}`}>{n.t}</li>)}
               </ul>
               <a className="xp-float" href="#contact">
                 <IconCloudComputing size={22} stroke={1.8} aria-hidden />

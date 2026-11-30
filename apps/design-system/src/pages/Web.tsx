@@ -45,7 +45,6 @@ const PRESETS: { id: string; title: string; preset: ShaderPreset; text: 'ink' | 
   { id: 'blackMetal', title: 'Black metal: the one dark band', preset: SHADER_PRESETS.blackMetal, text: 'white', scrim: true },
   { id: 'stageWaves', title: 'Stage waves: behind a product render (per family)', preset: stageWaves('green'), text: 'ink' },
   { id: 'tileMesh', title: 'Tile mesh: a feature tile', preset: SHADER_PRESETS.tileMesh, text: 'ink' },
-  { id: 'brandStrip', title: 'Brand strip: a thin accent, never behind text', preset: SHADER_PRESETS.brandStrip, text: 'white' },
 ];
 
 export function Shaders(_: { brand: AidBrand }) {
@@ -64,10 +63,10 @@ export function Shaders(_: { brand: AidBrand }) {
           <Tabs defaultValue="preview" className="gap-3">
             <TabsList><TabsTrigger value="preview">Preview</TabsTrigger><TabsTrigger value="code">Code</TabsTrigger></TabsList>
             <TabsContent value="preview">
-              <div className={cn('relative isolate overflow-hidden rounded-xl border', p.id === 'brandStrip' ? 'h-24' : 'aspect-[16/7]')}>
+              <div className={cn('relative isolate overflow-hidden rounded-xl border', 'aspect-[16/7]')}>
                 <Shade preset={p.preset} className="absolute inset-0" />
                 {p.scrim && <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_10_10/.7),rgb(10_10_10/.25)_45%,rgb(10_10_10/.55))]" />}
-                {p.id !== 'brandStrip' && (
+                {(
                   <div className={cn('relative grid h-full content-center gap-2 p-8', p.text === 'white' ? 'text-white' : 'text-[var(--aid-palette-ink-950)]')}>
                     <p className="max-w-[18ch] text-3xl font-semibold tracking-tight">Make your next product connected.</p>
                     <p className={cn('max-w-[48ch]', p.text === 'white' ? 'text-white/80' : 'text-[var(--aid-palette-ink-700)]')}>Text sits on the surface colour the preset was designed for.</p>

@@ -30,22 +30,10 @@ export const SHADER_PRESETS = {
     params: { colorBack: C.card, colorFront: mix(C.green, C.card, 0.78), frequency: 0.3, amplitude: 0.3, spacing: 1.2, proportion: 0.08, softness: 0.4, shape: 0.4, rotation: -12, speed: 0.1 },
     fallback: C.card,
   },
-  /** A thin accent strip (10 px): the three logo colours, no text on it. */
-  brandStrip: {
-    kind: 'MeshGradient', note: 'Thin decorative strip only; never behind text.',
-    params: { colors: [C.green, C.orange, C.blue, mix(C.orange, C.white, 0.4)], distortion: 0.6, swirl: 0.3, speed: 0.12 },
-    fallback: `linear-gradient(90deg, ${C.green}, ${C.orange}, ${C.blue})`,
-  },
   /** Feature tile (bento): pale orange and blue on the light card, very slow. Ink text sits on the tile, not on this. */
   tileMesh: {
     kind: 'MeshGradient', note: 'Feature tile background.',
     params: { colors: [C.card2, mix(C.orange, C.white, 0.84), mix(C.blue, C.white, 0.88), C.card2], distortion: 0.45, swirl: 0.12, speed: 0.08 },
-    fallback: C.card2,
-  },
-  /** Feature tile with gentle orange waves. */
-  tileWaves: {
-    kind: 'Waves', note: 'Feature tile background.',
-    params: { colorBack: C.card2, colorFront: mix(C.orange, C.card2, 0.72), frequency: 0.3, amplitude: 0.25, spacing: 1, proportion: 0.1, softness: 0.4, shape: 0.2, rotation: 0, speed: 0.1 },
     fallback: C.card2,
   },
 } satisfies Record<string, ShaderPreset>;
