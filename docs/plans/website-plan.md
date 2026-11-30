@@ -4,6 +4,10 @@ Living document (edit there, this is a pointer and summary): https://claude.ai/a
 Status: awaiting owner approval. Palette decided: White and Signal Orange (research 28, palette board
 https://claude.ai/artifact/VWA27F2JG4rBqTESwiwECc).
 
+- Positioning (owner, 30 Nov): an IoT embedded design and development company: ready solutions plus engineering
+  services for the client's problem; never a manufacturer. Home: who we are → two doors (ready solutions, engineering
+  services) → how we engineer (IIoT Bridge story) → solutions → industries → proof → made in India → lead block.
+  Headline recommended: "Connected systems, engineered around your problem." Hero film F1 is lab to field.
 - Process: strategy → content/IA → wireframes → art direction → design system + section library → key screens →
   asset production → build → motion/polish → quality gate. Earlier rounds skipped wireframes, art direction, key
   screens and assets; that is why they felt plain.
