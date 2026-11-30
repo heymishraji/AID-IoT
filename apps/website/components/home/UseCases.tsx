@@ -16,7 +16,7 @@ const CASES = [
 export function UseCases() {
   return (
     <section className="h-sec uc" aria-labelledby="uc-title">
-      <Pattern id="uc" tone="green" fade="right" size={46} className="uc-pat" />
+      <Pattern id="uc" tone="green" fade="right" size={46} className="uc-pat" flow />
       <div className="h-wrap">
         <div className="h-head">
           <h2 id="uc-title" className="h-h2" data-reveal>Where the IIoT Bridge already works.</h2>

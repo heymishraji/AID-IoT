@@ -8,7 +8,7 @@ export function Story() {
   return (
     <section className="h-sec st" id="customers" aria-labelledby="st-title">
       <div className="h-wrap st-grid">
-        <div className="st-media" data-reveal>
+        <div className="st-media h-photo" data-reveal>
           <Img name="ind-cold" alt="Racks of palletised goods in a warehouse aisle" />
           <span className="st-logo">Client logo</span>
         </div>

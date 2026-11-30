@@ -1,11 +1,15 @@
 import { Pattern } from './Pattern';
+import { Shade } from './Shade';
+import { C, mix } from './shade-colors';
 import { IconArrowRight, IconChevronRight, IconCpu, IconStack2 } from '@tabler/icons-react';
 
 /* Closing call to action (Mintlify pattern): one line, two buttons, then two small doors. */
 export function Cta() {
   return (
     <section className="cta h-sec" aria-labelledby="cta-title">
-      <Pattern id="cta" tone="orange" fade="bottom" size={44} className="cta-pat" />
+      <Shade kind="MeshGradient" className="cta-shade" fallback={`linear-gradient(180deg, ${C.white}, ${mix(C.orange, C.white, .78)})`}
+        params={{ colors: [C.white, mix(C.orange, C.white, .78), mix(C.green, C.white, .86), mix(C.blue, C.white, .85), C.white], distortion: .5, swirl: .15, speed: .1 }} />
+      <Pattern id="cta" tone="ink" fade="radial" size={44} className="cta-pat" />
       <div className="h-wrap">
         <div className="h-head h-head--center">
           <h2 id="cta-title" className="h-h2" data-reveal>Make your next product connected.</h2>

@@ -5,6 +5,9 @@ import { useEffect } from 'react';
    the hidden starting state only applies under html.js, set by an inline script in the layout. */
 export function Reveal() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('svg').forEach((s) => { (s as SVGSVGElement).pauseAnimations?.(); (s as SVGSVGElement).setCurrentTime?.(0); });
+    }
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

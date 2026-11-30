@@ -10,9 +10,9 @@ function Flow() {
       <div className="sp-col">
         {['Furnace controller', 'Drive (VFD)', 'Weighing scale'].map((m) => <span key={m} className="sp-chip"><IconSettingsAutomation size={16} stroke={2} aria-hidden />{m}</span>)}
       </div>
-      <svg className="sp-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M0 18 C 40 18, 40 50, 100 50 M0 50 L100 50 M0 82 C 40 82, 40 50, 100 50" fill="none" stroke="var(--h-green)" strokeWidth="1" vectorEffect="non-scaling-stroke" /></svg>
+      <svg className="sp-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M0 18 C 40 18, 40 50, 100 50 M0 50 L100 50 M0 82 C 40 82, 40 50, 100 50" fill="none" stroke="var(--h-green)" strokeWidth="1" vectorEffect="non-scaling-stroke" /><path className="beam" d="M0 18 C 40 18, 40 50, 100 50 M0 50 L100 50 M0 82 C 40 82, 40 50, 100 50" fill="none" stroke="var(--h-green)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" pathLength={100} /></svg>
       <span className="sp-hub"><IconRouter size={22} stroke={2} aria-hidden /><b>IIoT Bridge</b><span className="data">Modbus RTU</span></span>
-      <svg className="sp-wires sp-wires--2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M0 50 L100 50" fill="none" stroke="var(--h-blue)" strokeWidth="1" vectorEffect="non-scaling-stroke" /></svg>
+      <svg className="sp-wires sp-wires--2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d="M0 50 L100 50" fill="none" stroke="var(--h-blue)" strokeWidth="1" vectorEffect="non-scaling-stroke" /><path className="beam beam--late" d="M0 50 L100 50" fill="none" stroke="var(--h-blue)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" pathLength={100} /></svg>
       <span className="sp-chip sp-chip--end"><IconLayoutDashboard size={16} stroke={2} aria-hidden />Cortex</span>
     </div>
   );

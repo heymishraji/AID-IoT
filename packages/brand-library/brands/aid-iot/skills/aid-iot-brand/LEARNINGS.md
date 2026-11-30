@@ -130,3 +130,16 @@ Process: `SKILL.md` §22.2.
   patterned surface per viewport, always faded by a mask; section padding 5–10 rem; the lead block may carry one
   playful element (the "Connect the three" pixel game) that never blocks the form.
 - Changes: SKILL.md §7 (pattern), §9 (rhythm), §15 (interaction)
+
+## L-2026-11-30-7 Calm shaders on a light site
+Owner: shaders must be "very calm and simple and interesting to see" and must not affect contrast anywhere.
+Rule: speed 0.06 to 0.12; low distortion and swirl; behind text, every shader colour stays within about 15% of the
+surface it sits on (light sections: brand colours mixed 78 to 88% towards white; dark band: ink tones with one faint
+orange glow). No busy dithering or high-contrast waves behind text. Reduced motion renders a still frame.
+Do: CTA mesh in pale logo tints. Don't: the earlier warp dithering on the industries band (too busy).
+
+## L-2026-11-30-8 No flat photos
+Owner: photos should carry a minute texture so they feel premium, and any text on a photo must stay clearly legible.
+Rule: every photograph sits in `.h-photo`, which adds a gentle grade (saturate .9, contrast 1.04), static fine film grain
+(SVG noise, soft-light) and a soft edge shade. Text on a photo always gets its own gradient scrim, and text and controls
+sit above the grain. No animated grain (not calm).

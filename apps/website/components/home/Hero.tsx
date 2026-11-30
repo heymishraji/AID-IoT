@@ -4,16 +4,16 @@ import { Img } from '../Img';
 /* Annotations sit on the real parts of the photo. The SVG uses the image's own 16:10 box with the same
    "slice" cropping as object-fit: cover, so labels stay on their parts at every width. */
 const NOTES = [
-  { x: 1120, y: 560, lx: 1340, ly: 330, label: 'Relay outputs' },
-  { x: 1030, y: 812, lx: 1250, ly: 700, label: 'Microcontroller and firmware' },
+  { x: 1290, y: 530, lx: 1230, ly: 170, label: 'Signal check' },
+  { x: 1250, y: 705, lx: 1330, ly: 860, label: 'Prototype board' },
 ];
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="h-wrap">
-        <div className="hero-card">
-          <Img name="hero" alt="An engineer soldering a prototype circuit board with a bank of orange relays" priority />
+        <div className="hero-card h-photo">
+          <Img name="hero" alt="An engineer testing a prototype circuit board at a lab bench, an oscilloscope behind her" priority />
           <svg className="hero-notes" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false">
             {NOTES.map((n) => (
               <g key={n.label}>
@@ -35,7 +35,7 @@ export function Hero() {
               <a className="h-btn h-btn--on-band" href="#explore">Explore solutions</a>
             </div>
           </div>
-          <small className="hero-credit">Photograph: stand-in until our own lab shoot</small>
+          <small className="hero-credit">Image made with Figma AI; our own lab shoot replaces it</small>
         </div>
         <div className="trust">
           <p className="trust-lead">Built for Indian industry. <span>Client logos appear here once cleared.</span></p>

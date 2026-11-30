@@ -1,6 +1,8 @@
 'use client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@aid/ui-react';
 import { Pattern } from './Pattern';
+import { Shade } from './Shade';
+import { C, mix } from './shade-colors';
 import { IconArrowRight, IconCloudComputing, IconCpu, IconLayoutDashboard, IconRouter, IconStack2, IconTruck } from '@tabler/icons-react';
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? '';
@@ -53,6 +55,8 @@ export function Explorer() {
           </TabsList>
           {TABS.map((t) => (
             <TabsContent key={t.v} value={t.v} className="xp-stage">
+              <Shade kind="Waves" className="xp-shade" fallback={C.card}
+                params={{ colorBack: C.card, colorFront: mix(t.key === 'green' ? C.green : t.key === 'orange' ? C.orange : t.key === 'blue' ? C.blue : C.ink, C.card, .78), frequency: .3, amplitude: .3, spacing: 1.2, proportion: .08, softness: .4, shape: .4, rotation: -12, speed: .1 }} />
               <Pattern id={`xp-${t.v}`} tone={t.key === 'copper' ? 'ink' : (t.key as 'green' | 'orange' | 'blue')} fade="radial" size={40} className="xp-pat" />
               <div className="xp-copy">
                 <p className="xp-title"><span className={`h-key k-${t.key}`} />{t.title}</p>
