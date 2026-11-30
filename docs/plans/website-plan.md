@@ -28,3 +28,13 @@ https://claude.ai/artifact/VWA27F2JG4rBqTESwiwECc).
   founders' review; 3 assets and motion → quality gate (audit, deslop, impeccable, Apple design); 4 launch.
 - Needed from founders: device photos/STEP files, product names, nameable clients, certifications, founding year,
   team size, Canada office, pilot terms, WhatsApp, GeM link, enquiry destination.
+
+## Phase 1 in detail (owner references, 30 Nov)
+Build Home first to founder-ready finish, then write the "AID web pages" skill from it. Section → reference:
+1 nav/mega menu → Remote · 2 hero (rounded photo card, engineer in lab, technical overlay) → Amperos · 3 trust strip →
+Amperos/Granola · 4 two doors (ready solutions, engineering services) → PayPal family cards · 5 in-house vs with AID →
+Mintlify comparison · 6 solutions explorer (segmented control tabs) → Beside · 7 how we engineer (isometric layers on
+scroll) → Linear stack/Atlas · 8 industries cards → Giga · 9 customer story → Zendesk · 10 FAQ → Beside · 11 lead block
+→ Zaro · 12 footer → Sequence/Notion. Order: wireframe → style tile → build → gate → owner review → skill.
+Needed: the eight references in one Mobbin collection (four links do not open via the API), references for stats,
+team and testimonials, image 1 (design lab) first, headline choice, client-logo permission.
